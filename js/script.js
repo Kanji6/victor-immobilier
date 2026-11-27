@@ -814,29 +814,34 @@
     if (essai && essai.catch) essai.catch(function () { video.hidden = true; });
   })();
 
-  /* ---------- Réseaux sociaux du pied de page ----------
-     L'adresse officielle se renseigne dans data-url (index.html). Sans adresse valide, l'icône reste affichée mais n'a
-     pas de lien (aucune fausse page). Un lien n'est accepté que s'il est en https et appartient au bon réseau. */
-  var DOMAINES_RESEAUX = {
-    youtube:  /(^|\.)(youtube\.com|youtu\.be)$/,
-    tiktok:   /(^|\.)tiktok\.com$/,
-    facebook: /(^|\.)(facebook\.com|fb\.com|fb\.me)$/
-  };
-  var NOMS_RESEAUX = { youtube: "YouTube", tiktok: "TikTok", facebook: "Facebook" };
-  document.querySelectorAll(".social-btn").forEach(function (icone) {
-    var reseau = icone.getAttribute("data-reseau");
-    var brut = (icone.getAttribute("data-url") || "").trim();
-    var valide = false, adresse = null;
-    try {
-      adresse = new URL(brut);
-      valide = adresse.protocol === "https:" && DOMAINES_RESEAUX[reseau] && DOMAINES_RESEAUX[reseau].test(adresse.hostname);
-    } catch (e) { valide = false; }
-    if (valide) {
-      icone.href = adresse.href; icone.target = "_blank"; icone.rel = "noopener noreferrer";
-      icone.setAttribute("aria-label", NOMS_RESEAUX[reseau] + " de Victor Immobilier (s'ouvre dans un nouvel onglet)");
-    } else {
-      icone.removeAttribute("href"); icone.setAttribute("role", "img");
-    }
+  /* ---------- Vidéos YouTube et réseaux sociaux : uniquement avec de vrais identifiants / liens ---------- */
+  document.querySelectorAll(".video-slot").forEach(function (slot) {
+    var id = (slot.getAttribute("data-youtube-id") || "").trim();
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + id;
+    f.title = "Vidéo Victor Immobilier";
+    f.loading = "lazy";
+    f.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture";
+    f.setAttribute("allowfullscreen", "");
+    slot.innerHTML = "";
+    slot.appendChild(f);
+  });
+  var NOMS_RESEAUX = { youtube: "Voir la chaîne YouTube", tiktok: "Voir le compte TikTok", facebook: "Voir la page Facebook" };
+  document.querySelectorAll(".social-card").forEach(function (carte) {
+    var url = (carte.getAttribute("data-url") || "").trim();
+    if (url.indexOf("https://") !== 0) return; /* pas de lien officiel : la carte reste non cliquable */
+    carte.href = url; carte.target = "_blank"; carte.rel = "noopener";
+    var sous = carte.querySelector("span");
+    if (sous) sous.textContent = NOMS_RESEAUX[carte.getAttribute("data-reseau")] || "Ouvrir";
+  });
+  /* « Suivez-nous » du pied de page : reprend les mêmes liens que les cartes « Nos vidéos » (un seul endroit à renseigner) */
+  document.querySelectorAll(".footer-suivez a[data-reseau]").forEach(function (lien) {
+    var carte = document.querySelector('.social-card[data-reseau="' + lien.getAttribute("data-reseau") + '"]');
+    var url = carte ? (carte.getAttribute("data-url") || "").trim() : "";
+    if (url.indexOf("https://") !== 0) return;
+    lien.href = url; lien.target = "_blank"; lien.rel = "noopener";
+    lien.removeAttribute("data-placeholder");
   });
 
   /* ---------- Journal : le message « aucune publication » disparaît dès qu'un article existe ---------- */

@@ -85,7 +85,7 @@ Mettez le dossier sur GitHub, puis reliez le dépôt à Netlify (ou Cloudflare P
 # Évolution de novembre 2026 : ce qui a changé et comment le gérer
 
 ## Nouvelle structure de la page (ordre des sections)
-Accueil → Nos biens immobiliers → Notre approche → Confier mon bien en gestion → Nos services (accordéon) → Contact (+ carte) → À propos → Journal. Le menu (ordinateur et hamburger mobile) contient toutes ces entrées, dont **Journal**.
+Accueil → Nos biens immobiliers → Notre approche → Confier mon bien en gestion → Nos services (accordéon) → Contact (+ carte) → À propos → Nos vidéos → Journal. Le menu (ordinateur et hamburger mobile) contient toutes ces entrées, dont **Journal**.
 
 ## Couleur moutarde et prix
 - Variables dans `css/style.css` : `--moutarde` (jaune moutarde, éléments importants) et `--prix` (rouge des prix).
@@ -117,9 +117,10 @@ Numéro lu dans `<body data-whatsapp="242044476438">`. Bouton flottant → panne
 ## Carte de l'agence
 Aperçu **provisoire** établi à partir de l'adresse (signalé sur la page). Pour un marqueur exact : renseigner `data-lat` / `data-lng` (ou `data-embed`) sur `#carte-agence`. Pour ne garder que le lien : `data-apercu="non"`.
 
-## Journal et réseaux sociaux
-- Journal : décommenter et adapter le modèle `<article class="journal-item">` dans `#journal-liste`. Aucun article n'est inventé. Le Journal ne contient plus ni vidéo ni réseaux sociaux.
-- Réseaux sociaux : trois icônes (YouTube, TikTok, Facebook) dans le pied de page. Renseigner l'adresse officielle dans `data-url="https://…"` de chaque `<a class="social-btn">` (bas de `index.html`). Tant que `data-url` est vide, l'icône reste affichée mais ne mène nulle part. Un lien n'est accepté que s'il est en `https` et appartient au bon réseau (youtube.com / youtu.be, tiktok.com, facebook.com / fb.com / fb.me) ; sinon il est ignoré.
+## Vidéos, réseaux sociaux, journal
+- Vidéos : `data-youtube-id="XXXXXXXXXXX"` (identifiant de 11 caractères) sur un `.video-slot`.
+- Réseaux : `data-url="https://…"` sur chaque `.social-card` (YouTube, TikTok, Facebook). Sans lien, la carte n'est pas cliquable.
+- Journal : décommenter et adapter le modèle `<article class="journal-item">` dans `#journal-liste`. Aucun article n'est inventé.
 
 ## Textes à faire valider par l'agence
 Sections « Notre approche », descriptions des 6 services, types de gestion proposés, texte d'introduction des vidéos.
@@ -161,13 +162,15 @@ Opération (Acheter / Location) + Ville (Toutes / Pointe-Noire / Brazzaville) + 
 # 4e série (24 novembre 2026)
 
 - **Messages de précaution retirés de l'interface publique** : bandeau et étiquettes « Exemple », mentions « (exemple) » dans les quartiers, note « Emplacement provisoire » sous la carte, textes « Vidéo à venir » / « Lien … à venir ». Les données fictives des annonces restent (attribut `data-demo="oui"` = simple repère technique) ; les commentaires du code les signalent toujours.
-- **Section « Nos vidéos » supprimée** (voir la 5e série : les cadres vidéo du Journal n'existent plus et les réseaux sociaux sont dans le pied de page).
+- **Section « Nos vidéos » supprimée** : emplacements vidéo et cartes réseaux sociaux sont désormais dans le panneau « Journal de l'agence » (`<div class="journal-videos">`). Rien n'est affiché comme vidéo ou lien tant que `data-youtube-id` / `data-url` ne sont pas renseignés.
 - **Rectangles extensibles** : chaque section repliable (`.sect-acc`) contient un seul rectangle `.sect-box` qui englobe le titre (bouton `.sect-toggle`) et le contenu (`.sect-panel`). Le rectangle s'allonge avec son contenu, la flèche se retourne, contenu centré. Styles : bloc « 4e SÉRIE » en bas de `css/style.css`.
 - **Titre CONTACT** : grand titre centré (`.titre-contact`) au-dessus du texte et du formulaire ; informations et formulaires inchangés.
 
 
 ---
 
-# 5e série (27 novembre 2026)
-- Suppression des 3 cadres vidéo du Journal (et de leurs icônes de lecture, styles et script).
-- Réseaux sociaux déplacés dans le pied de page : logos SVG YouTube, TikTok, Facebook dans des cadres à bordure verte, effet au survol (uniquement quand un lien est renseigné), alignement centré sur ordinateur et mobile.
+# Gestion locative et reçus automatiques
+Voir **GUIDE-GESTION-LOCATIVE.md** (espace agence `gestion/`, base `supabase/`).
+
+## Pied de page « Suivez-nous »
+Les boutons YouTube, TikTok et Facebook du pied de page reprennent les `data-url` des cartes de la section « Nos vidéos » (un seul endroit à renseigner).

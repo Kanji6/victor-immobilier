@@ -438,6 +438,17 @@ html:not(.js) .acc-contenu { padding-bottom: 22px; }
 .about { border-top: 4px solid var(--moutarde); }
 
 /* ---------- Vidéos et réseaux ---------- */
+.video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 52px; }
+.video-slot { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: var(--fond-2); border: 1px dashed var(--ligne); }
+.video-slot iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-vide { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; color: var(--texte-doux); }
+.video-vide span { width: 52px; height: 52px; border-radius: 50%; background: var(--moutarde); color: var(--vert-950); display: grid; place-items: center; font-size: 1.1rem; padding-left: 3px; }
+.social-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 30px; }
+.social-card { display: grid; gap: 4px; padding: 22px 24px; border-radius: 10px; background: #fff; border: 1px solid var(--ligne); text-decoration: none; color: var(--vert-950); border-top: 4px solid var(--ligne); }
+.social-card strong { font-size: 1.1rem; }
+.social-card span { font-size: .88rem; color: var(--texte-doux); }
+.social-card[href] { border-top-color: var(--moutarde); transition: transform .25s, box-shadow .25s; }
+.social-card[href]:hover { transform: translateY(-3px); box-shadow: var(--ombre); }
 
 /* ---------- Journal ---------- */
 .journal { background: var(--fond-2); padding: 96px 0; }
@@ -515,6 +526,7 @@ body.lb-open { overflow: hidden; }
 @media (max-width: 960px) {
   .gestion-grid { grid-template-columns: 1fr; gap: 40px; }
   .approche-grille { grid-template-columns: 1fr; }
+  .video-grid, .social-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
   .hero-text { padding: 300px 0 40px; }
@@ -684,6 +696,15 @@ html:not(.js) .sect-icone { display: none; }
 .journal .intro-section { margin-top: 0; }
 .journal-liste { margin: 28px auto 0; }
 .journal .empty-state { margin: 0 auto; background: var(--fond); }
+.journal-videos { margin-top: 46px; padding-top: 38px; border-top: 1px solid var(--ligne); }
+.sous-titre { display: inline-block; font-size: 1.1rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--vert-950); }
+.sous-titre::after { content: ""; display: block; width: 46px; height: 3px; margin: 12px auto 0; background: var(--moutarde); border-radius: 2px; }
+.sous-titre-reseaux { margin-top: 44px; }
+.video-grid { margin-top: 26px; text-align: left; }
+.social-grid { margin: 26px auto 0; max-width: 780px; }
+.social-card { text-align: center; }
+.social-card:not([href]) { cursor: default; border-top-color: var(--ligne); }
+.social-card span:empty { display: none; }
 
 /* ---------- Titre CONTACT : grand, centré, élégant ---------- */
 .contact-entete { margin-bottom: 56px; }
@@ -698,31 +719,15 @@ html:not(.js) .sect-icone { display: none; }
   .sect-icone::before { left: 12px; top: 9px; }
   .sect-interieur { padding: 22px 16px 28px; }
   .approche-grille { margin-top: 28px; }
+  .journal-videos { margin-top: 34px; padding-top: 28px; }
   .contact-entete { margin-bottom: 36px; }
   .contact { padding-top: 64px; }
 }
 
-
-/* =====================================================================
-   5e série : réseaux sociaux dans le pied de page
-   ===================================================================== */
-.footer-inner { align-items: center; }
-.footer-centre { display: grid; justify-items: center; gap: 16px; text-align: center; flex: 1 1 320px; }
-.footer-centre p { margin: 0; }
-.social-footer { display: flex; justify-content: center; align-items: center; gap: 14px; padding: 0; margin: 0; list-style: none; }
-.social-btn {
-  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px;
-  color: #fff; background: rgba(28, 146, 73, .20); border: 2px solid rgba(86, 205, 128, .55);
-  transition: transform .25s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease, color .25s ease;
-}
-.social-btn svg { width: 23px; height: 23px; display: block; }
-a.social-btn[href] { cursor: pointer; }
-a.social-btn[href]:hover, a.social-btn[href]:focus-visible { transform: translateY(-3px); background: var(--vert-600); border-color: #8be0ab; box-shadow: 0 8px 20px rgba(0, 0, 0, .35), 0 0 0 4px rgba(86, 205, 128, .18); outline: none; }
-a.social-btn[href]:active { transform: translateY(-1px) scale(.97); }
-@media (max-width: 720px) {
-  .footer-centre { flex: 0 0 auto; }
-  .footer-inner .to-top { order: 3; }
-  .social-footer { gap: 12px; }
-  .social-btn { width: 46px; height: 46px; }
-}
-@media (prefers-reduced-motion: reduce) { .social-btn { transition: none; } }
+/* ---------- Pied de page : Suivez-nous ---------- */
+.footer-suivez { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.footer-suivez strong { color: #fff; font-size: .95rem; }
+.footer-suivez ul { list-style: none; display: flex; gap: 10px; margin: 0; padding: 0; }
+.footer-suivez a { display: inline-block; padding: 6px 14px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; color: #fff; text-decoration: none; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+.footer-suivez a:hover, .footer-suivez a:focus-visible { background: var(--moutarde); border-color: var(--moutarde); color: var(--vert-950); }
+@media (max-width: 900px) { .footer-suivez { justify-content: center; } }
