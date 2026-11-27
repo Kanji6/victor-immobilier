@@ -79,3 +79,95 @@ Pour changer l'adresse de réception, modifiez-la dans votre compte Formspree (p
 ## Publier gratuitement
 
 Mettez le dossier sur GitHub, puis reliez le dépôt à Netlify (ou Cloudflare Pages) : chaque modification poussée sur GitHub met le site à jour automatiquement.
+
+---
+
+# Évolution de novembre 2026 : ce qui a changé et comment le gérer
+
+## Nouvelle structure de la page (ordre des sections)
+Accueil → Nos biens immobiliers → Notre approche → Confier mon bien en gestion → Nos services (accordéon) → Contact (+ carte) → À propos → Journal. Le menu (ordinateur et hamburger mobile) contient toutes ces entrées, dont **Journal**.
+
+## Couleur moutarde et prix
+- Variables dans `css/style.css` : `--moutarde` (jaune moutarde, éléments importants) et `--prix` (rouge des prix).
+- Le logo officiel n'a pas été modifié.
+
+## Biens : informations à renseigner (attributs de chaque `<article class="property">`)
+| Attribut | Effet |
+|---|---|
+| `data-prix="350 000 FCFA"` | affiche « Prix : 350 000 FCFA » en rouge (sinon « Prix : nous contacter ») |
+| `data-adresse="…"` | remplace « Localisation : nous contacter » |
+| `data-statut="À vendre"` ou `"À louer"` | étiquette sur la photo ; c'est ce statut qu'utilisent les boutons « Acheter » et « Location » |
+| `data-ref="…"` | référence, reprise dans les messages |
+| `data-maps="https://maps.app.goo.gl/…"` (lien Google Maps) **ou** `data-lat` + `data-lng` | affiche le bouton « Voir la localisation » de CE bien. **Sans lien valide, le bouton reste masqué.** |
+| `data-photos="assets/images/a.jpg, assets/images/b.jpg"` | photos supplémentaires de la galerie (agrandissement, zoom, flèches) |
+Pour un bureau, un appartement ou un local : copier un bloc `<article>`, changer `data-type` (`villa`, `appartement`, `bureau`, `terrain`, `local`), le badge, le titre et la photo. Ne publier que de vrais biens.
+
+## Vidéo d'accueil (5 secondes)
+Placer le fichier dans `assets/videos/` (ex. `hero.mp4`, silencieuse, légère) puis renseigner `data-src="assets/videos/hero.mp4"` sur `<video id="hero-video">`. Tant que `data-src` est vide, la photo reste affichée. La vidéo ne se lance pas si le visiteur a demandé moins d'animations ou un mode économie de données.
+
+## Formulaires et boîtes e-mail (à configurer)
+- Les trois formulaires (contact, gestion, fenêtre d'un bien) partent vers Formspree (`https://formspree.io/f/mnppygbz` par défaut).
+- Formspree envoie à l'adresse du compte propriétaire du formulaire. Pour répartir vers `contact@`, `commercial@`, `direction@` : créer **un formulaire Formspree par boîte** (adresse de réception différente), puis coller chaque adresse `https://formspree.io/f/…` dans l'objet `ROUTAGE` en haut de la partie « ROUTAGE » de `js/script.js`. Tant qu'il est vide, tout part par le formulaire par défaut. Vérifier les limites du plan Formspree utilisé.
+- La répartition `BOITE_PAR_MOTIF` (qui reçoit quoi) est une **proposition à valider**. La boîte proposée est aussi jointe au message (champ `boite_proposee`).
+- Formulaire intelligent : les champs affichés dépendent du motif (objet `MOTIFS` dans `js/script.js`).
+
+## WhatsApp
+Numéro lu dans `<body data-whatsapp="242044476438">`. Bouton flottant → panneau → « Continuer sur WhatsApp » avec le message prérempli (constante `MESSAGE_WA`).
+
+## Carte de l'agence
+Aperçu **provisoire** établi à partir de l'adresse (signalé sur la page). Pour un marqueur exact : renseigner `data-lat` / `data-lng` (ou `data-embed`) sur `#carte-agence`. Pour ne garder que le lien : `data-apercu="non"`.
+
+## Journal et réseaux sociaux
+- Journal : décommenter et adapter le modèle `<article class="journal-item">` dans `#journal-liste`. Aucun article n'est inventé. Le Journal ne contient plus ni vidéo ni réseaux sociaux.
+- Réseaux sociaux : trois icônes (YouTube, TikTok, Facebook) dans le pied de page. Renseigner l'adresse officielle dans `data-url="https://…"` de chaque `<a class="social-btn">` (bas de `index.html`). Tant que `data-url` est vide, l'icône reste affichée mais ne mène nulle part. Un lien n'est accepté que s'il est en `https` et appartient au bon réseau (youtube.com / youtu.be, tiktok.com, facebook.com / fb.com / fb.me) ; sinon il est ignoré.
+
+## Textes à faire valider par l'agence
+Sections « Notre approche », descriptions des 6 services, types de gestion proposés, texte d'introduction des vidéos.
+
+
+---
+
+# Ajustements du 24 novembre 2026
+
+- **Boutons d'accueil sur mobile :** les 3 boutons restent alignés sur une ligne (de 320 à 720 px de large) ; la taille du texte s'adapte à l'écran (règle `@media (max-width: 720px)` en bas de `css/style.css`). Présentation ordinateur inchangée.
+- **Acheter : Je cherche à acheter / Location : Je cherche à louer :** ces deux boutons filtrent les annonces selon leur `data-statut` (`"À vendre"` ou `"À louer"`). Un bien sans statut renseigné n'apparaît dans aucun des deux résultats. Un second clic sur le bouton actif retire le filtre ; « Voir tous les biens » remet tout à zéro. Ils se combinent avec les filtres de catégorie. Tant qu'aucun bien n'a de statut, un message honnête « Aucun bien à vendre / à louer n'est présenté pour le moment » s'affiche.
+- **Sections repliables :** Notre approche, Nos services, À propos et Journal de l'agence n'affichent d'abord que leur titre ; un clic ouvre, un second clic referme. Les sections sont indépendantes. Le contenu n'a pas été modifié (le libellé « À propos » qui précédait le grand titre est remplacé par le titre cliquable). Le menu fait seulement défiler vers la section ; le bouton « En savoir plus » de À propos ouvre Nos services.
+- **Bouton WhatsApp :** remonté (44 px du bas sur ordinateur, 40 px sur mobile, plus la zone de sécurité des téléphones). Réglage : `.wa-widget` dans `css/style.css`.
+
+
+---
+
+# 3e série d'ajustements (24 novembre 2026)
+
+## ⚠️ Données d'exemple (fictives et provisoires)
+Les 6 annonces portent des valeurs **fictives** pour tester les filtres : `data-ville`, `data-statut`, `data-prix`, `data-adresse`, et `data-demo="oui"`. Un commentaire « DONNÉES FICTIVES ET PROVISOIRES » est placé juste au-dessus de la grille dans `index.html`.
+Pour remplacer par les vraies informations de Victor Immobilier, sur chaque annonce :
+1. corriger `data-ville` (`pointe-noire` ou `brazzaville`), `data-statut` (`À vendre` ou `À louer`), `data-prix`, `data-adresse` ;
+2. **supprimer `data-demo="oui"`**  (repère technique uniquement : aucun avertissement n'est affiché au public).
+Aucune coordonnée GPS ni lien Maps n'a été inventé : `data-lat`, `data-lng` et `data-maps` restent vides et le bouton « Voir la localisation » reste masqué tant qu'un vrai lien n'est pas fourni.
+Les catégories (`data-type`) n'ont pas été changées : elles correspondent aux photos (villas, terrains). Il n'y a donc pas encore d'appartement, de bureau ni de local commercial ; ces filtres affichent le message « Aucun bien ne correspond… ».
+
+## Filtres combinables
+Opération (Acheter / Location) + Ville (Toutes / Pointe-Noire / Brazzaville) + Catégorie fonctionnent ensemble, sans rechargement. Un bien sans statut n'apparaît pas dans Acheter ni Location ; un bien sans ville n'apparaît pas quand une ville est choisie (mais reste visible sans filtre de ville). Le bouton « Réinitialiser les filtres » remet tout à zéro. La logique est dans `js/script.js` (section « Filtres combinables »).
+
+## Autres changements
+- **Boutons d'accueil mobile :** libellé court « Confier mon bien » sur téléphone (le libellé complet reste sur ordinateur et pour les lecteurs d'écran), texte de 11,5 à 14,5 px, boutons de 50 px de haut. Réglages dans le bloc « Boutons d'accueil mobile » de `css/style.css`.
+- **Titres des 4 sections repliables :** cartes cliquables (bordure, coins arrondis, fond, flèche, survol, état ouvert).
+- **Menu :** « Nos services », « À propos », « Journal » (et « Notre approche ») font défiler jusqu'à la section et l'ouvrent automatiquement ; l'adresse `…/#apropos` ouvre aussi la section.
+
+
+---
+
+# 4e série (24 novembre 2026)
+
+- **Messages de précaution retirés de l'interface publique** : bandeau et étiquettes « Exemple », mentions « (exemple) » dans les quartiers, note « Emplacement provisoire » sous la carte, textes « Vidéo à venir » / « Lien … à venir ». Les données fictives des annonces restent (attribut `data-demo="oui"` = simple repère technique) ; les commentaires du code les signalent toujours.
+- **Section « Nos vidéos » supprimée** (voir la 5e série : les cadres vidéo du Journal n'existent plus et les réseaux sociaux sont dans le pied de page).
+- **Rectangles extensibles** : chaque section repliable (`.sect-acc`) contient un seul rectangle `.sect-box` qui englobe le titre (bouton `.sect-toggle`) et le contenu (`.sect-panel`). Le rectangle s'allonge avec son contenu, la flèche se retourne, contenu centré. Styles : bloc « 4e SÉRIE » en bas de `css/style.css`.
+- **Titre CONTACT** : grand titre centré (`.titre-contact`) au-dessus du texte et du formulaire ; informations et formulaires inchangés.
+
+
+---
+
+# 5e série (27 novembre 2026)
+- Suppression des 3 cadres vidéo du Journal (et de leurs icônes de lecture, styles et script).
+- Réseaux sociaux déplacés dans le pied de page : logos SVG YouTube, TikTok, Facebook dans des cadres à bordure verte, effet au survol (uniquement quand un lien est renseigné), alignement centré sur ordinateur et mobile.

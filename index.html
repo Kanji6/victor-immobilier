@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Victor Immobilier | Agence immobilière à Pointe-Noire</title>
-  <meta name="description" content="Victor Immobilier, agence immobilière à Pointe-Noire (République du Congo) : vente et location de villas, appartements et maisons.">
+  <title>Victor Immobilier | Agence immobilière · République du Congo</title>
+  <meta name="description" content="Victor Immobilier, agence immobilière en République du Congo : vente, location et gestion de villas, appartements, bureaux, terrains et locaux commerciaux.">
   <meta name="theme-color" content="#123524">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
-<!-- NUMÉRO WHATSAPP DE L'AGENCE : indicatif + numéro, sans « + » ni espaces (ex. 242061234567). Voir le README. -->
-<body data-whatsapp="242000000000">
+<!-- NUMÉRO WHATSAPP OFFICIEL DE L'AGENCE : indicatif + numéro, sans « + » ni espaces. Voir le README. -->
+<body data-whatsapp="242044476438">
 
   <a class="skip-link" href="#contenu">Aller au contenu</a>
 
@@ -29,12 +30,15 @@
       <nav class="main-nav" id="menu" aria-label="Navigation principale">
         <ul>
           <li><a href="#accueil" class="active">Accueil</a></li>
-          <li><a href="#apropos">À propos</a></li>
           <li><a href="#biens">Nos biens</a></li>
+          <li><a href="#approche">Notre approche</a></li>
+          <li><a href="#gestion">Confier mon bien</a></li>
           <li><a href="#services">Nos services</a></li>
           <li><a href="#contact">Contact</a></li>
+          <li><a href="#apropos">À propos</a></li>
+          <li><a href="#journal">Journal</a></li>
         </ul>
-        <a class="btn btn-solid nav-cta" href="#contact">Nous contacter</a>
+        <a class="btn btn-or nav-cta" href="#gestion">Confier mon bien en gestion</a>
       </nav>
 
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
@@ -47,16 +51,23 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="accueil">
-      <!-- Photo de fond du hero (pleine largeur de la section) -->
+      <!-- Fond du hero : la photo actuelle. Pour une vidéo de 5 secondes, voir le README (data-src de #hero-video). -->
       <div class="hero-photo">
         <img src="assets/images/accueil-villa-piscine.jpg" alt="Villa à étage aux murs orangés, avec piscine et jardin" width="1036" height="771" fetchpriority="high">
+        <video class="hero-video" id="hero-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" hidden
+               poster="assets/images/accueil-villa-piscine.jpg" data-src=""></video>
       </div>
       <div class="container hero-grid">
         <div class="hero-text">
-          <p class="eyebrow"><span>Agence immobilière · Pointe-Noire</span></p>
+          <p class="hero-brand">
+            <span class="hero-brand-nom">VICTOR IMMOBILIER</span>
+            <span class="hero-brand-sub">Agence immobilière · République du Congo</span>
+          </p>
           <h1>Trouvez le bien <br><span class="script underlined">qui vous ressemble</span></h1>
-          <p class="lead">Victor Immobilier vous accompagne dans la vente et la location de villas, d'appartements et de maisons à Pointe-Noire.</p>
+          <p class="lead">Victor Immobilier vous accompagne dans la vente et la location de villas, d'appartements et de maisons en République du Congo.</p>
+          <p class="lead lead-2">Accompagnement immobilier, gestion de vos biens, achat, location et conseil : un interlocuteur à votre écoute pour chaque étape de votre projet.</p>
           <div class="hero-actions">
+            <a class="btn btn-or btn-large" href="#gestion" aria-label="Confier mon bien en gestion"><span class="lib-long">Confier mon bien en gestion</span><span class="lib-court" aria-hidden="true">Confier mon bien</span></a>
             <a class="btn btn-solid" href="#biens">Voir nos biens</a>
             <a class="btn btn-outline" href="#contact">Nous contacter <span aria-hidden="true">→</span></a>
           </div>
@@ -64,251 +75,375 @@
       </div>
     </section>
 
-    <!-- ============ À PROPOS ============ -->
-    <section class="about" id="apropos">
-      <div class="container">
-        <p class="eyebrow eyebrow-right eyebrow-light reveal">À propos</p>
-        <h2 class="about-title reveal">Votre <span class="script">partenaire</span> immobilier à Pointe-Noire.</h2>
-        <hr class="rule">
-
-        <div class="about-grid">
-          <!-- Pas de chiffres inventés : ce sont les domaines d'activité de l'agence -->
-          <ul class="about-keys reveal">
-            <li>
-              <strong>Vente</strong>
-              <span>Villas, appartements et maisons à acheter.</span>
-            </li>
-            <li>
-              <strong>Location</strong>
-              <span>Biens proposés à la location.</span>
-            </li>
-            <li>
-              <strong>Conseil</strong>
-              <span>Un interlocuteur pour votre projet.</span>
-            </li>
-          </ul>
-
-          <div class="about-text reveal">
-            <p>Victor Immobilier est une agence immobilière basée à Pointe-Noire, en République du Congo. Elle présente des villas, des appartements et des maisons, à la vente comme à la location.</p>
-            <a class="btn btn-light" href="#services">En savoir plus</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SERVICES ============ -->
-    <!-- Textes proposés : à vérifier et corriger avec l'agence -->
-    <section class="services" id="services">
-      <div class="container">
-        <p class="eyebrow eyebrow-center reveal">Nos services</p>
-        <h2 class="section-title reveal">Des services pensés pour <span class="script">votre projet</span> immobilier</h2>
-
-        <ul class="service-list">
-          <li class="service-row reveal">
-            <div>
-              <h3>Vente de biens immobiliers</h3>
-              <p>Villas, appartements et maisons proposés à la vente.</p>
-            </div>
-            <a class="arrow-btn" href="#biens" aria-label="Voir les biens à vendre">→</a>
-          </li>
-          <li class="service-row reveal">
-            <div>
-              <h3>Location de biens</h3>
-              <p>Villas, appartements et maisons proposés à la location.</p>
-            </div>
-            <a class="arrow-btn" href="#biens" aria-label="Voir les biens à louer">→</a>
-          </li>
-          <li class="service-row reveal">
-            <div>
-              <h3>Présentation et visite des biens</h3>
-              <p>Découvrez les biens présentés par l'agence et prenez contact pour les visiter.</p>
-            </div>
-            <a class="arrow-btn" href="#contact" aria-label="Demander une visite">→</a>
-          </li>
-          <li class="service-row reveal">
-            <div>
-              <h3>Conseil et accompagnement</h3>
-              <p>Échangez avec l'agence pour préciser votre recherche ou votre projet.</p>
-            </div>
-            <a class="arrow-btn" href="#contact" aria-label="Demander un conseil">→</a>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ BANDEAU APPROCHE ============ -->
-    <!-- Phrase d'accroche proposée : aucune promesse chiffrée -->
-    <section class="value-band">
-      <div class="container reveal">
-        <p class="eyebrow eyebrow-light eyebrow-small">Notre approche</p>
-        <p class="value-text">Chaque projet immobilier mérite une <span class="script">écoute attentive</span> et des <span class="script">conseils clairs</span>.</p>
-      </div>
-    </section>
-
-    <!-- ============ NOS BIENS ============ -->
+    <!-- ============ NOS BIENS IMMOBILIERS ============ -->
     <!--
       Chaque bien est un bloc <article class="property"> (voir le README pour en ajouter).
       Les localisations, prix et statuts (à vendre / à louer) n'ont pas été fournis : ils ne sont pas inventés.
-      Attributs facultatifs sur chaque <article> : data-ref="RÉF-001" (référence) et data-statut="À vendre" ou "À louer".
-      Ils sont transmis à l'agence dans chaque demande dès qu'ils existent.
+      Attributs facultatifs sur chaque <article> :
+        data-ref="RÉF-001"   référence          data-statut="À vendre" ou "À louer"      data-prix="…"  prix affiché en rouge
+        data-type="villa | appartement | bureau | terrain | local"   (catégorie utilisée par les filtres)
+        Localisation : data-maps="lien Google Maps" OU data-lat + data-lng OU data-adresse="adresse"
+                       → le bouton « Voir la localisation » n'apparaît que si l'une de ces informations est renseignée.
+        data-photos="assets/images/photo2.jpg|assets/images/photo3.jpg"   photos supplémentaires de la galerie du bien
     -->
     <section class="properties" id="biens">
       <div class="container">
-        <div class="properties-head">
-          <div class="reveal">
-            <p class="eyebrow">Nos biens</p>
-            <h2 class="section-title left">Les biens <span class="script">présentés</span> par l'agence</h2>
-          </div>
-          <div class="properties-side reveal">
-            <p>Villas, maisons et terrains présentés par Victor Immobilier. Contactez l'agence pour connaître la localisation, le prix et les conditions de chaque bien.</p>
-            <a class="btn btn-solid btn-small" href="#contact">Nous contacter</a>
-          </div>
+        <p class="eyebrow eyebrow-center reveal">Villas · Appartements · Bureaux · Terrains · Locaux commerciaux</p>
+        <h2 class="titre-section reveal">Nos biens immobiliers</h2>
+        <p class="intro-section reveal">Les biens présentés par Victor Immobilier. Contactez l'agence pour connaître la localisation, le prix et les conditions de chaque bien.</p>
+        <div class="intentions reveal" role="group" aria-label="Choisir une intention">
+          <button type="button" class="intention" data-intention="vente" aria-pressed="false">Acheter : Je cherche à acheter</button>
+          <button type="button" class="intention" data-intention="location" aria-pressed="false">Location : Je cherche à louer</button>
         </div>
+        <p class="intention-etat" id="intention-etat" role="status" aria-live="polite" hidden><span id="intention-texte"></span> <button type="button" class="intention-reset" id="intention-reset">Réinitialiser les filtres</button></p>
 
-        <div class="filters reveal" role="group" aria-label="Filtrer les biens">
+        <div class="filters filters-ville reveal" role="group" aria-label="Filtrer les biens par ville">
+          <button type="button" class="filter is-active" data-ville-filter="tous">Toutes les villes</button>
+          <button type="button" class="filter" data-ville-filter="pointe-noire">Pointe-Noire</button>
+          <button type="button" class="filter" data-ville-filter="brazzaville">Brazzaville</button>
+        </div>
+        <div class="filters reveal" role="group" aria-label="Filtrer les biens par catégorie">
           <button type="button" class="filter is-active" data-filter="tous">Tous</button>
-          <button type="button" class="filter" data-filter="maison">Villas et maisons</button>
+          <button type="button" class="filter" data-filter="villa">Villas</button>
+          <button type="button" class="filter" data-filter="appartement">Appartements</button>
+          <button type="button" class="filter" data-filter="bureau">Bureaux</button>
           <button type="button" class="filter" data-filter="terrain">Terrains</button>
+          <button type="button" class="filter" data-filter="local">Locaux commerciaux</button>
         </div>
-
+                <!-- ==================================================================================
+             DONNÉES FICTIVES ET PROVISOIRES (démonstration des filtres) : data-ville, data-statut, data-prix et
+             data-adresse des 6 annonces ci-dessous sont des EXEMPLES, pas des informations de Victor Immobilier.
+             À remplacer par les informations officielles : modifier ces 4 attributs sur chaque annonce, puis
+             supprimer ensuite data-demo="oui" (simple repère technique : plus aucun affichage public n'y est lié).
+             Valeurs : data-ville = pointe-noire | brazzaville ; data-statut = À vendre | À louer.
+             Aucune localisation exacte n'est inventée : data-lat, data-lng et data-maps restent vides (bouton masqué).
+             ================================================================================== -->
         <div class="property-grid">
-          <article class="property reveal" id="bien-villa-piscine" data-type="maison">
+          <article class="property reveal" id="bien-villa-piscine" data-type="villa" data-ref="" data-ville="pointe-noire" data-demo="oui" data-statut="À louer" data-prix="850 000 FCFA / mois" data-adresse="Zone résidentielle, Pointe-Noire" data-lat="" data-lng="" data-maps="" data-photos="">
             <div class="property-photo">
-              <img src="assets/images/villa-piscine.jpg" alt="Piscine rectangulaire entourée de dalles grises, devant une villa" width="1035" height="780" loading="lazy">
+              <button type="button" class="photo-open" data-action="agrandir" aria-label="Agrandir la photo : Villa avec piscine">
+                <img src="assets/images/villa-piscine.jpg" alt="Piscine rectangulaire entourée de dalles grises, devant une villa" width="1035" height="780" loading="lazy">
+                <span class="zoom-hint" aria-hidden="true">⤢</span>
+              </button>
               <span class="badge">Villa</span>
+              <span class="statut-tag" hidden></span>
             </div>
             <div class="property-info">
               <h3>Villa avec piscine</h3>
-              <p class="place"><span aria-hidden="true">📍</span> Localisation : nous contacter</p>
-              <p class="meta">Prix et détails : nous contacter</p>
+              <p class="place"><span aria-hidden="true">📍</span> <span class="place-text">Localisation : nous contacter</span></p>
+              <p class="prix">Prix : nous contacter</p>
+              <p class="meta">Détails : nous contacter</p>
             </div>
             <div class="property-actions">
               <button type="button" class="btn btn-solid btn-small" data-action="info">Demander des informations</button>
-              <button type="button" class="btn btn-outline btn-small" data-action="visite">Organiser une visite</button>
+              <button type="button" class="btn btn-or btn-small" data-action="visite">Organiser une visite</button>
               <a class="btn btn-wa btn-small" data-action="whatsapp" href="#contact" target="_blank" rel="noopener">Contacter sur WhatsApp</a>
+              <a class="btn btn-outline btn-small loc-btn" data-action="localisation" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">📍</span> Voir la localisation</a>
             </div>
           </article>
 
-          <article class="property reveal" id="bien-terrain-lotissement" data-type="terrain">
+          <article class="property reveal" id="bien-terrain-lotissement" data-type="terrain" data-ref="" data-ville="pointe-noire" data-demo="oui" data-statut="À vendre" data-prix="18 000 000 FCFA" data-adresse="Zone périphérique, Pointe-Noire" data-lat="" data-lng="" data-maps="" data-photos="">
             <div class="property-photo">
-              <img src="assets/images/terrain-lotissement.jpg" alt="Terrain herbeux avec des maisons en arrière-plan" width="1038" height="776" loading="lazy">
+              <button type="button" class="photo-open" data-action="agrandir" aria-label="Agrandir la photo : Terrain">
+                <img src="assets/images/terrain-lotissement.jpg" alt="Terrain herbeux avec des maisons en arrière-plan" width="1038" height="776" loading="lazy">
+                <span class="zoom-hint" aria-hidden="true">⤢</span>
+              </button>
               <span class="badge">Terrain</span>
+              <span class="statut-tag" hidden></span>
             </div>
             <div class="property-info">
               <h3>Terrain</h3>
-              <p class="place"><span aria-hidden="true">📍</span> Localisation : nous contacter</p>
-              <p class="meta">Prix et détails : nous contacter</p>
+              <p class="place"><span aria-hidden="true">📍</span> <span class="place-text">Localisation : nous contacter</span></p>
+              <p class="prix">Prix : nous contacter</p>
+              <p class="meta">Détails : nous contacter</p>
             </div>
             <div class="property-actions">
               <button type="button" class="btn btn-solid btn-small" data-action="info">Demander des informations</button>
-              <button type="button" class="btn btn-outline btn-small" data-action="visite">Organiser une visite</button>
+              <button type="button" class="btn btn-or btn-small" data-action="visite">Organiser une visite</button>
               <a class="btn btn-wa btn-small" data-action="whatsapp" href="#contact" target="_blank" rel="noopener">Contacter sur WhatsApp</a>
+              <a class="btn btn-outline btn-small loc-btn" data-action="localisation" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">📍</span> Voir la localisation</a>
             </div>
           </article>
 
-          <article class="property reveal" id="bien-maison-etage-jardin" data-type="maison">
+          <article class="property reveal" id="bien-maison-etage-jardin" data-type="villa" data-ref="" data-ville="brazzaville" data-demo="oui" data-statut="À vendre" data-prix="95 000 000 FCFA" data-adresse="Zone résidentielle, Brazzaville" data-lat="" data-lng="" data-maps="" data-photos="">
             <div class="property-photo">
-              <img src="assets/images/maison-etage-jardin.jpg" alt="Maison à étage avec balcon, jardin et allée centrale" width="1035" height="770" loading="lazy">
-              <span class="badge">Maison</span>
+              <button type="button" class="photo-open" data-action="agrandir" aria-label="Agrandir la photo : Villa à étage avec jardin">
+                <img src="assets/images/maison-etage-jardin.jpg" alt="Maison à étage avec balcon, jardin et allée centrale" width="1035" height="770" loading="lazy">
+                <span class="zoom-hint" aria-hidden="true">⤢</span>
+              </button>
+              <span class="badge">Villa</span>
+              <span class="statut-tag" hidden></span>
             </div>
             <div class="property-info">
-              <h3>Maison à étage avec jardin</h3>
-              <p class="place"><span aria-hidden="true">📍</span> Localisation : nous contacter</p>
-              <p class="meta">Prix et détails : nous contacter</p>
+              <h3>Villa à étage avec jardin</h3>
+              <p class="place"><span aria-hidden="true">📍</span> <span class="place-text">Localisation : nous contacter</span></p>
+              <p class="prix">Prix : nous contacter</p>
+              <p class="meta">Détails : nous contacter</p>
             </div>
             <div class="property-actions">
               <button type="button" class="btn btn-solid btn-small" data-action="info">Demander des informations</button>
-              <button type="button" class="btn btn-outline btn-small" data-action="visite">Organiser une visite</button>
+              <button type="button" class="btn btn-or btn-small" data-action="visite">Organiser une visite</button>
               <a class="btn btn-wa btn-small" data-action="whatsapp" href="#contact" target="_blank" rel="noopener">Contacter sur WhatsApp</a>
+              <a class="btn btn-outline btn-small loc-btn" data-action="localisation" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">📍</span> Voir la localisation</a>
             </div>
           </article>
 
-          <article class="property reveal" id="bien-villa-jardin-allee" data-type="maison">
+          <article class="property reveal" id="bien-villa-jardin-allee" data-type="villa" data-ref="" data-ville="brazzaville" data-demo="oui" data-statut="À louer" data-prix="700 000 FCFA / mois" data-adresse="Quartier calme, Brazzaville" data-lat="" data-lng="" data-maps="" data-photos="">
             <div class="property-photo">
-              <img src="assets/images/villa-jardin-allee.jpg" alt="Villa grise avec allée pavée, pelouse et garage" width="1037" height="773" loading="lazy">
+              <button type="button" class="photo-open" data-action="agrandir" aria-label="Agrandir la photo : Villa avec jardin et garage">
+                <img src="assets/images/villa-jardin-allee.jpg" alt="Villa grise avec allée pavée, pelouse et garage" width="1037" height="773" loading="lazy">
+                <span class="zoom-hint" aria-hidden="true">⤢</span>
+              </button>
               <span class="badge">Villa</span>
+              <span class="statut-tag" hidden></span>
             </div>
             <div class="property-info">
               <h3>Villa avec jardin et garage</h3>
-              <p class="place"><span aria-hidden="true">📍</span> Localisation : nous contacter</p>
-              <p class="meta">Prix et détails : nous contacter</p>
+              <p class="place"><span aria-hidden="true">📍</span> <span class="place-text">Localisation : nous contacter</span></p>
+              <p class="prix">Prix : nous contacter</p>
+              <p class="meta">Détails : nous contacter</p>
             </div>
             <div class="property-actions">
               <button type="button" class="btn btn-solid btn-small" data-action="info">Demander des informations</button>
-              <button type="button" class="btn btn-outline btn-small" data-action="visite">Organiser une visite</button>
+              <button type="button" class="btn btn-or btn-small" data-action="visite">Organiser une visite</button>
               <a class="btn btn-wa btn-small" data-action="whatsapp" href="#contact" target="_blank" rel="noopener">Contacter sur WhatsApp</a>
+              <a class="btn btn-outline btn-small loc-btn" data-action="localisation" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">📍</span> Voir la localisation</a>
             </div>
           </article>
 
-          <article class="property reveal" id="bien-propriete-piscine-vue-mer" data-type="maison">
+          <article class="property reveal" id="bien-propriete-piscine-vue-mer" data-type="villa" data-ref="" data-ville="pointe-noire" data-demo="oui" data-statut="À vendre" data-prix="180 000 000 FCFA" data-adresse="Secteur côtier, Pointe-Noire" data-lat="" data-lng="" data-maps="" data-photos="">
             <div class="property-photo">
-              <img src="assets/images/propriete-piscine-vue-mer.jpg" alt="Piscine et palmiers vus depuis un balcon, avec la mer à l'horizon" width="848" height="606" loading="lazy">
+              <button type="button" class="photo-open" data-action="agrandir" aria-label="Agrandir la photo : Propriété avec piscine et vue sur la mer">
+                <img src="assets/images/propriete-piscine-vue-mer.jpg" alt="Piscine et palmiers vus depuis un balcon, avec la mer à l'horizon" width="848" height="606" loading="lazy">
+                <span class="zoom-hint" aria-hidden="true">⤢</span>
+              </button>
               <span class="badge">Villa</span>
+              <span class="statut-tag" hidden></span>
             </div>
             <div class="property-info">
               <h3>Propriété avec piscine et vue sur la mer</h3>
-              <p class="place"><span aria-hidden="true">📍</span> Localisation : nous contacter</p>
-              <p class="meta">Prix et détails : nous contacter</p>
+              <p class="place"><span aria-hidden="true">📍</span> <span class="place-text">Localisation : nous contacter</span></p>
+              <p class="prix">Prix : nous contacter</p>
+              <p class="meta">Détails : nous contacter</p>
             </div>
             <div class="property-actions">
               <button type="button" class="btn btn-solid btn-small" data-action="info">Demander des informations</button>
-              <button type="button" class="btn btn-outline btn-small" data-action="visite">Organiser une visite</button>
+              <button type="button" class="btn btn-or btn-small" data-action="visite">Organiser une visite</button>
               <a class="btn btn-wa btn-small" data-action="whatsapp" href="#contact" target="_blank" rel="noopener">Contacter sur WhatsApp</a>
+              <a class="btn btn-outline btn-small loc-btn" data-action="localisation" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">📍</span> Voir la localisation</a>
             </div>
           </article>
 
-          <article class="property reveal" id="bien-terrain-vue-degagee" data-type="terrain">
+          <article class="property reveal" id="bien-terrain-vue-degagee" data-type="terrain" data-ref="" data-ville="brazzaville" data-demo="oui" data-statut="À vendre" data-prix="12 500 000 FCFA" data-adresse="Zone en développement, Brazzaville" data-lat="" data-lng="" data-maps="" data-photos="">
             <div class="property-photo">
-              <img src="assets/images/terrain-vue-degagee.jpg" alt="Grand terrain herbeux avec vue dégagée jusqu'à l'horizon" width="853" height="629" loading="lazy">
+              <button type="button" class="photo-open" data-action="agrandir" aria-label="Agrandir la photo : Terrain avec vue dégagée">
+                <img src="assets/images/terrain-vue-degagee.jpg" alt="Grand terrain herbeux avec vue dégagée jusqu'à l'horizon" width="853" height="629" loading="lazy">
+                <span class="zoom-hint" aria-hidden="true">⤢</span>
+              </button>
               <span class="badge">Terrain</span>
+              <span class="statut-tag" hidden></span>
             </div>
             <div class="property-info">
               <h3>Terrain avec vue dégagée</h3>
-              <p class="place"><span aria-hidden="true">📍</span> Localisation : nous contacter</p>
-              <p class="meta">Prix et détails : nous contacter</p>
+              <p class="place"><span aria-hidden="true">📍</span> <span class="place-text">Localisation : nous contacter</span></p>
+              <p class="prix">Prix : nous contacter</p>
+              <p class="meta">Détails : nous contacter</p>
             </div>
             <div class="property-actions">
               <button type="button" class="btn btn-solid btn-small" data-action="info">Demander des informations</button>
-              <button type="button" class="btn btn-outline btn-small" data-action="visite">Organiser une visite</button>
+              <button type="button" class="btn btn-or btn-small" data-action="visite">Organiser une visite</button>
               <a class="btn btn-wa btn-small" data-action="whatsapp" href="#contact" target="_blank" rel="noopener">Contacter sur WhatsApp</a>
+              <a class="btn btn-outline btn-small loc-btn" data-action="localisation" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">📍</span> Voir la localisation</a>
             </div>
           </article>
+
+          <!--
+            MODÈLE POUR AJOUTER UN BIEN (par exemple des bureaux à louer) : copier un bloc <article> ci-dessus,
+            puis changer data-type, data-ville, data-statut, data-prix, la photo, le titre et le badge (sans data-demo). Ne publier que de vrais biens.
+          -->
         </div>
+
+        <div class="empty-state" id="aucun-bien" hidden>
+          <p>Aucun bien ne correspond aux critères sélectionnés.</p>
+          <p>Modifiez vos filtres ou contactez l'agence : elle pourra vous renseigner sur les biens disponibles.</p>
+          <a class="btn btn-solid btn-small" href="#contact">Nous contacter</a>
+          <button type="button" class="btn btn-outline btn-small" id="vide-reset" hidden>Réinitialiser les filtres</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NOTRE APPROCHE ============ -->
+    <!-- Textes proposés : aucune certification ni promesse chiffrée. À valider avec l'agence. -->
+    <section class="approche sect-acc" id="approche">
+      <div class="container">
+        <div class="sect-box">
+        <h2 class="titre-section titre-clair sect-titre reveal"><button type="button" class="sect-toggle" id="sect-btn-approche" aria-expanded="false" aria-controls="sect-panel-approche"><span>Notre approche</span><span class="sect-icone" aria-hidden="true"></span></button></h2>
+        <div class="sect-panel" id="sect-panel-approche" role="region" aria-labelledby="sect-btn-approche"><div class="sect-contenu"><div class="sect-interieur">
+        <p class="value-text reveal">Chaque projet immobilier mérite une <span class="script">écoute attentive</span> et des <span class="script">conseils clairs</span>.</p>
+        <ul class="approche-grille">
+          <li class="reveal"><span class="approche-num">01</span><h3>Comprendre votre projet</h3><p>Nous prenons le temps d'écouter votre besoin, vos critères et vos contraintes.</p></li>
+          <li class="reveal"><span class="approche-num">02</span><h3>Vous conseiller clairement</h3><p>Nous vous présentons les biens et les démarches de façon simple et transparente.</p></li>
+          <li class="reveal"><span class="approche-num">03</span><h3>Rester à vos côtés</h3><p>Un interlocuteur pour vous accompagner, du premier contact jusqu'à la visite.</p></li>
+        </ul>
+      </div></div></div>
+      </div><!-- /.sect-box -->
+      </div>
+    </section>
+
+    <!-- ============ CONFIER MON BIEN EN GESTION ============ -->
+    <section class="gestion" id="gestion">
+      <div class="container">
+        <h2 class="titre-section reveal">Confier mon bien en gestion</h2>
+        <p class="intro-section reveal">Vous êtes propriétaire d'une villa, d'un appartement, d'un bureau, d'un terrain ou d'un local commercial ? Confiez-le à Victor Immobilier.</p>
+        <div class="gestion-grid">
+          <div class="gestion-texte reveal">
+            <h3>Comment ça se passe ?</h3>
+            <ol class="etapes">
+              <li><strong>Vous remplissez le formulaire</strong><span>en quelques lignes : votre bien, sa localisation, le type de gestion souhaité.</span></li>
+              <li><strong>L'agence vous recontacte</strong><span>pour échanger sur votre situation et vos attentes.</span></li>
+              <li><strong>Vous décidez ensemble</strong><span>de la suite à donner à votre demande.</span></li>
+            </ol>
+            <p class="note-section">Pour un échange direct : <a href="tel:+242044476438">+242 04 447 64 38</a> (téléphone et WhatsApp).</p>
+          </div>
+
+          <form class="contact-form reveal" id="form-gestion" action="https://formspree.io/f/mnppygbz" method="POST" novalidate>
+            <h3 class="form-titre">Demande de mise en gestion</h3>
+            <div class="field">
+              <label for="g-nom">Nom et prénom *</label>
+              <input type="text" id="g-nom" name="nom" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="g-tel">Numéro de téléphone *</label>
+              <input type="tel" id="g-tel" name="telephone" autocomplete="tel" required>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="g-type">Type de bien *</label>
+                <select id="g-type" name="type_de_bien" required><option value="">Choisir…</option><option>Villa</option><option>Appartement</option><option>Bureau</option><option>Terrain</option><option>Local commercial</option><option>Autre</option></select>
+              </div>
+              <div class="field">
+                <label for="g-loc">Localisation du bien *</label>
+                <input type="text" id="g-loc" name="localisation_du_bien" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="g-gestion">Type de gestion souhaité *</label>
+              <select id="g-gestion" name="type_de_gestion" required><option value="">Choisir…</option><option>Gestion locative</option><option>Gestion complète du bien</option><option>Autre (à préciser dans le message)</option></select>
+            </div>
+            <div class="field">
+              <label for="g-msg">Message complémentaire</label>
+              <textarea id="g-msg" name="message" rows="3"></textarea>
+            </div>
+            <input type="hidden" name="motif" value="Confier mon bien en gestion">
+            <input type="hidden" name="_subject" value="Demande de mise en gestion : site Victor Immobilier">
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+            <button class="btn btn-or" type="submit">Envoyer ma demande de gestion</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+
+            <div class="form-success" hidden tabindex="-1">
+              <span class="success-icon" aria-hidden="true">✓</span>
+              <h3>Demande envoyée</h3>
+              <p>Merci. Votre demande de mise en gestion a bien été transmise à Victor Immobilier, qui vous recontactera.</p>
+              <button class="btn btn-outline form-again" type="button">Envoyer une autre demande</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NOS SERVICES (accordéon) ============ -->
+    <!-- Textes proposés : à vérifier et corriger avec l'agence -->
+    <section class="services sect-acc" id="services">
+      <div class="container">
+        <div class="sect-box">
+        <h2 class="titre-section sect-titre reveal"><button type="button" class="sect-toggle" id="sect-btn-services" aria-expanded="false" aria-controls="sect-panel-services"><span>Nos services</span><span class="sect-icone" aria-hidden="true"></span></button></h2>
+        <div class="sect-panel" id="sect-panel-services" role="region" aria-labelledby="sect-btn-services"><div class="sect-contenu"><div class="sect-interieur">
+        <p class="intro-section reveal">Cliquez sur un service pour en savoir plus.</p>
+        <div class="accordeon" id="accordeon-services">
+          <div class="acc-item reveal">
+            <h3><button type="button" class="acc-btn" id="acc-btn-1" aria-expanded="false" aria-controls="acc-1"><span>Achat et vente de biens immobiliers</span><span class="acc-icone" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="acc-1" role="region" aria-labelledby="acc-btn-1">
+              <div class="acc-contenu"><p>Vous souhaitez acheter ou vendre une villa, un appartement, un bureau, un terrain ou un local commercial ? L’agence vous renseigne et vous accompagne dans votre démarche.</p><div class="acc-liens"><a class="acc-lien" href="#contact" data-motif="acheter">Acheter un bien <span aria-hidden="true">→</span></a><a class="acc-lien" href="#contact" data-motif="vendre">Vendre un bien <span aria-hidden="true">→</span></a></div></div>
+            </div>
+          </div>
+          <div class="acc-item reveal">
+            <h3><button type="button" class="acc-btn" id="acc-btn-2" aria-expanded="false" aria-controls="acc-2"><span>Location de biens immobiliers</span><span class="acc-icone" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="acc-2" role="region" aria-labelledby="acc-btn-2">
+              <div class="acc-contenu"><p>Vous cherchez un bien à louer, ou vous souhaitez mettre le vôtre en location ? Précisez votre besoin à l’agence.</p><div class="acc-liens"><a class="acc-lien" href="#contact" data-motif="louer">Louer un bien <span aria-hidden="true">→</span></a></div></div>
+            </div>
+          </div>
+          <div class="acc-item reveal">
+            <h3><button type="button" class="acc-btn" id="acc-btn-3" aria-expanded="false" aria-controls="acc-3"><span>Gestion immobilière</span><span class="acc-icone" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="acc-3" role="region" aria-labelledby="acc-btn-3">
+              <div class="acc-contenu"><p>Propriétaires : vous pouvez confier votre bien à l’agence pour en assurer la gestion. Remplissez le formulaire dédié pour être recontacté.</p><div class="acc-liens"><a class="acc-lien" href="#gestion">Confier mon bien en gestion <span aria-hidden="true">→</span></a></div></div>
+            </div>
+          </div>
+          <div class="acc-item reveal">
+            <h3><button type="button" class="acc-btn" id="acc-btn-4" aria-expanded="false" aria-controls="acc-4"><span>Conseil et accompagnement</span><span class="acc-icone" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="acc-4" role="region" aria-labelledby="acc-btn-4">
+              <div class="acc-contenu"><p>Échangez avec l’agence pour préciser votre projet, votre recherche ou vos questions avant de vous décider.</p><div class="acc-liens"><a class="acc-lien" href="#contact" data-motif="conseil">Demander un conseil <span aria-hidden="true">→</span></a></div></div>
+            </div>
+          </div>
+          <div class="acc-item reveal">
+            <h3><button type="button" class="acc-btn" id="acc-btn-5" aria-expanded="false" aria-controls="acc-5"><span>Construction</span><span class="acc-icone" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="acc-5" role="region" aria-labelledby="acc-btn-5">
+              <div class="acc-contenu"><p>Vous avez un projet de construction ? Présentez-le à l’agence, qui étudie votre demande avec vous.</p><div class="acc-liens"><a class="acc-lien" href="#contact" data-motif="construction">Parler de mon projet <span aria-hidden="true">→</span></a></div></div>
+            </div>
+          </div>
+          <div class="acc-item reveal">
+            <h3><button type="button" class="acc-btn" id="acc-btn-6" aria-expanded="false" aria-controls="acc-6"><span>Rénovation</span><span class="acc-icone" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="acc-6" role="region" aria-labelledby="acc-btn-6">
+              <div class="acc-contenu"><p>Vous envisagez de rénover un bien ? Décrivez votre besoin à l’agence pour en discuter.</p><div class="acc-liens"><a class="acc-lien" href="#contact" data-motif="construction">Parler de mon projet <span aria-hidden="true">→</span></a></div></div>
+            </div>
+          </div>
+        </div>
+      </div></div></div>
+      </div><!-- /.sect-box -->
       </div>
     </section>
 
     <!-- ============ CONTACT ============ -->
     <section class="contact" id="contact">
+      <div class="container contact-entete">
+        <h2 class="titre-section titre-clair titre-contact reveal">Contact</h2>
+      </div>
       <div class="container contact-grid">
         <div class="contact-text reveal">
-          <p class="eyebrow eyebrow-light">Contact</p>
           <h2>Un projet immobilier ? <span class="script">Parlons-en.</span></h2>
           <p>Achat, location, visite ou simple renseignement : écrivez à l'agence, elle vous répondra.</p>
 
-          <!-- COORDONNÉES : valeurs provisoires, à remplacer (voir README) -->
+          <!-- COORDONNÉES OFFICIELLES de Victor Immobilier -->
           <ul class="contact-list">
             <li>
               <span class="label">Téléphone</span>
-              <a href="tel:+242000000000" data-placeholder="le numéro de téléphone">+242 XX XXX XXXX <small>(à renseigner)</small></a>
+              <a href="tel:+242044476438">+242 04 447 64 38</a>
             </li>
             <li>
               <span class="label">WhatsApp</span>
-              <a id="lien-whatsapp-contact" href="https://wa.me/242000000000" target="_blank" rel="noopener" data-placeholder="le numéro WhatsApp">Écrire sur WhatsApp <small>(numéro à renseigner)</small></a>
+              <a id="lien-whatsapp-contact" href="https://wa.me/242044476438?text=Bonjour%20Victor%20Immobilier%20%21%20%F0%9F%91%8B%20Je%20souhaite%20obtenir%20des%20informations%20concernant%20vos%20services%20immobiliers.%20Pourriez-vous%20m%27accompagner%20dans%20ma%20d%C3%A9marche%20%3F" target="_blank" rel="noopener">Écrire sur WhatsApp · +242 04 447 64 38</a>
             </li>
             <li>
-              <span class="label">E-mail</span>
-              <a href="mailto:contact@exemple.com" data-placeholder="l'adresse e-mail">adresse e-mail <small>(à renseigner)</small></a>
+              <span class="label">E-mail · Contact</span>
+              <a href="mailto:contact.victorimmobilier@gmail.com">contact.victorimmobilier@gmail.com</a>
+            </li>
+            <li>
+              <span class="label">E-mail · Commercial</span>
+              <a href="mailto:commercial.victorimmobilier@gmail.com">commercial.victorimmobilier@gmail.com</a>
+            </li>
+            <li>
+              <span class="label">E-mail · Direction</span>
+              <a href="mailto:direction.victorimmobilier@gmail.com">direction.victorimmobilier@gmail.com</a>
             </li>
             <li>
               <span class="label">Localisation</span>
-              <span>112, avenue Tchicaya U’Tamsi, Mpita<br>Pointe-Noire, Congo <small>(en face de Pouabou)</small></span>
+              <span>112, avenue Tchicaya U’Tamsi, Mpita<br>Pointe-Noire, République du Congo <small>(en face de Pouabou)</small></span>
             </li>
           </ul>
         </div>
 
         <!--
-          FORMULAIRE : relié à Formspree (méthode POST). Les messages arrivent dans la boîte mail
-          du compte Formspree. Si le JavaScript est désactivé, l'envoi classique fonctionne aussi.
+          FORMULAIRE INTELLIGENT : relié à Formspree (méthode POST). Les champs affichés dépendent du motif choisi
+          (voir MOTIFS dans js/script.js). Si le JavaScript est désactivé, l'envoi classique fonctionne aussi.
         -->
         <form class="contact-form reveal" id="form-contact" action="https://formspree.io/f/mnppygbz" method="POST" novalidate>
           <div class="field">
@@ -326,14 +461,52 @@
             </div>
           </div>
           <div class="field">
-            <label for="objet">Votre demande</label>
-            <select id="objet" name="objet">
-              <option>Acheter un bien</option>
-              <option>Louer un bien</option>
-              <option>Demander une visite</option>
-              <option>Autre demande</option>
+            <label for="objet">Motif de votre demande *</label>
+            <select id="objet" name="objet" required>
+              <option value="">Choisir un motif…</option>
+              <option value="Acheter un bien" data-key="acheter">Acheter un bien</option>
+              <option value="Louer un bien" data-key="louer">Louer un bien</option>
+              <option value="Vendre un bien" data-key="vendre">Vendre un bien</option>
+              <option value="Confier mon bien en gestion" data-key="gestion">Confier mon bien en gestion</option>
+              <option value="Organiser une visite" data-key="visite">Organiser une visite</option>
+              <option value="Conseil et accompagnement" data-key="conseil">Conseil et accompagnement</option>
+              <option value="Construction et rénovation" data-key="construction">Construction et rénovation</option>
+              <option value="Autre demande" data-key="autre">Autre demande</option>
             </select>
           </div>
+
+          <!-- Champs conditionnels : affichés / masqués (et désactivés, donc non envoyés) selon le motif -->
+          <div class="cond-zone" id="zone-conditionnelle">
+            <div class="field" data-champ="type_bien" hidden>
+              <label for="c-type-bien">Type de bien</label>
+              <select id="c-type-bien" name="type_de_bien" disabled><option value="">Choisir…</option><option>Villa</option><option>Appartement</option><option>Bureau</option><option>Terrain</option><option>Local commercial</option><option>Autre</option></select>
+            </div>
+            <div class="field" data-champ="type_projet" hidden>
+              <label for="c-type-projet">Votre projet</label>
+              <select id="c-type-projet" name="type_de_projet" disabled><option value="">Choisir…</option><option>Construction</option><option>Rénovation</option><option>Je ne sais pas encore</option></select>
+            </div>
+            <div class="field" data-champ="bien" hidden>
+              <label for="c-bien">Bien concerné</label>
+              <select id="c-bien" name="bien_concerne" disabled></select>
+            </div>
+            <div class="field-row" data-champ="date_heure" hidden>
+              <div class="field"><label for="c-date">Date souhaitée</label><input type="date" id="c-date" name="date_visite_souhaitee" disabled></div>
+              <div class="field"><label for="c-heure">Heure souhaitée</label><input type="time" id="c-heure" name="heure_visite_souhaitee" disabled></div>
+            </div>
+            <div class="field" data-champ="localisation" hidden>
+              <label for="c-loc">Localisation</label>
+              <input type="text" id="c-loc" name="localisation" disabled>
+            </div>
+            <div class="field" data-champ="budget" hidden>
+              <label for="c-budget">Budget envisagé</label>
+              <input type="text" id="c-budget" name="budget" disabled>
+            </div>
+            <div class="field" data-champ="criteres" hidden>
+              <label for="c-criteres">Critères utiles</label>
+              <input type="text" id="c-criteres" name="criteres" disabled>
+            </div>
+          </div>
+
           <div class="field">
             <label for="message">Message *</label>
             <textarea id="message" name="message" rows="4" required></textarea>
@@ -354,17 +527,78 @@
       </div>
 
       <!--
-        CARTE GOOGLE MAPS : masquée tant que les coordonnées GPS EXACTES de l'agence ne sont pas renseignées
-        (aucune position approximative). Remplissez data-lat et data-lng ci-dessous : voir le README.
-        Adresse de référence : 112, avenue Tchicaya U'Tamsi, Mpita, Pointe-Noire (en face de Pouabou).
+        CARTE GOOGLE MAPS DE L'AGENCE.
+        - Tant que les coordonnées GPS exactes ne sont pas renseignées (data-lat / data-lng, ou data-embed), la carte
+          est une RECHERCHE Google Maps sur l'adresse publiée : emplacement provisoire, à confirmer par l'agence.
+        - data-apercu="non" masque l'aperçu intégré et ne garde que le bouton vers Google Maps.
+        Adresse : Victor Immobilier, Mpita, 112 avenue U'Tamsi Tchicaya, en face de POUABOU, Pointe-Noire, République du Congo.
       -->
-      <div class="container contact-map reveal" id="carte-agence" hidden data-nom="Victor Immobilier" data-lat="" data-lng="" data-zoom="18" data-embed="" data-itineraire="">
+      <div class="container contact-map reveal" id="carte-agence" data-nom="Victor Immobilier" data-lat="" data-lng="" data-zoom="18" data-embed="" data-itineraire=""
+           data-apercu="oui" data-requete="Victor Immobilier 112 Avenue U'Tamsi Tchicaya Mpita Pointe-Noire Congo">
         <h3>Nous trouver</h3>
-        <p class="map-address">112, avenue Tchicaya U’Tamsi, Mpita, Pointe-Noire · en face de Pouabou</p>
+        <p class="map-address">Victor Immobilier, Mpita, 112 avenue U’Tamsi Tchicaya, en face de Pouabou, Pointe-Noire, République du Congo</p>
         <div class="map-frame" id="map-frame">
           <iframe id="map-iframe" title="Carte : emplacement de l'agence Victor Immobilier" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
-        <a class="btn btn-map map-link" id="map-link" href="#carte-agence" target="_blank" rel="noopener">Itinéraire · Ouvrir dans Google Maps <span aria-hidden="true">→</span></a>
+                <a class="btn btn-map map-link" id="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Victor+Immobilier+112+Avenue+U%27Tamsi+Tchicaya+Mpita+Pointe-Noire+Congo" target="_blank" rel="noopener">Voir l'agence sur Google Maps <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- ============ À PROPOS (placée après Contact) ============ -->
+    <section class="about sect-acc" id="apropos">
+      <div class="container">
+        <div class="sect-box">
+        <h2 class="titre-section titre-clair sect-titre reveal"><button type="button" class="sect-toggle" id="sect-btn-apropos" aria-expanded="false" aria-controls="sect-panel-apropos"><span>À propos</span><span class="sect-icone" aria-hidden="true"></span></button></h2>
+        <div class="sect-panel" id="sect-panel-apropos" role="region" aria-labelledby="sect-btn-apropos"><div class="sect-contenu"><div class="sect-interieur">
+        <h2 class="about-title reveal">Votre <span class="script">partenaire</span> immobilier au Congo.</h2>
+        <hr class="rule">
+
+        <div class="about-grid">
+          <!-- Pas de chiffres inventés : ce sont les domaines d'activité de l'agence -->
+          <ul class="about-keys reveal">
+            <li>
+              <strong>Vente</strong>
+              <span>Villas, appartements, bureaux, terrains et locaux commerciaux à acheter.</span>
+            </li>
+            <li>
+              <strong>Location</strong>
+              <span>Biens proposés à la location.</span>
+            </li>
+            <li>
+              <strong>Conseil</strong>
+              <span>Un interlocuteur pour votre projet.</span>
+            </li>
+          </ul>
+
+          <div class="about-text reveal">
+            <p>Victor Immobilier est une agence immobilière établie en République du Congo, qui intervient à Pointe-Noire et à Brazzaville. Elle présente des villas, des appartements et des maisons, à la vente comme à la location.</p>
+            <a class="btn btn-light" href="#services">En savoir plus</a>
+          </div>
+        </div>
+      </div></div></div>
+      </div><!-- /.sect-box -->
+      </div>
+    </section>
+
+    <!-- ============ JOURNAL DE L'AGENCE ============ -->
+    <!--
+      Aucun article n'est inventé. Pour publier : décommentez et adaptez le modèle ci-dessous dans <div class="journal-liste">.
+      <article class="journal-item"><time datetime="2026-12-01">1er décembre 2026</time><h3>Titre de l'article</h3><p>Résumé ou texte.</p></article>
+    -->
+    <section class="journal sect-acc" id="journal">
+      <div class="container">
+        <div class="sect-box">
+        <h2 class="titre-section sect-titre reveal"><button type="button" class="sect-toggle" id="sect-btn-journal" aria-expanded="false" aria-controls="sect-panel-journal"><span>Journal de l'agence</span><span class="sect-icone" aria-hidden="true"></span></button></h2>
+        <div class="sect-panel" id="sect-panel-journal" role="region" aria-labelledby="sect-btn-journal"><div class="sect-contenu"><div class="sect-interieur">
+        <p class="intro-section reveal">Actualités, conseils et informations immobilières.</p>
+        <div class="journal-liste reveal" id="journal-liste">
+          <div class="empty-state" id="journal-vide">
+            <p>Aucune publication pour le moment.</p>
+            <p>Les actualités et conseils de Victor Immobilier seront publiés ici.</p>
+          </div>
+        </div>
+      </div></div></div>
+      </div><!-- /.sect-box -->
       </div>
     </section>
   </main>
@@ -375,7 +609,18 @@
       <a class="logo logo-footer" href="#accueil" aria-label="Victor Immobilier, retour à l'accueil">
         <img src="assets/images/logo-victor-immobilier.jpg" alt="Victor Immobilier" width="700" height="372">
       </a>
-      <p>© <span id="annee">2026</span> Victor Immobilier · Pointe-Noire, République du Congo</p>
+      <div class="footer-centre">
+        <!-- ==== RÉSEAUX SOCIAUX OFFICIELS ====
+             Renseigner l'adresse officielle dans data-url de chaque icône (https:// obligatoire). Tant qu'elle est vide,
+             l'icône reste affichée mais ne mène nulle part (aucune fausse page). Un lien est accepté seulement s'il
+             appartient au bon réseau (youtube.com, tiktok.com, facebook.com), sinon il est ignoré. -->
+        <ul class="social-footer" aria-label="Réseaux sociaux de Victor Immobilier">
+          <li><a class="social-btn" data-reseau="youtube" data-url="" aria-label="YouTube de Victor Immobilier"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
+          <li><a class="social-btn" data-reseau="tiktok" data-url="" aria-label="TikTok de Victor Immobilier"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li>
+          <li><a class="social-btn" data-reseau="facebook" data-url="" aria-label="Facebook de Victor Immobilier"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></li>
+        </ul>
+      <p>© <span id="annee">2026</span> Victor Immobilier · Agence immobilière · République du Congo</p>
+      </div>
       <a class="to-top" href="#haut">Retour en haut ↑</a>
     </div>
   </footer>
@@ -445,6 +690,39 @@
       </div>
     </form>
   </dialog>
+
+  <!-- ============ GALERIE : photo agrandie, zoom et navigation ============ -->
+  <dialog class="lightbox" id="lightbox" aria-label="Galerie photos des biens">
+    <button type="button" class="lb-close" data-lb="fermer" aria-label="Fermer la galerie">×</button>
+    <div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div>
+    <button type="button" class="lb-nav lb-prev" data-lb="precedent" aria-label="Photo précédente">‹</button>
+    <button type="button" class="lb-nav lb-next" data-lb="suivant" aria-label="Photo suivante">›</button>
+    <div class="lb-bar">
+      <span class="lb-legende" id="lb-legende" aria-live="polite"></span>
+      <span class="lb-outils">
+        <button type="button" data-lb="zoom-moins" aria-label="Zoom arrière">−</button>
+        <button type="button" data-lb="zoom-reset" id="lb-niveau" aria-label="Taille d'origine">100 %</button>
+        <button type="button" data-lb="zoom-plus" aria-label="Zoom avant">+</button>
+      </span>
+      <span class="lb-compteur" id="lb-compteur"></span>
+    </div>
+  </dialog>
+
+  <!-- ============ BOUTON WHATSAPP FLOTTANT + PANNEAU DE DISCUSSION ============ -->
+  <div class="wa-widget" id="wa-widget">
+    <div class="wa-panel" id="wa-panel" role="dialog" aria-label="Discuter avec Victor Immobilier sur WhatsApp" hidden>
+      <div class="wa-entete">
+        <span class="wa-logo"><img src="assets/images/logo-victor-immobilier.jpg" alt="" width="700" height="372"></span>
+        <span class="wa-titre"><strong>Victor Immobilier</strong><small>Agence immobilière</small></span>
+        <button type="button" class="wa-fermer" id="wa-fermer" aria-label="Fermer la discussion">×</button>
+      </div>
+      <div class="wa-corps">
+        <p class="wa-bulle">Bonjour 👋<br>Bienvenue chez Victor Immobilier. Comment pouvons-nous vous aider ? Écrivez-nous sur WhatsApp : nous vous répondrons dès que possible.</p>
+        <a class="wa-continuer" id="wa-continuer" href="https://wa.me/242044476438?text=Bonjour%20Victor%20Immobilier%20%21%20%F0%9F%91%8B%20Je%20souhaite%20obtenir%20des%20informations%20concernant%20vos%20services%20immobiliers.%20Pourriez-vous%20m%27accompagner%20dans%20ma%20d%C3%A9marche%20%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>Continuer sur WhatsApp</span></a>
+      </div>
+    </div>
+    <button type="button" class="wa-fab" id="wa-fab" aria-label="Discuter sur WhatsApp" aria-expanded="false" aria-controls="wa-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></button>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

@@ -69,19 +69,134 @@
     blocs.forEach(function (b) { b.classList.add("visible"); });
   }
 
-  /* ---------- Filtre des biens (Tous / À vendre / À louer) ---------- */
-  var filtres = document.querySelectorAll(".filter");
-  var biens = document.querySelectorAll(".property");
+  /* ---------- Biens : lecture des attributs data-* de chaque fiche ----------
+     Rien n'est affiché tant que l'information n'est pas renseignée dans le HTML (voir README). */
+  var biens = Array.prototype.slice.call(document.querySelectorAll(".property"));
+  var urlMapsValide = function (u) {
+    return /^https:\/\/(www\.google\.com\/maps|maps\.app\.goo\.gl|goo\.gl\/maps|maps\.google\.com)/.test((u || "").trim());
+  };
+  var coordValides = function (lat, lng) {
+    lat = parseFloat(lat); lng = parseFloat(lng);
+    return isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && !(lat === 0 && lng === 0);
+  };
+
+  biens.forEach(function (carte) {
+    var prix = (carte.getAttribute("data-prix") || "").trim();
+    var adresse = (carte.getAttribute("data-adresse") || "").trim();
+    var statut = (carte.getAttribute("data-statut") || "").trim();
+    var maps = (carte.getAttribute("data-maps") || "").trim();
+    var lat = carte.getAttribute("data-lat"), lng = carte.getAttribute("data-lng");
+
+    var elPrix = carte.querySelector(".prix");
+    if (elPrix && prix) elPrix.textContent = "Prix : " + prix;
+    var elLieu = carte.querySelector(".place-text");
+    if (elLieu && adresse) elLieu.textContent = adresse;
+    var tag = carte.querySelector(".statut-tag");
+    if (tag && statut) { tag.textContent = statut; tag.hidden = false; }
+
+    /* « Voir la localisation » : seulement avec un lien Google Maps valide ou des coordonnées exactes */
+    var btnLoc = carte.querySelector(".loc-btn");
+    if (btnLoc) {
+      if (urlMapsValide(maps)) { btnLoc.href = maps; btnLoc.hidden = false; }
+      else if (coordValides(lat, lng)) {
+        btnLoc.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(parseFloat(lat) + "," + parseFloat(lng));
+        btnLoc.hidden = false;
+      } else { btnLoc.hidden = true; btnLoc.removeAttribute("href"); }
+    }
+  });
+
+  /* ---------- Filtres combinables : Opération (Acheter / Louer) + Ville + Catégorie ----------
+     - data-statut : « À vendre » ou « À louer » ; sans statut, le bien n'apparaît ni dans Acheter ni dans Location ;
+     - data-ville  : pointe-noire ou brazzaville ; sans ville, le bien n'apparaît pas quand une ville est choisie
+       (mais il reste visible tant qu'aucune ville n'est sélectionnée) ;
+     - data-type   : villa, appartement, bureau, terrain ou local.
+     Rien n'est jamais deviné : une information absente n'est rattachée à aucun choix. */
+  var filtres = Array.prototype.slice.call(document.querySelectorAll(".filter[data-filter]"));
+  var filtresVille = Array.prototype.slice.call(document.querySelectorAll(".filter[data-ville-filter]"));
+  var boutonsIntention = Array.prototype.slice.call(document.querySelectorAll(".intention[data-intention]"));
+  var etatIntention = document.getElementById("intention-etat");
+  var texteIntention = document.getElementById("intention-texte");
+  var videBien = document.getElementById("aucun-bien");
+  var videReset = document.getElementById("vide-reset");
+  var videTextes = videBien ? videBien.querySelectorAll("p") : [];
+  var filtreActif = { type: "tous", ville: "tous", intention: "" }; /* intention : "", "vente" ou "location" */
+
+  function normaliser(t) {
+    return (t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim().replace(/[\s_]+/g, "-");
+  }
+  function operationDuBien(b) {
+    var st = normaliser(b.getAttribute("data-statut"));
+    if (/vend|vente/.test(st)) return "vente";
+    if (/lou|locat/.test(st)) return "location";
+    return "";
+  }
+  var LIBELLES = { vente: "À vendre", location: "À louer" };
+  function libelleActif(groupe, attr) {
+    var b = groupe.filter(function (x) { return x.classList.contains("is-active"); })[0];
+    return b ? b.textContent.trim() : "";
+  }
+
+  function appliquerFiltres() {
+    var visibles = 0;
+    biens.forEach(function (b) {
+      var okType = filtreActif.type === "tous" || b.getAttribute("data-type") === filtreActif.type;
+      var okOp = !filtreActif.intention || operationDuBien(b) === filtreActif.intention;
+      var okVille = filtreActif.ville === "tous" || normaliser(b.getAttribute("data-ville")) === filtreActif.ville;
+      b.hidden = !(okType && okOp && okVille);
+      if (!b.hidden) { b.classList.add("visible"); visibles++; }
+    });
+    boutonsIntention.forEach(function (x) {
+      var actif = x.getAttribute("data-intention") === filtreActif.intention;
+      x.classList.toggle("is-active", actif);
+      x.setAttribute("aria-pressed", actif ? "true" : "false");
+    });
+    filtresVille.forEach(function (x) { x.classList.toggle("is-active", x.getAttribute("data-ville-filter") === filtreActif.ville); });
+    filtres.forEach(function (x) { x.classList.toggle("is-active", x.getAttribute("data-filter") === filtreActif.type); });
+
+    var criteres = [];
+    if (filtreActif.intention) criteres.push(LIBELLES[filtreActif.intention]);
+    if (filtreActif.ville !== "tous") criteres.push(libelleActif(filtresVille));
+    if (filtreActif.type !== "tous") criteres.push(libelleActif(filtres));
+    var actifs = criteres.length > 0;
+
+    if (etatIntention) {
+      etatIntention.hidden = !actifs;
+      if (actifs && texteIntention) {
+        texteIntention.textContent = visibles + (visibles > 1 ? " biens affichés" : " bien affiché") + " : " + criteres.join(" · ") + ".";
+      }
+    }
+    if (videBien) {
+      videBien.hidden = visibles > 0;
+      if (visibles === 0 && videTextes.length) {
+        videTextes[0].textContent = actifs
+          ? "Aucun bien ne correspond aux critères sélectionnés (" + criteres.join(" · ") + ")."
+          : "Aucun bien n'est présenté pour le moment.";
+      }
+      if (videReset) videReset.hidden = !actifs;
+    }
+  }
+  function toutAfficher() {
+    filtreActif.type = "tous"; filtreActif.ville = "tous"; filtreActif.intention = "";
+    appliquerFiltres();
+  }
   filtres.forEach(function (f) {
-    f.addEventListener("click", function () {
-      var type = f.getAttribute("data-filter");
-      filtres.forEach(function (x) { x.classList.toggle("is-active", x === f); });
-      biens.forEach(function (b) {
-        b.hidden = !(type === "tous" || b.getAttribute("data-type") === type);
-        if (!b.hidden) b.classList.add("visible");
-      });
+    f.addEventListener("click", function () { filtreActif.type = f.getAttribute("data-filter"); appliquerFiltres(); });
+  });
+  filtresVille.forEach(function (f) {
+    f.addEventListener("click", function () { filtreActif.ville = f.getAttribute("data-ville-filter"); appliquerFiltres(); });
+  });
+  boutonsIntention.forEach(function (x) {
+    x.addEventListener("click", function () {
+      var choix = x.getAttribute("data-intention");
+      /* Un second clic sur le bouton déjà actif retire le filtre ; l'autre bouton change directement de choix */
+      filtreActif.intention = (filtreActif.intention === choix) ? "" : choix;
+      appliquerFiltres();
     });
   });
+  var resetIntention = document.getElementById("intention-reset");
+  if (resetIntention) resetIntention.addEventListener("click", toutAfficher);
+  if (videReset) videReset.addEventListener("click", toutAfficher);
+  appliquerFiltres();
 
   /* ---------- WhatsApp : numéro unique, lu dans <body data-whatsapp="…"> ---------- */
   function numeroWhatsApp() {
@@ -166,7 +281,8 @@
       var donneesForm = new FormData(form);
       if (options.avantEnvoi) options.avantEnvoi(donneesForm);
 
-      fetch(form.action, { method: "POST", body: donneesForm, headers: { "Accept": "application/json" } })
+      var cible = options.urlEnvoi ? (options.urlEnvoi() || form.action) : form.action;
+      fetch(cible, { method: "POST", body: donneesForm, headers: { "Accept": "application/json" } })
         .then(function (reponse) {
           return reponse.json().catch(function () { return null; }).then(function (donnees) {
             if (reponse.ok) {
@@ -191,8 +307,9 @@
         });
     });
 
-    form.querySelectorAll("input, textarea").forEach(function (champ) {
-      champ.addEventListener("input", function () {
+    form.querySelectorAll("input, textarea, select").forEach(function (champ) {
+      var evt = champ.tagName === "SELECT" ? "change" : "input";
+      champ.addEventListener(evt, function () {
         champ.classList.remove("invalid");
         champ.removeAttribute("aria-invalid");
       });
@@ -201,15 +318,131 @@
     if (autre) {
       autre.addEventListener("click", function () {
         form.reinitialiserAffichage();
-        var premierChamp = form.querySelector("input:not([type=hidden]):not(.hp)");
+        var premierChamp = form.querySelector("input:not([type=hidden]):not(.hp):not([disabled])");
         if (premierChamp) premierChamp.focus();
       });
     }
   }
 
-  /* Formulaire général de contact (inchangé dans son fonctionnement) */
+  /* ---------- ROUTAGE des demandes vers les trois boîtes e-mail ----------
+     Formspree envoie les messages à l'adresse du compte qui possède le formulaire. Pour répartir les demandes
+     vers contact@ / commercial@ / direction@, il faut un formulaire Formspree PAR boîte (créé dans le tableau de
+     bord Formspree, adresse de réception différente pour chacun), puis coller ici son adresse « https://formspree.io/f/… ».
+     Tant qu'une adresse est vide, la demande part par le formulaire par défaut (action="…" du HTML), donc rien ne casse.
+     La colonne « boîte proposée » est une PROPOSITION à valider ; elle est aussi jointe au message (champ « boite_proposee »). */
+  var ROUTAGE = {
+    contact:    "",   /* contact.victorimmobilier@gmail.com    : renseignements généraux */
+    commercial: "",   /* commercial.victorimmobilier@gmail.com : achat, location, vente, visites, gestion */
+    direction:  ""    /* direction.victorimmobilier@gmail.com  : projets importants (ex. construction) */
+  };
+  var BOITE_PAR_MOTIF = {
+    acheter: "commercial", louer: "commercial", vendre: "commercial", gestion: "commercial",
+    visite: "commercial", conseil: "contact", construction: "direction", autre: "contact"
+  };
+  var ADRESSES = {
+    contact: "contact.victorimmobilier@gmail.com",
+    commercial: "commercial.victorimmobilier@gmail.com",
+    direction: "direction.victorimmobilier@gmail.com"
+  };
+
+  function formaterDate(iso) {
+    if (!iso) return iso;
+    var jour = new Date(iso + "T12:00:00");
+    return isNaN(jour) ? iso : jour.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  }
+
+  /* ---------- Formulaire de contact intelligent : champs affichés selon le motif ---------- */
+  var MOTIFS = {
+    acheter:      ["type_bien", "budget", "localisation", "criteres"],
+    louer:        ["type_bien", "budget", "localisation", "criteres"],
+    vendre:       ["type_bien", "localisation"],
+    gestion:      ["type_bien", "localisation"],
+    visite:       ["bien", "date_heure"],
+    conseil:      [],
+    construction: ["type_projet", "localisation", "budget"],
+    autre:        []
+  };
+
   var formGeneral = document.getElementById("form-contact");
-  if (formGeneral) brancherFormulaire(formGeneral);
+  var selectMotif = document.getElementById("objet");
+  var zoneCond = document.getElementById("zone-conditionnelle");
+
+  function cleMotif() {
+    var opt = selectMotif && selectMotif.options[selectMotif.selectedIndex];
+    return opt ? (opt.getAttribute("data-key") || "") : "";
+  }
+
+  function appliquerMotif() {
+    if (!zoneCond) return;
+    var actifs = MOTIFS[cleMotif()] || [];
+    zoneCond.querySelectorAll("[data-champ]").forEach(function (bloc) {
+      var visible = actifs.indexOf(bloc.getAttribute("data-champ")) !== -1;
+      bloc.hidden = !visible;
+      /* Un champ masqué est désactivé : il n'est donc ni validé ni envoyé */
+      bloc.querySelectorAll("input, select, textarea").forEach(function (c) {
+        c.disabled = !visible;
+        if (!visible) c.value = "";
+      });
+    });
+  }
+
+  if (formGeneral && selectMotif) {
+    /* Liste « Bien concerné » : construite à partir des fiches réellement présentes sur la page */
+    var selectBien = document.getElementById("c-bien");
+    if (selectBien) {
+      var o0 = document.createElement("option"); o0.value = ""; o0.textContent = "Choisir…"; selectBien.appendChild(o0);
+      biens.forEach(function (b) {
+        var nom = b.querySelector("h3").textContent.trim();
+        var ref = (b.getAttribute("data-ref") || "").trim();
+        var o = document.createElement("option");
+        o.value = nom + (ref ? " (réf. " + ref + ")" : "");
+        o.textContent = nom + (ref ? " · réf. " + ref : "");
+        selectBien.appendChild(o);
+      });
+      var oa = document.createElement("option"); oa.value = "Autre bien / pas encore choisi"; oa.textContent = "Autre bien / pas encore choisi"; selectBien.appendChild(oa);
+    }
+    var dateC = document.getElementById("c-date");
+    if (dateC) dateC.min = dateDuJour();
+
+    selectMotif.addEventListener("change", appliquerMotif);
+    formGeneral.addEventListener("reset", function () { setTimeout(appliquerMotif, 0); });
+    appliquerMotif();
+
+    brancherFormulaire(formGeneral, {
+      urlEnvoi: function () { return ROUTAGE[BOITE_PAR_MOTIF[cleMotif()]] || ""; },
+      avantEnvoi: function (donnees) {
+        var d = donnees.get("date_visite_souhaitee");
+        if (d) donnees.set("date_visite_souhaitee", formaterDate(d));
+        var boite = BOITE_PAR_MOTIF[cleMotif()];
+        if (boite) donnees.set("boite_proposee", ADRESSES[boite]);
+        var motif = donnees.get("objet");
+        if (motif) donnees.set("_subject", "Site Victor Immobilier : " + motif);
+      }
+    });
+  }
+
+  /* Liens « Acheter / Louer / Vendre / Visite… » : ouvrent le formulaire avec le bon motif déjà choisi */
+  document.querySelectorAll("a[data-motif]").forEach(function (lien) {
+    lien.addEventListener("click", function () {
+      if (!selectMotif) return;
+      var cle = lien.getAttribute("data-motif");
+      for (var i = 0; i < selectMotif.options.length; i++) {
+        if (selectMotif.options[i].getAttribute("data-key") === cle) { selectMotif.selectedIndex = i; break; }
+      }
+      if (formGeneral && formGeneral.reinitialiserAffichage) formGeneral.reinitialiserAffichage();
+      appliquerMotif();
+      setTimeout(function () { try { selectMotif.focus({ preventScroll: true }); } catch (e) {} }, 600);
+    });
+  });
+
+  /* Formulaire « Confier mon bien en gestion » */
+  var formGestion = document.getElementById("form-gestion");
+  if (formGestion) {
+    brancherFormulaire(formGestion, {
+      urlEnvoi: function () { return ROUTAGE.commercial || ""; },
+      avantEnvoi: function (donnees) { donnees.set("boite_proposee", ADRESSES.commercial); }
+    });
+  }
 
   /* ---------- Contact lié à chaque annonce ---------- */
   var fenetre = document.getElementById("modal-bien");
@@ -295,11 +528,10 @@
       avantEnvoi: function (donnees) {
         /* Date lisible pour l'agence : « samedi 14 novembre 2026 » */
         var d = donnees.get("date_visite_souhaitee");
-        if (d) {
-          var jour = new Date(d + "T12:00:00");
-          donnees.set("date_visite_souhaitee", jour.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }));
-        }
-      }
+        if (d) donnees.set("date_visite_souhaitee", formaterDate(d));
+        donnees.set("boite_proposee", ADRESSES.commercial);
+      },
+      urlEnvoi: function () { return ROUTAGE.commercial || ""; }
     });
 
     fenetre.addEventListener("close", function () { document.body.classList.remove("modal-open"); });
@@ -313,6 +545,7 @@
     carte.querySelectorAll("[data-action]").forEach(function (bouton) {
       var action = bouton.getAttribute("data-action");
 
+      if (action === "agrandir" || action === "localisation") return; /* gérés ailleurs (galerie / lien Maps) */
       if (action === "whatsapp") {
         /* Lien préparé dès le chargement, et recalculé au clic */
         if (numeroWhatsApp()) bouton.href = urlWhatsApp(numeroWhatsApp(), infosBien(carte));
@@ -331,34 +564,286 @@
     });
   });
 
-  /* Carte Google Maps : affichée seulement avec une position EXACTE, jamais approximative.
-     - data-lat + data-lng : carte centrée/zoomée sur ce point, marqueur « Victor Immobilier », itinéraire vers ce point ;
-     - ou data-embed : lien d'intégration copié depuis Google Maps (Partager > Intégrer une carte) + data-itineraire. */
+  /* Carte de l'agence (section Contact).
+     Priorité : 1) data-embed (lien « Intégrer une carte » de Google Maps) ; 2) data-lat + data-lng (position exacte) ;
+     3) à défaut, aperçu PROVISOIRE établi à partir de l'adresse (data-requete, data-apercu="oui"), signalé comme tel ;
+     le bouton « Voir l'agence sur Google Maps » est toujours présent. Pour retirer l'aperçu provisoire : data-apercu="non". */
   (function () {
     var bloc = document.getElementById("carte-agence");
     if (!bloc) return;
     var iframe = document.getElementById("map-iframe");
+    var cadre = document.getElementById("map-frame");
     var lien = document.getElementById("map-link");
+    var note = document.getElementById("map-note");
     var lat = parseFloat(bloc.getAttribute("data-lat"));
     var lng = parseFloat(bloc.getAttribute("data-lng"));
     var embed = (bloc.getAttribute("data-embed") || "").trim();
     var itineraire = (bloc.getAttribute("data-itineraire") || "").trim();
+    var requete = (bloc.getAttribute("data-requete") || "").trim();
+    var apercu = bloc.getAttribute("data-apercu") === "oui";
     var coordOk = isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
     var nom = bloc.getAttribute("data-nom") || "Victor Immobilier";
     var zoom = parseInt(bloc.getAttribute("data-zoom"), 10) || 18;
     var pos = coordOk ? lat + "," + lng : "";
+    var exact = true;
 
     if (embed.indexOf("https://www.google.com/maps/embed") === 0) {
       iframe.src = embed;
     } else if (coordOk) {
       iframe.src = "https://www.google.com/maps?q=" + encodeURIComponent(pos + "(" + nom + ")") + "&z=" + zoom + "&output=embed";
+    } else if (apercu && requete) {
+      iframe.src = "https://www.google.com/maps?q=" + encodeURIComponent(requete) + "&z=" + zoom + "&output=embed";
+      exact = false;
     } else {
-      return; /* pas de position exacte : le bloc reste masqué */
+      if (cadre) cadre.hidden = true; /* pas d'aperçu : seul le lien reste */
+      exact = true;
     }
+    if (note) note.hidden = exact;
     if (coordOk) lien.href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(pos);
     else if (itineraire.indexOf("https://") === 0) lien.href = itineraire;
-    else lien.hidden = true;
-    bloc.hidden = false;
+    /* sinon : on garde le lien de recherche déjà présent dans le HTML */
+  })();
+
+  /* ---------- Sections repliables : Notre approche, Nos services, À propos, Journal ----------
+     Chaque section est indépendante : en ouvrir une n'ouvre ni ne ferme les autres. */
+  var sectionsRepliables = Array.prototype.slice.call(document.querySelectorAll(".sect-acc"));
+  function basculerSection(section, ouvrir) {
+    var btn = section.querySelector(".sect-toggle");
+    section.classList.toggle("is-open", ouvrir);
+    if (btn) btn.setAttribute("aria-expanded", ouvrir ? "true" : "false");
+    if (ouvrir) {
+      /* Les blocs « reveal » cachés dans une section fermée ne se déclenchent pas tout seuls : on les affiche */
+      section.querySelectorAll(".reveal").forEach(function (b) { b.classList.add("visible"); });
+    }
+  }
+  sectionsRepliables.forEach(function (section) {
+    var btn = section.querySelector(".sect-toggle");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      basculerSection(section, btn.getAttribute("aria-expanded") !== "true");
+    });
+  });
+  /* Tout lien (menu compris) qui pointe vers une section repliable l'ouvre ; le rectangle s'allonge en s'animant. */
+  function ouvrirDepuisLien(section) {
+    if (!section.classList.contains("is-open")) basculerSection(section, true);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function (lien) {
+    var cible = document.getElementById((lien.getAttribute("href") || "").slice(1));
+    if (cible && cible.classList.contains("sect-acc")) {
+      lien.addEventListener("click", function () { ouvrirDepuisLien(cible); });
+    }
+  });
+  /* Adresse avec #services, #apropos… (ouverture directe ou bouton Précédent) */
+  function ouvrirDepuisAdresse() {
+    var cible = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+    if (cible && cible.classList.contains("sect-acc")) {
+      ouvrirDepuisLien(cible);
+      setTimeout(function () { cible.scrollIntoView(); }, 120);
+    }
+  }
+  window.addEventListener("hashchange", ouvrirDepuisAdresse);
+  ouvrirDepuisAdresse();
+
+  /* ---------- Accordéon des services (un seul ouvert à la fois) ---------- */
+  var accBoutons = Array.prototype.slice.call(document.querySelectorAll(".acc-btn"));
+  function basculerAcc(btn, ouvrir) {
+    var item = btn.closest(".acc-item");
+    btn.setAttribute("aria-expanded", ouvrir ? "true" : "false");
+    if (item) item.classList.toggle("open", ouvrir);
+  }
+  accBoutons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var ouvrir = btn.getAttribute("aria-expanded") !== "true";
+      accBoutons.forEach(function (b) { if (b !== btn) basculerAcc(b, false); });
+      basculerAcc(btn, ouvrir);
+    });
+  });
+  /* Tout lien d'un service (ex. « Acheter un bien ») referme l'accordéon une fois la page défilée */
+  document.querySelectorAll(".acc-lien").forEach(function (l) {
+    l.addEventListener("click", function () { setTimeout(function () { accBoutons.forEach(function (b) { basculerAcc(b, false); }); }, 700); });
+  });
+
+  /* ---------- Galerie photos : agrandissement, zoom, navigation ----------
+     Photos d'un bien : la photo de la fiche + celles listées dans data-photos="assets/images/a.jpg, assets/images/b.jpg". */
+  var lb = document.getElementById("lightbox");
+  if (lb) {
+    var lbStage = document.getElementById("lb-stage");
+    var lbImg = document.getElementById("lb-img");
+    var lbLegende = document.getElementById("lb-legende");
+    var lbCompteur = document.getElementById("lb-compteur");
+    var lbNiveau = document.getElementById("lb-niveau");
+    var photos = [], index = 0, zoom = 1, declencheur = null, largeurBase = 0;
+    var ZOOM_MIN = 1, ZOOM_MAX = 4, ZOOM_PAS = 0.5;
+
+    function majZoom() {
+      lbNiveau.textContent = Math.round(zoom * 100) + " %";
+      lbStage.classList.toggle("zoomed", zoom > 1);
+      if (zoom > 1) {
+        lbImg.style.width = Math.round(largeurBase * zoom) + "px";
+        lbImg.style.height = "auto";
+      } else {
+        lbImg.style.width = ""; lbImg.style.height = "";
+        lbStage.scrollLeft = 0; lbStage.scrollTop = 0;
+      }
+    }
+    function changerZoom(nouveau) {
+      nouveau = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, nouveau));
+      if (nouveau === zoom) return;
+      if (zoom === 1) {
+        /* largeur réellement occupée par la photo ajustée à l'écran (et non celle de sa boîte) */
+        var ratio = (lbImg.naturalWidth && lbImg.naturalHeight) ? lbImg.naturalWidth / lbImg.naturalHeight : 1.33;
+        largeurBase = Math.min(lbStage.clientWidth - 24, (lbStage.clientHeight - 24) * ratio);
+      }
+      zoom = nouveau;
+      majZoom();
+    }
+    function afficher(i) {
+      if (!photos.length) return;
+      index = (i + photos.length) % photos.length;
+      zoom = 1; majZoom();
+      lbImg.src = photos[index].src;
+      lbImg.alt = photos[index].alt;
+      lbLegende.textContent = photos[index].legende;
+      lbCompteur.textContent = photos.length > 1 ? (index + 1) + " / " + photos.length : "";
+      lb.querySelectorAll(".lb-nav").forEach(function (b) { b.hidden = photos.length < 2; });
+    }
+    function ouvrirGalerie(carte, bouton) {
+      var nom = carte.querySelector("h3").textContent.trim();
+      var img = carte.querySelector(".photo-open img");
+      photos = [{ src: img.getAttribute("src"), alt: img.getAttribute("alt") || nom, legende: nom }];
+      (carte.getAttribute("data-photos") || "").split(",").forEach(function (p) {
+        p = p.trim();
+        if (p && !photos.some(function (x) { return x.src === p; })) photos.push({ src: p, alt: nom + " : photo supplémentaire", legende: nom });
+      });
+      declencheur = bouton;
+      afficher(0);
+      document.body.classList.add("lb-open");
+      if (typeof lb.showModal === "function") lb.showModal(); else lb.setAttribute("open", "");
+    }
+    function fermerGalerie() { if (lb.open) lb.close(); }
+
+    document.querySelectorAll(".photo-open").forEach(function (b) {
+      b.addEventListener("click", function () { ouvrirGalerie(b.closest(".property"), b); });
+    });
+    lb.addEventListener("close", function () {
+      document.body.classList.remove("lb-open");
+      zoom = 1; majZoom();
+      if (declencheur) declencheur.focus();
+    });
+    lb.addEventListener("click", function (e) {
+      var cmd = e.target.closest && e.target.closest("[data-lb]");
+      var action = cmd && cmd.getAttribute("data-lb");
+      if (action === "fermer") fermerGalerie();
+      else if (action === "precedent") afficher(index - 1);
+      else if (action === "suivant") afficher(index + 1);
+      else if (action === "zoom-plus") changerZoom(zoom + ZOOM_PAS);
+      else if (action === "zoom-moins") changerZoom(zoom - ZOOM_PAS);
+      else if (action === "zoom-reset") changerZoom(1);
+      else if (e.target === lbImg) { if (aBouge) { aBouge = false; return; } changerZoom(zoom > 1 ? 1 : 2); } /* clic sur la photo : zoom / retour */
+      else if (e.target === lbStage || e.target === lb) { if (zoom === 1) fermerGalerie(); }
+    });
+    lb.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); afficher(index - 1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); afficher(index + 1); }
+      else if (e.key === "+" || e.key === "=") changerZoom(zoom + ZOOM_PAS);
+      else if (e.key === "-") changerZoom(zoom - ZOOM_PAS);
+      else if (e.key === "0") changerZoom(1);
+    });
+    /* Balayage au doigt (photo non agrandie) + déplacement dans une photo agrandie */
+    var depart = null, aBouge = false;
+    lbStage.addEventListener("pointerdown", function (e) {
+      depart = { x: e.clientX, y: e.clientY, sx: lbStage.scrollLeft, sy: lbStage.scrollTop, zoom: zoom, bouge: false };
+    });
+    lbStage.addEventListener("pointermove", function (e) {
+      if (!depart || depart.zoom === 1) return;
+      var dx = e.clientX - depart.x, dy = e.clientY - depart.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) depart.bouge = true;
+      if (e.pointerType === "mouse") { lbStage.scrollLeft = depart.sx - dx; lbStage.scrollTop = depart.sy - dy; }
+    });
+    lbStage.addEventListener("pointerup", function (e) {
+      if (!depart) return;
+      var dx = e.clientX - depart.x, dy = e.clientY - depart.y;
+      aBouge = depart.bouge; /* un glissement n'est pas un clic */
+      if (depart.zoom === 1 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) afficher(index + (dx < 0 ? 1 : -1));
+      depart = null;
+    });
+  }
+
+  /* ---------- Bouton WhatsApp flottant + panneau personnalisé ---------- */
+  var MESSAGE_WA = "Bonjour Victor Immobilier ! 👋 Je souhaite obtenir des informations concernant vos services immobiliers. Pourriez-vous m'accompagner dans ma démarche ?";
+  var waFab = document.getElementById("wa-fab");
+  var waPanel = document.getElementById("wa-panel");
+  var waContinuer = document.getElementById("wa-continuer");
+  var waFermer = document.getElementById("wa-fermer");
+  var waWidget = document.getElementById("wa-widget");
+  if (waFab && waPanel) {
+    var numeroWa = numeroWhatsApp();
+    if (numeroWa) {
+      var lienWa = "https://wa.me/" + numeroWa + "?text=" + encodeURIComponent(MESSAGE_WA);
+      if (waContinuer) waContinuer.href = lienWa;
+      if (lienWaContact) lienWaContact.href = lienWa;
+    } else if (waWidget) { waWidget.hidden = true; } /* numéro non renseigné : pas de bouton qui ne mène nulle part */
+
+    function basculerWa(ouvrir) {
+      waPanel.hidden = !ouvrir;
+      waFab.setAttribute("aria-expanded", ouvrir ? "true" : "false");
+    }
+    waFab.addEventListener("click", function () { basculerWa(waPanel.hidden); });
+    if (waFermer) waFermer.addEventListener("click", function () { basculerWa(false); waFab.focus(); });
+    if (waContinuer) waContinuer.addEventListener("click", function () { setTimeout(function () { basculerWa(false); }, 200); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !waPanel.hidden) { basculerWa(false); waFab.focus(); } });
+    document.addEventListener("click", function (e) {
+      if (!waPanel.hidden && waWidget && !waWidget.contains(e.target)) basculerWa(false);
+    });
+  }
+
+  /* ---------- Vidéo d'accueil (préparée) : s'active seulement si data-src est renseigné ---------- */
+  (function () {
+    var video = document.getElementById("hero-video");
+    if (!video) return;
+    var src = (video.getAttribute("data-src") || "").trim();
+    if (!src) return;
+    var reduit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var econo = navigator.connection && navigator.connection.saveData;
+    if (reduit || econo) return; /* on garde la photo */
+    video.addEventListener("error", function () { video.hidden = true; });
+    video.addEventListener("playing", function () { video.hidden = false; });
+    video.src = src;
+    video.preload = "auto";
+    var essai = video.play();
+    if (essai && essai.catch) essai.catch(function () { video.hidden = true; });
+  })();
+
+  /* ---------- Réseaux sociaux du pied de page ----------
+     L'adresse officielle se renseigne dans data-url (index.html). Sans adresse valide, l'icône reste affichée mais n'a
+     pas de lien (aucune fausse page). Un lien n'est accepté que s'il est en https et appartient au bon réseau. */
+  var DOMAINES_RESEAUX = {
+    youtube:  /(^|\.)(youtube\.com|youtu\.be)$/,
+    tiktok:   /(^|\.)tiktok\.com$/,
+    facebook: /(^|\.)(facebook\.com|fb\.com|fb\.me)$/
+  };
+  var NOMS_RESEAUX = { youtube: "YouTube", tiktok: "TikTok", facebook: "Facebook" };
+  document.querySelectorAll(".social-btn").forEach(function (icone) {
+    var reseau = icone.getAttribute("data-reseau");
+    var brut = (icone.getAttribute("data-url") || "").trim();
+    var valide = false, adresse = null;
+    try {
+      adresse = new URL(brut);
+      valide = adresse.protocol === "https:" && DOMAINES_RESEAUX[reseau] && DOMAINES_RESEAUX[reseau].test(adresse.hostname);
+    } catch (e) { valide = false; }
+    if (valide) {
+      icone.href = adresse.href; icone.target = "_blank"; icone.rel = "noopener noreferrer";
+      icone.setAttribute("aria-label", NOMS_RESEAUX[reseau] + " de Victor Immobilier (s'ouvre dans un nouvel onglet)");
+    } else {
+      icone.removeAttribute("href"); icone.setAttribute("role", "img");
+    }
+  });
+
+  /* ---------- Journal : le message « aucune publication » disparaît dès qu'un article existe ---------- */
+  (function () {
+    var liste = document.getElementById("journal-liste");
+    var vide = document.getElementById("journal-vide");
+    if (liste && vide && liste.querySelector(".journal-item")) vide.hidden = true;
   })();
 
   /* Lien direct vers une annonce (#bien-...) : on la met en évidence un instant */

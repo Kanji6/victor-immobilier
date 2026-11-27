@@ -4,23 +4,27 @@
    le site entier suit.
    ===================================================================== */
 :root {
-  --vert-950: #0e2a1e;      /* vert très foncé (sections sombres) */
-  --vert-900: #143827;      /* vert foncé */
-  --vert-700: #17803d;      /* vert naturel (boutons) */
-  --vert-600: #1c9249;      /* vert naturel, survol */
-  --fond: #f4f4f2;          /* blanc cassé */
-  --fond-2: #ebedeb;        /* gris très clair */
+  --vert-950: #08301d;      /* vert très foncé (sections sombres) */
+  --vert-900: #0f5a32;      /* vert foncé */
+  --vert-700: #1c8f40;      /* vert naturel (boutons) */
+  --vert-600: #2aa84c;      /* vert naturel, survol */
+  --fond: #f6faf6;          /* blanc cassé */
+  --fond-2: #e8f2e9;        /* gris très clair */
   --blanc: #ffffff;
-  --texte: #15261c;
-  --texte-doux: #4c5d54;
-  --ligne: #d4dad6;
+  --moutarde: #8cc63f;      /* jaune moutarde / doré (éléments importants) */
+  --moutarde-600: #76ad2c;  /* moutarde, survol */
+  --moutarde-100: #eaf6d8;  /* moutarde très clair */
+  --prix: #c1272d;          /* rouge des prix */
+  --texte: #10301f;
+  --texte-doux: #4a6354;
+  --ligne: #d0e2d3;
 
   --police: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --police-script: "Dancing Script", "Brush Script MT", "Segoe Script", cursive;
 
   --rayon: 6px;
   --largeur: 1180px;
-  --ombre: 0 18px 40px rgba(14, 42, 30, .12);
+  --ombre: 0 18px 40px rgba(8, 48, 29, .13);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -74,6 +78,7 @@ h1, h2, h3, p { margin: 0; }
 .btn-light { background: #fff; color: var(--vert-900); }
 .btn-light:hover { background: var(--fond-2); }
 .btn-small { padding: 10px 18px; font-size: .82rem; }
+.btn[hidden] { display: none; }
 :focus-visible { outline: 3px solid #7ad39b; outline-offset: 3px; }
 
 /* ---------- En-tête ---------- */
@@ -103,11 +108,11 @@ h1, h2, h3, p { margin: 0; }
 /* ---------- Hero ---------- */
 .hero { position: relative; background: var(--fond); overflow: hidden; }
 .hero-grid { min-height: 680px; display: flex; align-items: center; }
-.hero-text { position: relative; z-index: 2; width: min(520px, 100%); padding: 72px 0; }
+.hero-text { position: relative; z-index: 2; width: min(560px, 100%); padding: 72px 0; }
 .hero-text .eyebrow { margin-bottom: 28px; }
 .hero h1 { font-size: clamp(2.3rem, 4.6vw, 3.6rem); font-weight: 500; line-height: 1.12; letter-spacing: -.02em; color: var(--vert-950); }
 .hero h1 .script { font-size: 1.22em; letter-spacing: 0; line-height: 1.1; }
-.underlined { display: inline-block; padding-bottom: 4px; border-bottom: 4px solid var(--vert-700); }
+.underlined { display: inline-block; padding-bottom: 4px; border-bottom: 4px solid var(--moutarde); }
 .lead { margin-top: 26px; max-width: 440px; color: var(--texte-doux); font-size: 1rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
 
@@ -313,3 +318,411 @@ body.modal-open { overflow: hidden; }
   .eyebrow::after { display: none; }
   .footer-inner { flex-direction: column; text-align: center; }
 }
+
+/* =====================================================================
+   ÉVOLUTION DU SITE (novembre 2026) : identité, nouvelles sections
+   ===================================================================== */
+
+/* ---------- Bouton jaune moutarde ---------- */
+.btn-or { background: var(--moutarde); color: var(--vert-950); font-weight: 600; }
+.btn-or:hover { background: var(--moutarde-600); }
+.btn-large { padding: 15px 26px; font-size: .95rem; }
+
+/* ---------- Titres de sections : grands, centrés, avec filet doré ---------- */
+.titre-section {
+  text-align: center; text-transform: uppercase; letter-spacing: .04em;
+  font-size: clamp(2.1rem, 5vw, 3.5rem); font-weight: 600; line-height: 1.1; color: var(--vert-950);
+  margin: 14px auto 0; max-width: 960px;
+}
+.titre-section::after { content: ""; display: block; width: 72px; height: 4px; background: var(--moutarde); margin: 22px auto 0; border-radius: 2px; }
+.titre-clair { color: #fff; }
+.intro-section { text-align: center; max-width: 660px; margin: 22px auto 0; color: var(--texte-doux); font-size: 1.02rem; }
+
+/* ---------- Hero : identité ---------- */
+.hero-brand { display: grid; gap: 6px; margin-bottom: 26px; padding-left: 16px; border-left: 4px solid var(--moutarde); }
+.hero-brand-nom { font-size: clamp(1.5rem, 3.2vw, 2.1rem); font-weight: 700; letter-spacing: .1em; line-height: 1.1; color: var(--vert-950); }
+.hero-brand-sub { font-size: .8rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--texte-doux); }
+.hero-text .lead-2 { margin-top: 14px; }
+.hero-actions .btn-large { flex: 1 1 100%; max-width: 330px; }
+/* Vidéo d'arrière-plan (préparée : voir le README) */
+.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 58% 42%; }
+.hero-video[hidden] { display: none; }
+
+/* ---------- Nos biens immobiliers ---------- */
+.properties .eyebrow-center { margin-bottom: 4px; text-align: center; }
+.intentions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+.filters { justify-content: center; }
+.filters-statut { margin-top: 12px; }
+.filters-statut[hidden] { display: none; }
+.filter.is-active { background: var(--vert-700); border-color: var(--vert-700); }
+.filters-statut .filter.is-active { background: var(--moutarde); border-color: var(--moutarde); color: var(--vert-950); }
+.property-grid { margin-top: 36px; }
+.property { background: #fff; border-radius: 10px; box-shadow: 0 10px 30px rgba(14, 42, 30, .08); padding-bottom: 18px; transition: box-shadow .3s, transform .3s; }
+.property:hover { box-shadow: var(--ombre); }
+.property-photo { border-radius: 10px 10px 0 0; }
+.photo-open { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; position: relative; }
+.photo-open img { width: 100%; height: 100%; object-fit: cover; }
+.property:hover .photo-open img { transform: scale(1.04); }
+.zoom-hint { position: absolute; right: 12px; bottom: 56px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .92); color: var(--vert-900); font-size: 1rem; box-shadow: 0 4px 12px rgba(0, 0, 0, .2); }
+.badge { background: var(--vert-900); border-left: 3px solid var(--moutarde); }
+.statut-tag { position: absolute; top: 14px; right: 14px; background: var(--moutarde); color: var(--vert-950); font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 6px 10px; border-radius: 3px; }
+.statut-tag[hidden] { display: none; }
+.property-info { box-shadow: 0 8px 24px rgba(14, 42, 30, .14); }
+.property-info .prix { margin-top: 8px; font-size: 1.02rem; font-weight: 700; color: var(--prix); }
+.property-info .meta { margin-top: 2px; }
+.property-actions [data-action="localisation"] { grid-column: 1 / -1; }
+.property-actions .btn-or { color: var(--vert-950); }
+.empty-state { margin: 36px auto 0; max-width: 560px; text-align: center; padding: 34px 24px; background: #fff; border: 1px dashed var(--ligne); border-radius: 10px; color: var(--texte-doux); }
+.empty-state[hidden] { display: none; }
+.empty-state p + p { margin-top: 6px; }
+.empty-state .btn { margin-top: 18px; }
+
+/* ---------- Notre approche ---------- */
+.approche { background: linear-gradient(135deg, var(--vert-900) 0%, var(--vert-950) 100%); color: #fff; padding: 96px 0; }
+.approche .value-text { margin-top: 36px; }
+.approche-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px; }
+.approche-grille li { padding: 26px 24px; border-top: 3px solid var(--moutarde); background: rgba(255, 255, 255, .06); border-radius: 0 0 8px 8px; }
+.approche-num { font-size: .8rem; font-weight: 600; letter-spacing: .2em; color: var(--moutarde); }
+.approche-grille h3 { margin-top: 8px; font-size: 1.15rem; font-weight: 600; }
+.approche-grille p { margin-top: 8px; color: rgba(255, 255, 255, .8); font-size: .94rem; }
+
+/* ---------- Confier mon bien en gestion ---------- */
+.gestion { background: var(--fond); padding: 96px 0; }
+.gestion-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: start; margin-top: 52px; }
+.gestion-texte h3 { font-size: 1.3rem; font-weight: 600; color: var(--vert-950); }
+.etapes { margin-top: 22px; display: grid; gap: 18px; counter-reset: etape; }
+.etapes li { counter-increment: etape; position: relative; padding-left: 58px; display: grid; gap: 2px; }
+.etapes li::before { content: counter(etape); position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--moutarde); color: var(--vert-950); font-weight: 700; display: grid; place-items: center; }
+.etapes strong { color: var(--vert-950); font-weight: 600; }
+.etapes span { color: var(--texte-doux); font-size: .94rem; }
+.note-section { margin-top: 28px; font-size: .95rem; color: var(--texte-doux); }
+.note-section a { color: var(--vert-700); font-weight: 600; }
+.gestion .contact-form { box-shadow: var(--ombre); border-top: 5px solid var(--moutarde); }
+.form-titre { font-size: 1.3rem; font-weight: 600; color: var(--vert-950); }
+.field select { appearance: auto; }
+
+/* ---------- Nos services : accordéon ---------- */
+.services { background: var(--fond-2); }
+.accordeon { max-width: 860px; margin: 52px auto 0; display: grid; gap: 12px; }
+.acc-item { background: #fff; border: 1px solid var(--ligne); border-radius: 8px; overflow: hidden; transition: box-shadow .3s, border-color .3s; }
+.acc-item.open { border-color: var(--moutarde); box-shadow: var(--ombre); }
+.acc-item h3 { margin: 0; }
+.acc-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 22px; background: none; border: 0; cursor: pointer; text-align: left; font: 600 1.05rem/1.3 var(--police); color: var(--vert-950); }
+.acc-btn:hover { background: var(--moutarde-100); }
+.acc-icone { position: relative; flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: var(--moutarde); }
+.acc-icone::before, .acc-icone::after { content: ""; position: absolute; left: 8px; right: 8px; top: 14px; height: 2px; background: var(--vert-950); transition: transform .3s; }
+.acc-icone::after { transform: rotate(90deg); }
+.acc-item.open .acc-icone::after { transform: rotate(0); }
+.acc-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .35s ease, visibility .35s; }
+.acc-item.open .acc-panel { grid-template-rows: 1fr; visibility: visible; }
+.acc-contenu { overflow: hidden; padding: 0 22px; }
+.acc-item.open .acc-contenu { padding-bottom: 22px; }
+.acc-contenu p { color: var(--texte-doux); font-size: .97rem; max-width: 640px; }
+.acc-liens { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; }
+.acc-lien { color: var(--vert-700); font-weight: 600; font-size: .92rem; text-decoration: none; border-bottom: 2px solid var(--moutarde); padding-bottom: 2px; }
+.acc-lien:hover { color: var(--vert-900); }
+/* Sans JavaScript, tout le contenu reste lisible */
+html:not(.js) .acc-panel { grid-template-rows: 1fr; visibility: visible; }
+html:not(.js) .acc-contenu { padding-bottom: 22px; }
+
+/* ---------- Contact : compléments ---------- */
+.contact { border-top: 4px solid var(--moutarde); }
+.contact-list a { overflow-wrap: anywhere; }
+.contact-list .label { color: var(--moutarde); }
+.cond-zone { display: grid; gap: 18px; }
+.cond-zone [hidden] { display: none; }
+.map-note { margin-top: 12px; font-size: .84rem; color: rgba(255, 255, 255, .72); }
+.map-note[hidden] { display: none; }
+
+/* ---------- À propos (après Contact) ---------- */
+.about { border-top: 4px solid var(--moutarde); }
+
+/* ---------- Vidéos et réseaux ---------- */
+
+/* ---------- Journal ---------- */
+.journal { background: var(--fond-2); padding: 96px 0; }
+.journal-liste { max-width: 860px; margin: 48px auto 0; display: grid; gap: 18px; }
+.journal-item { background: #fff; border-radius: 8px; padding: 24px; border-left: 4px solid var(--moutarde); }
+.journal-item time { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--texte-doux); }
+.journal-item h3 { margin-top: 6px; font-size: 1.2rem; color: var(--vert-950); }
+.journal-item p { margin-top: 8px; color: var(--texte-doux); }
+
+/* ---------- Galerie photos (agrandissement, zoom, navigation) ---------- */
+.lightbox { border: 0; padding: 0; margin: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; background: rgba(8, 20, 14, .95); color: #fff; overflow: hidden; }
+.lightbox::backdrop { background: rgba(8, 20, 14, .95); }
+.lb-stage { position: absolute; inset: 0 0 64px 0; overflow: auto; display: flex; padding: 12px; }
+.lb-stage img { margin: auto; max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-in; user-select: none; -webkit-user-drag: none; }
+.lb-stage.zoomed { cursor: grab; }
+.lb-stage.zoomed img { max-width: none; max-height: none; flex: none; cursor: zoom-out; }
+.lb-nav[hidden] { display: none; }
+.lb-close, .lb-nav { position: absolute; z-index: 3; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff; cursor: pointer; display: grid; place-items: center; transition: background .2s; }
+.lb-close:hover, .lb-nav:hover { background: var(--moutarde); color: var(--vert-950); }
+.lb-close { top: 14px; right: 14px; width: 44px; height: 44px; font-size: 1.6rem; line-height: 1; }
+.lb-nav { top: calc(50% - 32px); width: 48px; height: 48px; font-size: 2rem; line-height: 1; padding-bottom: 4px; }
+.lb-prev { left: 14px; } .lb-next { right: 14px; }
+.lb-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 0 70px 0 20px; background: rgba(0, 0, 0, .5); font-size: .88rem; }
+.lb-legende { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-outils { display: inline-flex; gap: 6px; }
+.lb-outils button { min-width: 40px; height: 36px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 6px; background: transparent; color: #fff; font: 600 .9rem var(--police); cursor: pointer; padding: 0 10px; }
+.lb-outils button:hover { background: var(--moutarde); border-color: var(--moutarde); color: var(--vert-950); }
+.lb-compteur { color: rgba(255, 255, 255, .75); white-space: nowrap; }
+body.lb-open { overflow: hidden; }
+
+/* ---------- Bouton WhatsApp flottant + panneau ---------- */
+.wa-widget { position: fixed; right: 20px; bottom: calc(44px + env(safe-area-inset-bottom, 0px)); z-index: 90; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.wa-fab { width: 60px; height: 60px; border-radius: 50%; border: 0; background: #25D366; color: #fff; cursor: pointer; display: grid; place-items: center; box-shadow: 0 10px 28px rgba(0, 0, 0, .3); transition: transform .25s; }
+.wa-fab:hover { transform: scale(1.07); }
+.wa-fab svg { width: 34px; height: 34px; }
+.wa-fab:focus-visible { outline: 3px solid var(--moutarde); }
+.wa-panel { width: min(340px, calc(100vw - 28px)); border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 20px 50px rgba(0, 0, 0, .35); animation: wa-ouvre .25s ease; }
+.wa-panel[hidden] { display: none; }
+@keyframes wa-ouvre { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+.wa-entete { display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 16px; background: var(--vert-900); color: #fff; border-bottom: 3px solid var(--moutarde); }
+.wa-logo { flex: 0 0 auto; background: #fff; border-radius: 8px; padding: 4px 8px; }
+.wa-logo img { height: 30px; width: auto; }
+.wa-titre { flex: 1; display: grid; line-height: 1.2; }
+.wa-titre small { color: rgba(255, 255, 255, .75); font-size: .76rem; }
+.wa-fermer { width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .15); color: #fff; font-size: 1.3rem; cursor: pointer; line-height: 1; }
+.wa-fermer:hover { background: rgba(255, 255, 255, .3); }
+.wa-corps { padding: 18px 16px 18px; background: #eef3ef; display: grid; gap: 16px; }
+.wa-bulle { background: #fff; padding: 14px 16px; border-radius: 4px 14px 14px 14px; font-size: .94rem; color: var(--texte); box-shadow: 0 2px 6px rgba(0, 0, 0, .08); }
+.wa-continuer { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 18px; border-radius: 999px; background: #128c4a; color: #fff; font-weight: 600; font-size: .95rem; text-decoration: none; transition: background .2s; }
+.wa-continuer:hover { background: #0e7a40; }
+.wa-continuer svg { width: 22px; height: 22px; }
+@media (prefers-reduced-motion: no-preference) {
+  .wa-fab::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25D366; animation: wa-pulse 2.6s ease-out infinite; }
+  .wa-fab { position: relative; }
+}
+@keyframes wa-pulse { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.5); opacity: 0; } }
+
+/* ---------- Menu : plus d'entrées, menu hamburger jusqu'à 1180 px ---------- */
+.main-nav ul { gap: 22px; }
+.main-nav ul a { font-size: .85rem; }
+@media (max-width: 1180px) {
+  .menu-toggle { display: block; }
+  .main-nav {
+    position: absolute; top: 100%; left: 0; right: 0; margin: 0; padding: 18px 24px 26px;
+    flex-direction: column; align-items: flex-start; gap: 18px; background: #fff;
+    border-bottom: 1px solid var(--ligne); box-shadow: var(--ombre); display: none;
+    max-height: calc(100dvh - 76px); overflow-y: auto;
+  }
+  .main-nav.open { display: flex; }
+  .main-nav ul { flex-direction: column; gap: 6px; margin: 0; width: 100%; }
+  .main-nav ul a { display: block; padding: 10px 0; font-size: .95rem; }
+}
+
+/* ---------- Adaptations tablette / téléphone ---------- */
+@media (max-width: 960px) {
+  .gestion-grid { grid-template-columns: 1fr; gap: 40px; }
+  .approche-grille { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .hero-text { padding: 300px 0 40px; }
+  .hero-brand-nom { letter-spacing: .06em; }
+  .hero-actions .btn { flex: 1 1 100%; max-width: none; }
+  .titre-section { font-size: clamp(1.8rem, 8vw, 2.4rem); }
+  .filters { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; }
+  .filters .filter { flex: 0 0 auto; }
+  .lb-bar { padding-left: 12px; font-size: .8rem; gap: 8px; }
+  .lb-compteur { display: none; }
+  .lb-nav { width: 42px; height: 42px; }
+  .wa-widget { right: 14px; bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
+  .site-footer { padding-bottom: 96px; }
+  .acc-btn { padding: 18px 16px; font-size: 1rem; }
+  .acc-contenu { padding-inline: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .acc-panel, .acc-icone::after, .wa-panel { transition: none; animation: none; }
+}
+
+
+/* =====================================================================
+   AJUSTEMENTS (novembre 2026, 2e série) : boutons d'accueil mobile,
+   filtres Acheter / Louer, sections en accordéon
+   ===================================================================== */
+
+/* ---------- Boutons Acheter / Location ---------- */
+.intention {
+  appearance: none; cursor: pointer; font: 600 .86rem/1.2 var(--police);
+  padding: 12px 22px; border-radius: 999px; background: #fff; color: var(--vert-900);
+  border: 2px solid var(--vert-700); transition: background .25s, color .25s, border-color .25s, box-shadow .25s;
+}
+.intention:hover { background: var(--moutarde-100); }
+.intention.is-active { background: var(--vert-700); color: #fff; border-color: var(--vert-700); box-shadow: 0 0 0 3px var(--moutarde); }
+.intention:focus-visible, .intention-reset:focus-visible { outline: 3px solid var(--moutarde); outline-offset: 2px; }
+.intention-etat { margin: 16px auto 0; text-align: center; font-size: .92rem; color: var(--texte-doux); }
+.intention-etat[hidden] { display: none; }
+.intention-reset { background: none; border: 0; padding: 0; margin-left: 6px; cursor: pointer; font: 600 .92rem var(--police); color: var(--vert-700); text-decoration: underline; text-underline-offset: 3px; }
+.empty-state .btn[hidden] { display: none; }
+.empty-state .btn + .btn { margin-left: 8px; }
+
+
+
+
+/* Sans JavaScript : tout le contenu reste visible */
+/* ---------- Téléphone : réglages généraux (les 3 boutons d'accueil sont dans le bloc « Boutons d'accueil mobile » plus bas) ---------- */
+@media (max-width: 720px) {
+  .intention { flex: 1 1 100%; max-width: 360px; }
+  .section-title { font-size: clamp(1.6rem, 6vw, 2rem); }
+}
+
+
+/* =====================================================================
+   3e SÉRIE : boutons d'accueil mobile, filtre par ville, annonces d'exemple,
+   titres de sections en cartes cliquables
+   ===================================================================== */
+
+/* ---------- Boutons d'accueil mobile : libellé court, texte plus grand, proportions soignées ---------- */
+.lib-court { display: none; }
+@media (max-width: 720px) {
+  .hero-actions { flex-wrap: nowrap; gap: 8px; margin-inline: -6px; align-items: stretch; }
+  .hero-actions .btn, .hero-actions .btn-large {
+    flex: 1 1 auto; min-width: 0; max-width: none; width: auto;
+    height: 50px; min-height: 0; padding: 0 clamp(6px, 2vw, 12px);
+    display: inline-flex; align-items: center; justify-content: center; text-align: center;
+    font-size: clamp(.72rem, calc((100vw - 96px) / 23), .92rem); font-weight: 600; line-height: 1; letter-spacing: 0;
+    white-space: nowrap; border-radius: 10px;
+  }
+  .hero-actions .btn:first-child { flex-grow: 1.15; box-shadow: 0 6px 16px rgba(224, 170, 28, .35); }
+  .hero-actions .btn span[aria-hidden]:not(.lib-court) { display: none; }
+  .hero-actions .lib-long { display: none; }
+  .hero-actions .lib-court { display: inline; }
+}
+@media (max-width: 340px) {
+  .hero-actions { gap: 5px; margin-inline: -8px; }
+  .hero-actions .btn, .hero-actions .btn-large { padding-inline: 6px; }
+}
+
+/* ---------- Filtre par ville ---------- */
+.filters-ville { margin-top: 18px; }
+@media (max-width: 720px) { .filters.filters-ville { flex-wrap: wrap; justify-content: center; overflow: visible; margin-inline: 0; padding-inline: 0; } }
+.filters-ville + .filters { margin-top: 12px; }
+.intention-etat { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 8px; }
+.intention-reset { margin-left: 0; padding: 7px 16px; border-radius: 999px; border: 2px solid var(--vert-700); text-decoration: none; background: #fff; }
+.intention-reset:hover { background: var(--moutarde-100); }
+
+/* ---------- Titres des 4 sections repliables : cartes cliquables ---------- */
+/* Sections sombres : carte translucide, bordure claire */
+
+/* =====================================================================
+   4e SÉRIE : rectangles extensibles (Notre approche, Nos services, À propos,
+   Journal de l'agence), vidéos dans le Journal, titre CONTACT
+   ===================================================================== */
+@media (max-width: 720px) { .gestion { padding: 64px 0; } }
+
+/* ---------- Un seul grand rectangle : titre + contenu ---------- */
+section.sect-acc { padding: 44px 0; }
+.sect-box {
+  width: min(100%, 1080px); margin: 0 auto; overflow: hidden;
+  border: 2px solid var(--vert-700); border-radius: 18px; background: #fff; color: var(--texte);
+  box-shadow: 0 10px 28px rgba(14, 42, 30, .10);
+  transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease, background-color .3s ease;
+}
+.sect-box:hover { border-color: var(--moutarde); box-shadow: 0 16px 36px rgba(14, 42, 30, .18); }
+.is-open .sect-box { border-color: var(--moutarde); box-shadow: 0 16px 40px rgba(14, 42, 30, .18); }
+
+.sect-titre { display: block; margin: 0; max-width: none; font-size: inherit; line-height: 1.2; letter-spacing: normal; }
+.sect-titre::after { display: none; }
+.sect-toggle {
+  position: relative; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 92px;
+  padding: 24px 88px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; cursor: pointer;
+  color: var(--vert-950); text-align: center; text-transform: uppercase; letter-spacing: .07em;
+  font: 600 clamp(1.15rem, 3.4vw, 1.8rem)/1.25 var(--police);
+  transition: background-color .3s ease, border-color .3s ease;
+}
+.sect-toggle > span:first-child { overflow-wrap: anywhere; }
+.sect-toggle:hover { background: var(--moutarde-100); }
+.sect-toggle:active { background: #f3e2a8; }
+.is-open .sect-toggle { background: var(--moutarde-100); border-bottom-color: rgba(224, 170, 28, .6); }
+.sect-toggle:focus-visible { outline: 3px solid var(--moutarde); outline-offset: -6px; }
+
+/* Flèche : vers le bas (fermé) puis vers le haut (ouvert) */
+.sect-icone { position: absolute; right: 26px; top: 50%; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; background: var(--moutarde); transition: transform .4s ease, background-color .25s; }
+.sect-icone::before { content: ""; position: absolute; left: 13px; top: 11px; width: 10px; height: 10px; border-right: 3px solid var(--vert-950); border-bottom: 3px solid var(--vert-950); transform: rotate(45deg); }
+.sect-toggle:hover .sect-icone { background: var(--vert-700); }
+.sect-toggle:hover .sect-icone::before { border-color: #fff; }
+.is-open .sect-icone { transform: rotate(180deg); }
+
+/* Le rectangle s'allonge avec son contenu (animation de hauteur) */
+.sect-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .45s ease, visibility .45s; }
+.is-open .sect-panel { grid-template-rows: 1fr; visibility: visible; }
+.sect-contenu { overflow: hidden; min-height: 0; }
+.sect-interieur { padding: 30px clamp(18px, 4vw, 52px) clamp(32px, 4.5vw, 52px); text-align: center; }
+
+/* Sections sombres : rectangle translucide à bordure claire */
+.approche .sect-box, .about .sect-box { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .42); color: #fff; box-shadow: 0 12px 30px rgba(0, 0, 0, .28); }
+.approche .sect-toggle, .about .sect-toggle { color: #fff; }
+.approche .sect-toggle:hover, .about .sect-toggle:hover { background: rgba(255, 255, 255, .10); }
+.approche .sect-toggle:active, .about .sect-toggle:active { background: rgba(255, 255, 255, .17); }
+.approche .is-open .sect-toggle, .about .is-open .sect-toggle,
+.approche.is-open .sect-toggle, .about.is-open .sect-toggle { background: rgba(224, 170, 28, .18); }
+.approche .sect-box:hover, .about .sect-box:hover { border-color: var(--moutarde); }
+
+/* Sans JavaScript : tout reste visible */
+html:not(.js) .sect-panel { grid-template-rows: 1fr; visibility: visible; }
+html:not(.js) .sect-icone { display: none; }
+@media (prefers-reduced-motion: reduce) { .sect-panel, .sect-box, .sect-icone, .sect-toggle { transition: none; } }
+
+/* ---------- Contenu centré et équilibré dans chaque rectangle ---------- */
+/* Notre approche */
+.approche .value-text { margin: 0 auto; max-width: 820px; }
+.approche-grille { margin-top: 40px; gap: 22px; }
+.approche-grille li { text-align: center; }
+/* Nos services : liste d'accordéons centrée dans le rectangle */
+.services .intro-section { margin-top: 0; }
+.accordeon { margin: 26px auto 0; max-width: 860px; text-align: left; }
+.accordeon .acc-contenu p { text-align: left; }
+/* À propos */
+.about .about-title { margin: 0 auto; max-width: 760px; text-align: center; }
+.about .rule { width: 120px; margin: 30px auto 34px; background: var(--moutarde); height: 3px; border-radius: 2px; }
+.about-grid { grid-template-columns: 1fr; gap: 34px; justify-items: center; }
+.about-keys { width: 100%; max-width: 780px; text-align: center; }
+.about-keys span { margin-inline: auto; }
+.about-text { max-width: 720px; text-align: center; }
+.about-text .btn { margin-inline: auto; }
+/* Journal : liste + vidéos + réseaux */
+.journal .intro-section { margin-top: 0; }
+.journal-liste { margin: 28px auto 0; }
+.journal .empty-state { margin: 0 auto; background: var(--fond); }
+
+/* ---------- Titre CONTACT : grand, centré, élégant ---------- */
+.contact-entete { margin-bottom: 56px; }
+.contact h2.titre-contact { margin: 0 auto; text-align: center; font-size: clamp(2.8rem, 9vw, 4.8rem); font-weight: 600; letter-spacing: .1em; line-height: 1.05; color: #fff; }
+.contact .titre-contact::after { width: 90px; height: 4px; margin-top: 24px; }
+
+@media (max-width: 720px) {
+  section.sect-acc { padding: 26px 0; }
+  .sect-box { border-radius: 14px; }
+  .sect-toggle { min-height: 76px; padding: 18px 62px; letter-spacing: .05em; }
+  .sect-icone { right: 14px; width: 36px; height: 36px; margin-top: -18px; }
+  .sect-icone::before { left: 12px; top: 9px; }
+  .sect-interieur { padding: 22px 16px 28px; }
+  .approche-grille { margin-top: 28px; }
+  .contact-entete { margin-bottom: 36px; }
+  .contact { padding-top: 64px; }
+}
+
+
+/* =====================================================================
+   5e série : réseaux sociaux dans le pied de page
+   ===================================================================== */
+.footer-inner { align-items: center; }
+.footer-centre { display: grid; justify-items: center; gap: 16px; text-align: center; flex: 1 1 320px; }
+.footer-centre p { margin: 0; }
+.social-footer { display: flex; justify-content: center; align-items: center; gap: 14px; padding: 0; margin: 0; list-style: none; }
+.social-btn {
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px;
+  color: #fff; background: rgba(28, 146, 73, .20); border: 2px solid rgba(86, 205, 128, .55);
+  transition: transform .25s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease, color .25s ease;
+}
+.social-btn svg { width: 23px; height: 23px; display: block; }
+a.social-btn[href] { cursor: pointer; }
+a.social-btn[href]:hover, a.social-btn[href]:focus-visible { transform: translateY(-3px); background: var(--vert-600); border-color: #8be0ab; box-shadow: 0 8px 20px rgba(0, 0, 0, .35), 0 0 0 4px rgba(86, 205, 128, .18); outline: none; }
+a.social-btn[href]:active { transform: translateY(-1px) scale(.97); }
+@media (max-width: 720px) {
+  .footer-centre { flex: 0 0 auto; }
+  .footer-inner .to-top { order: 3; }
+  .social-footer { gap: 12px; }
+  .social-btn { width: 46px; height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) { .social-btn { transition: none; } }
