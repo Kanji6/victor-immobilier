@@ -4,27 +4,27 @@
    le site entier suit.
    ===================================================================== */
 :root {
-  --vert-950: #08301d;      /* vert très foncé (sections sombres) */
-  --vert-900: #0f5a32;      /* vert foncé */
-  --vert-700: #1c8f40;      /* vert naturel (boutons) */
-  --vert-600: #2aa84c;      /* vert naturel, survol */
-  --fond: #f6faf6;          /* blanc cassé */
-  --fond-2: #e8f2e9;        /* gris très clair */
+  --vert-950: #0e2a1e;      /* vert très foncé (sections sombres) */
+  --vert-900: #143827;      /* vert foncé */
+  --vert-700: #17803d;      /* vert naturel (boutons) */
+  --vert-600: #1c9249;      /* vert naturel, survol */
+  --fond: #f4f4f2;          /* blanc cassé */
+  --fond-2: #ebedeb;        /* gris très clair */
   --blanc: #ffffff;
-  --moutarde: #8cc63f;      /* jaune moutarde / doré (éléments importants) */
-  --moutarde-600: #76ad2c;  /* moutarde, survol */
-  --moutarde-100: #eaf6d8;  /* moutarde très clair */
+  --moutarde: #e0aa1c;      /* jaune moutarde / doré (éléments importants) */
+  --moutarde-600: #c99512;  /* moutarde, survol */
+  --moutarde-100: #fbf1d3;  /* moutarde très clair */
   --prix: #c1272d;          /* rouge des prix */
-  --texte: #10301f;
-  --texte-doux: #4a6354;
-  --ligne: #d0e2d3;
+  --texte: #15261c;
+  --texte-doux: #4c5d54;
+  --ligne: #d4dad6;
 
   --police: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --police-script: "Dancing Script", "Brush Script MT", "Segoe Script", cursive;
 
   --rayon: 6px;
   --largeur: 1180px;
-  --ombre: 0 18px 40px rgba(8, 48, 29, .13);
+  --ombre: 0 18px 40px rgba(14, 42, 30, .12);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
