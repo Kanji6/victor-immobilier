@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Reçu · Victor Immobilier</title>
+  <link rel="stylesheet" href="gestion.css">
+</head>
+<body>
+  <main class="recu-page">
+    <p class="vide" id="chargement">Chargement du reçu…</p>
+    <article class="recu" id="recu" hidden>
+      <div class="recu-tete">
+        <img src="../assets/images/logo-victor-immobilier.jpg" alt="Victor Immobilier" width="700" height="372">
+        <div class="recu-titre"><h1 id="r-titre"></h1><span class="recu-no" id="r-no"></span></div>
+      </div>
+      <dl id="r-details"></dl>
+      <div class="recu-total" id="r-total" hidden><span>Montant reçu</span><span id="r-montant"></span></div>
+      <p class="recu-pied" id="r-pied"></p>
+    </article>
+    <p class="recu-actions" id="actions" hidden><button class="btn" type="button" onclick="window.print()">Imprimer / enregistrer en PDF</button></p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var CFG = window.VI_CONFIG || {};
+    var token = new URLSearchParams(location.search).get("t") || "";
+    var $ = function (id) { return document.getElementById(id); };
+    function fcfa(n) { return new Intl.NumberFormat("fr-FR").format(n).replace(/[  ]/g, " ") + " FCFA"; }
+    function dateFr(iso) { var d = new Date((iso || "").slice(0, 10) + "T12:00:00"); return isNaN(d) ? iso : d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); }
+
+    function trouver() {
+      if (CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && window.supabase) {
+        return window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY).rpc("get_recu", { p_token: token })
+          .then(function (r) { if (r.error) throw r.error; return r.data; });
+      }
+      try { /* mode démonstration */
+        var d = JSON.parse(localStorage.getItem("vi-demo-gestion")) || { recus: [], locataires: [] };
+        var rc = d.recus.filter(function (x) { return x.token === token; })[0];
+        if (!rc) return Promise.resolve(null);
+        var l = d.locataires.filter(function (x) { return x.id === rc.locataire_id; })[0] || {};
+        return Promise.resolve({ numero: rc.numero, type: rc.type, montant: rc.montant, mode_paiement: rc.mode_paiement, periode: rc.periode, date_operation: rc.date_operation, note: rc.note, locataire: l.nom, bien: l.bien });
+      } catch (e) { return Promise.resolve(null); }
+    }
+
+    function ligne(dl, nom, val) { if (!val) return; var dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = nom; dd.textContent = val; dl.appendChild(dt); dl.appendChild(dd); }
+
+    trouver().then(function (r) {
+      $("chargement").hidden = true;
+      if (!r) { $("chargement").textContent = "Reçu introuvable. Vérifiez le lien reçu par WhatsApp ou par e-mail."; $("chargement").hidden = false; return; }
+      var paiement = r.type === "paiement";
+      $("r-titre").textContent = paiement ? "Reçu de paiement" : "Attestation d'enregistrement";
+      $("r-no").textContent = "N° " + r.numero;
+      var dl = $("r-details");
+      ligne(dl, "Locataire", r.locataire);
+      ligne(dl, "Bien", r.bien);
+      ligne(dl, "Date", dateFr(r.date_operation));
+      if (paiement) { ligne(dl, "Période", r.periode); ligne(dl, "Mode de paiement", r.mode_paiement); }
+      ligne(dl, "Note", r.note);
+      if (paiement) { $("r-montant").textContent = fcfa(r.montant); $("r-total").hidden = false; }
+      $("r-pied").textContent = paiement
+        ? "Ce reçu atteste du paiement ci-dessus reçu par " + (CFG.AGENCE_NOM || "l'agence") + "."
+        : (CFG.AGENCE_NOM || "L'agence") + " atteste que la personne ci-dessus est enregistrée comme locataire.";
+      $("r-pied").textContent += " · " + (CFG.AGENCE_VILLE || "");
+      $("recu").hidden = false; $("actions").hidden = false;
+    }).catch(function () { $("chargement").textContent = "Impossible d'afficher le reçu pour le moment."; $("chargement").hidden = false; });
+  })();
+  </script>
+</body>
+</html>

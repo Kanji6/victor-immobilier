@@ -8,8 +8,8 @@
   --feuille: 22px 4px 22px 4px;      /* coin en feuille, repris du logo de l'affiche */
   --feuille-s: 14px 3px 14px 3px;
   --degrade-feuille: linear-gradient(135deg, #8cc63f 0%, #2aa84c 100%);
-  --vague-haut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 70' preserveAspectRatio='none'%3E%3Cpath fill='%238cc63f' d='M0 30C260 80 520 0 800 28S1250 62 1440 22V0H0Z'/%3E%3Cpath fill='%23e8f2e9' d='M0 18C260 66 540 -6 820 16S1260 48 1440 8V0H0Z'/%3E%3C/svg%3E");
-  --vague-bas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath fill='%2389c540' fill-opacity='.9' d='M0 52C300 4 560 96 860 50S1260 16 1440 44V90H0Z'/%3E%3Cpath fill='%231c8f40' fill-opacity='.9' d='M0 66C320 24 600 100 900 64S1270 38 1440 62V90H0Z'/%3E%3Cpath fill='%23e8f2e9' d='M0 78C340 46 620 104 920 78S1280 62 1440 76V90H0Z'/%3E%3C/svg%3E");
+  --vague-haut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 110' preserveAspectRatio='none'%3E%3Cg transform='translate%280 110%29 scale%281 -1%29'%3E%3Cpath fill='%23e8f2e9' d='M0 92C340 62 620 108 920 90S1280 76 1440 88V110H0Z'/%3E%3Cpath fill='%2389c540' fill-opacity='.95' d='M0 64C250 4 640 98 1000 54S1330 22 1440 38C1330 62 1100 124 760 110C420 98 200 94 0 64Z'/%3E%3Cpath fill='%231c8f40' fill-opacity='.95' d='M0 80C300 34 660 114 1000 76S1340 50 1440 62C1340 84 1100 132 760 120C430 110 190 114 0 80Z'/%3E%3C/g%3E%3C/svg%3E");
+  --vague-bas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 110' preserveAspectRatio='none'%3E%3Cpath fill='%23e8f2e9' d='M0 92C340 62 620 108 920 90S1280 76 1440 88V110H0Z'/%3E%3Cpath fill='%2389c540' fill-opacity='.95' d='M0 64C250 4 640 98 1000 54S1330 22 1440 38C1330 62 1100 124 760 110C420 98 200 94 0 64Z'/%3E%3Cpath fill='%231c8f40' fill-opacity='.95' d='M0 80C300 34 660 114 1000 76S1340 50 1440 62C1340 84 1100 132 760 120C430 110 190 114 0 80Z'/%3E%3C/svg%3E");
 }
 
 /* Typographie */
@@ -47,13 +47,13 @@ h1, h2, h3, .btn, .nav-cta, .filter, .hero-brand-nom, .prix, .sect-titre { font-
     linear-gradient(90deg, var(--fond) 0%, rgba(246, 250, 246, .94) 14%, rgba(246, 250, 246, .68) 30%, rgba(246, 250, 246, .2) 48%, rgba(246, 250, 246, 0) 62%),
     linear-gradient(0deg, rgba(8, 48, 29, .22) 0%, rgba(8, 48, 29, 0) 34%);
 }
-.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 86px; background: var(--vague-bas) center bottom / 100% 100% no-repeat; z-index: 3; pointer-events: none; }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 112px; background: var(--vague-bas) center bottom / 100% 100% no-repeat; z-index: 3; pointer-events: none; }
 .hero-grid { padding-bottom: 40px; }
 
 /* Sections sombres : dégradé émeraude + vague claire en haut */
 .approche, .contact, .value-band { position: relative; background: radial-gradient(900px 420px at 88% 0%, rgba(140, 198, 63, .22), transparent 60%), linear-gradient(135deg, #0f5a32 0%, #08301d 100%); }
 .approche, .contact { padding-top: 130px; }
-.approche::before, .contact::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 64px; background: var(--vague-haut) center top / 100% 100% no-repeat; pointer-events: none; }
+.approche::before, .contact::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 96px; background: var(--vague-haut) center top / 100% 100% no-repeat; pointer-events: none; }
 .contact, .about { border-top-color: var(--moutarde); }
 .site-footer { background: linear-gradient(90deg, #08301d, #0f5a32); border-top: 4px solid var(--moutarde); }
 
@@ -88,3 +88,21 @@ a:focus-visible, button:focus-visible, .btn:focus-visible, .filter:focus-visible
   .property { border-radius: var(--feuille-s); }
 }
 @media (prefers-reduced-motion: reduce) { .btn, .property { transition: none; } .btn:hover, .property:hover, .nav-cta:hover { transform: none; } }
+
+/* Boutons en jaune moutarde : « Confier mon bien en gestion » (en-tête et accueil) et « Organiser une visite » (annonces).
+   Le bouton d'envoi du formulaire de gestion et tous les autres boutons gardent leur style. */
+.btn.nav-cta, .hero-actions .btn-or, .property-actions .btn-or { background: #e0aa1c; color: #08301d; border-color: transparent; }
+.btn.nav-cta:hover, .hero-actions .btn-or:hover, .property-actions .btn-or:hover { background: #c99512; color: #08301d; box-shadow: 0 10px 22px rgba(201, 149, 18, .32); }
+
+/* Étiquettes « À vendre » / « À louer » des annonces : jaune moutarde, texte foncé bien lisible */
+.property-photo .statut-tag { background: #e0aa1c; color: #08301d; }
+
+/* Pied de page : phrase au-dessus des icônes des réseaux */
+.social-titre { margin: 0; font-size: .95rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
+
+/* Rectangles repliables (Notre approche, Nos services, À propos, Journal) : bandes jaune moutarde à gauche et à droite (fermé comme ouvert, même au survol) */
+.sect-acc .sect-box, .sect-acc .sect-box:hover, .sect-acc.is-open .sect-box { border-left: 10px solid #e0aa1c; border-right: 10px solid #e0aa1c; border-left-color: #e0aa1c; border-right-color: #e0aa1c; }
+@media (max-width: 720px) { .sect-acc .sect-box, .sect-acc .sect-box:hover, .sect-acc.is-open .sect-box { border-left-width: 7px; border-right-width: 7px; } }
+
+/* Mots mis en valeur sur fond vert foncé (Notre approche, À propos) : jaune moutarde, lisible */
+.approche .value-text .script, .about .about-title .script { color: #e0aa1c; }

@@ -1,0 +1,44 @@
+/* =====================================================================
+   AJOUTS : disponibilité des biens et lien « Espace agence »
+   Chargé après theme.css. Aucune couleur existante n'est modifiée.
+   ===================================================================== */
+
+/* Disponibilité du bien (dans la description) */
+.property-info .dispo { display: inline-flex; align-items: center; gap: 6px; margin: 10px 0 0; padding: 4px 12px; border-radius: 999px; font-size: .8rem; line-height: 1.2; }
+.property-info .dispo::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; flex: none; }
+.dispo .dispo-lib { font-weight: 500; }
+.dispo strong { font-weight: 700; }
+.dispo-disponible { background: #dff3e5; color: #0f5f2c; }
+.dispo-loue { background: #e4eaf0; color: #34475a; }
+.dispo-vendu { background: #e6e6e6; color: #3d3d3d; }
+
+/* Lien discret vers l'espace réservé au personnel */
+.lien-agence { font-size: .8rem; }
+.lien-agence a { color: inherit; opacity: .8; text-decoration: none; }
+.lien-agence a:hover { opacity: 1; text-decoration: underline; }
+
+/* ---------- Contact : liste des services ---------- */
+.contact-services { margin-top: 30px; }
+.contact-services h3 { font-size: 1.1rem; letter-spacing: .04em; margin: 0 0 6px; }
+.contact-services p { margin: 0 0 14px; font-size: .92rem; opacity: .85; }
+.services-puces { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; }
+.services-puces a { display: inline-block; padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(255,255,255,.4); color: #fff; text-decoration: none; font-size: .92rem; transition: background-color .2s, border-color .2s; }
+.services-puces a:hover, .services-puces a:focus-visible { background: rgba(255,255,255,.16); border-color: #fff; }
+
+/* ---------- Journal : deux parties (Vidéos / Posts) ---------- */
+.journal-onglets { display: flex; justify-content: center; gap: 10px; margin: 26px 0 8px; }
+.journal-onglet { font: inherit; font-weight: 600; padding: 11px 28px; border-radius: 999px; border: 2px solid var(--vert-600, #1c8f40); background: #fff; color: var(--vert-950, #0f3d22); cursor: pointer; }
+.journal-onglet.is-actif { background: var(--vert-600, #1c8f40); color: #fff; }
+.journal-volet[hidden] { display: none; }
+.journal-grille { max-width: 960px; margin: 24px auto 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.journal-grille:empty, .journal-liste:empty { display: none; }
+.video-carte { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+.video-carte .cadre { position: relative; aspect-ratio: 16/9; background: #000; }
+.video-carte iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-carte .corps { padding: 14px 16px 18px; }
+.video-carte h3 { margin: 0; font-size: 1.05rem; color: var(--vert-950, #0f3d22); }
+.video-carte p { margin: 6px 0 0; color: var(--texte-doux, #4a5a50); font-size: .94rem; }
+.post-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin: 14px 0 4px; }
+.post-photos img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; display: block; }
+.journal-item .post-texte { white-space: pre-line; }
+@media (max-width: 720px) { .journal-onglet { padding: 10px 22px; } }

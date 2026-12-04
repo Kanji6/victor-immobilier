@@ -171,3 +171,16 @@ Opération (Acheter / Location) + Ville (Toutes / Pointe-Noire / Brazzaville) + 
 # 5e série (27 novembre 2026)
 - Suppression des 3 cadres vidéo du Journal (et de leurs icônes de lecture, styles et script).
 - Réseaux sociaux déplacés dans le pied de page : logos SVG YouTube, TikTok, Facebook dans des cadres à bordure verte, effet au survol (uniquement quand un lien est renseigné), alignement centré sur ordinateur et mobile.
+
+
+---
+
+## Disponibilité de chaque bien
+Chaque fiche affiche dans sa description « Disponibilité : Disponible / Déjà loué / Déjà vendu ». Elle se règle avec l'attribut `data-dispo` de l'`<article class="property">` : `disponible`, `loue` ou `vendu`. Sans cet attribut, rien n'est affiché. Les valeurs des six fiches d'exemple sont fictives, comme leurs prix. Le style est dans `css/ajouts.css`.
+
+## Gestion locative et reçus automatiques
+Voir **GUIDE-GESTION-LOCATIVE.md** (espace agence `gestion/`, base de données `supabase/`). Le lien « Espace agence » est dans le pied de page.
+
+## Journal de l'agence (Vidéos / Posts)
+Le journal a deux parties : **Vidéos** (liens YouTube) et **Posts** (photos, événements, texte).
+Pour publier, éditez `js/journal-data.js` (modèles et explications en tête du fichier).

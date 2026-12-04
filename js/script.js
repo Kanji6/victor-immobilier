@@ -94,6 +94,23 @@
     var tag = carte.querySelector(".statut-tag");
     if (tag && statut) { tag.textContent = statut; tag.hidden = false; }
 
+    /* Disponibilité (data-dispo) : « Disponible », « Déjà loué » ou « Déjà vendu », affichée dans la description du bien.
+       Sans data-dispo valide, rien n'est affiché (on n'invente pas la disponibilité). */
+    var DISPOS = { "disponible": "Disponible", "loue": "Déjà loué", "vendu": "Déjà vendu" };
+    var cleDispo = (carte.getAttribute("data-dispo") || "").trim().toLowerCase();
+    var infoBien = carte.querySelector(".property-info");
+    if (infoBien && DISPOS[cleDispo]) {
+      var pDispo = document.createElement("p");
+      pDispo.className = "dispo dispo-" + cleDispo;
+      var lib = document.createElement("span");
+      lib.className = "dispo-lib"; lib.textContent = "Disponibilité : ";
+      var val = document.createElement("strong");
+      val.textContent = DISPOS[cleDispo];
+      pDispo.appendChild(lib); pDispo.appendChild(val);
+      var lieu = infoBien.querySelector(".place");
+      if (lieu && lieu.nextSibling) infoBien.insertBefore(pDispo, lieu.nextSibling); else infoBien.appendChild(pDispo);
+    }
+
     /* « Voir la localisation » : seulement avec un lien Google Maps valide ou des coordonnées exactes */
     var btnLoc = carte.querySelector(".loc-btn");
     if (btnLoc) {
@@ -119,7 +136,8 @@
   var videBien = document.getElementById("aucun-bien");
   var videReset = document.getElementById("vide-reset");
   var videTextes = videBien ? videBien.querySelectorAll("p") : [];
-  var filtreActif = { type: "tous", ville: "tous", intention: "" }; /* intention : "", "vente" ou "location" */
+  var filtreActif = { type: "tous", ville: "tous", intention: "", q: "", qLib: "" };
+  function sansAccent(t) { return (t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim(); } /* intention : "", "vente" ou "location" */
 
   function normaliser(t) {
     return (t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim().replace(/[\s_]+/g, "-");
@@ -142,7 +160,8 @@
       var okType = filtreActif.type === "tous" || b.getAttribute("data-type") === filtreActif.type;
       var okOp = !filtreActif.intention || operationDuBien(b) === filtreActif.intention;
       var okVille = filtreActif.ville === "tous" || normaliser(b.getAttribute("data-ville")) === filtreActif.ville;
-      b.hidden = !(okType && okOp && okVille);
+      var okQ = !filtreActif.q || sansAccent(b.textContent + " " + (b.getAttribute("data-adresse") || "") + " " + (b.getAttribute("data-type") || "") + " " + (b.getAttribute("data-ville") || "") + " " + (b.getAttribute("data-ref") || "")).indexOf(filtreActif.q) !== -1;
+      b.hidden = !(okType && okOp && okVille && okQ);
       if (!b.hidden) { b.classList.add("visible"); visibles++; }
     });
     boutonsIntention.forEach(function (x) {
@@ -157,12 +176,13 @@
     if (filtreActif.intention) criteres.push(LIBELLES[filtreActif.intention]);
     if (filtreActif.ville !== "tous") criteres.push(libelleActif(filtresVille));
     if (filtreActif.type !== "tous") criteres.push(libelleActif(filtres));
+    if (filtreActif.q) criteres.push("« " + filtreActif.qLib + " »");
     var actifs = criteres.length > 0;
 
     if (etatIntention) {
       etatIntention.hidden = !actifs;
       if (actifs && texteIntention) {
-        texteIntention.textContent = visibles + (visibles > 1 ? " biens affichés" : " bien affiché") + " : " + criteres.join(" · ") + ".";
+        texteIntention.textContent = "Filtres actifs : " + criteres.join(" · ") + ".";
       }
     }
     if (videBien) {
@@ -176,7 +196,9 @@
     }
   }
   function toutAfficher() {
-    filtreActif.type = "tous"; filtreActif.ville = "tous"; filtreActif.intention = "";
+    filtreActif.type = "tous"; filtreActif.ville = "tous"; filtreActif.intention = ""; filtreActif.q = ""; filtreActif.qLib = "";
+    var hq = document.getElementById("hs-q"), ht = document.getElementById("hs-type");
+    if (hq) hq.value = ""; if (ht) ht.value = "tous";
     appliquerFiltres();
   }
   filtres.forEach(function (f) {
@@ -193,6 +215,19 @@
       appliquerFiltres();
     });
   });
+  var formRecherche = document.getElementById("recherche-accueil");
+  if (formRecherche) {
+    formRecherche.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var champ = document.getElementById("hs-q"), type = document.getElementById("hs-type");
+      filtreActif.qLib = champ ? champ.value.trim() : "";
+      filtreActif.q = sansAccent(filtreActif.qLib);
+      filtreActif.type = type ? type.value : "tous";
+      appliquerFiltres();
+      var cible = document.getElementById("biens");
+      if (cible) cible.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    });
+  }
   var resetIntention = document.getElementById("intention-reset");
   if (resetIntention) resetIntention.addEventListener("click", toutAfficher);
   if (videReset) videReset.addEventListener("click", toutAfficher);
@@ -324,26 +359,12 @@
     }
   }
 
-  /* ---------- ROUTAGE des demandes vers les trois boîtes e-mail ----------
-     Formspree envoie les messages à l'adresse du compte qui possède le formulaire. Pour répartir les demandes
-     vers contact@ / commercial@ / direction@, il faut un formulaire Formspree PAR boîte (créé dans le tableau de
-     bord Formspree, adresse de réception différente pour chacun), puis coller ici son adresse « https://formspree.io/f/… ».
-     Tant qu'une adresse est vide, la demande part par le formulaire par défaut (action="…" du HTML), donc rien ne casse.
-     La colonne « boîte proposée » est une PROPOSITION à valider ; elle est aussi jointe au message (champ « boite_proposee »). */
-  var ROUTAGE = {
-    contact:    "",   /* contact.victorimmobilier@gmail.com    : renseignements généraux */
-    commercial: "",   /* commercial.victorimmobilier@gmail.com : achat, location, vente, visites, gestion */
-    direction:  ""    /* direction.victorimmobilier@gmail.com  : projets importants (ex. construction) */
-  };
-  var BOITE_PAR_MOTIF = {
-    acheter: "commercial", louer: "commercial", vendre: "commercial", gestion: "commercial",
-    visite: "commercial", conseil: "contact", construction: "direction", autre: "contact"
-  };
-  var ADRESSES = {
-    contact: "contact.victorimmobilier@gmail.com",
-    commercial: "commercial.victorimmobilier@gmail.com",
-    direction: "direction.victorimmobilier@gmail.com"
-  };
+  /* ---------- Destinataire des demandes : une seule boîte, contact.victorimmobilier@gmail.com ----------
+     Les formulaires partent vers le formulaire Formspree du HTML (action="…"). Il n'y a plus de boîtes
+     « commercial » ni « direction ». */
+  var ROUTAGE = { contact: "" };
+  var BOITE_PAR_MOTIF = new Proxy({}, { get: function () { return "contact"; } });
+  var ADRESSES = { contact: "contact.victorimmobilier@gmail.com" };
 
   function formaterDate(iso) {
     if (!iso) return iso;
@@ -360,6 +381,7 @@
     visite:       ["bien", "date_heure"],
     conseil:      [],
     construction: ["type_projet", "localisation", "budget"],
+    investissement: ["localisation", "budget"],
     autre:        []
   };
 
@@ -439,8 +461,8 @@
   var formGestion = document.getElementById("form-gestion");
   if (formGestion) {
     brancherFormulaire(formGestion, {
-      urlEnvoi: function () { return ROUTAGE.commercial || ""; },
-      avantEnvoi: function (donnees) { donnees.set("boite_proposee", ADRESSES.commercial); }
+      urlEnvoi: function () { return ROUTAGE.contact || ""; },
+      avantEnvoi: function (donnees) { donnees.set("boite_proposee", ADRESSES.contact); }
     });
   }
 
@@ -529,9 +551,9 @@
         /* Date lisible pour l'agence : « samedi 14 novembre 2026 » */
         var d = donnees.get("date_visite_souhaitee");
         if (d) donnees.set("date_visite_souhaitee", formaterDate(d));
-        donnees.set("boite_proposee", ADRESSES.commercial);
+        donnees.set("boite_proposee", ADRESSES.contact);
       },
-      urlEnvoi: function () { return ROUTAGE.commercial || ""; }
+      urlEnvoi: function () { return ROUTAGE.contact || ""; }
     });
 
     fenetre.addEventListener("close", function () { document.body.classList.remove("modal-open"); });
@@ -839,11 +861,49 @@
     }
   });
 
-  /* ---------- Journal : le message « aucune publication » disparaît dès qu'un article existe ---------- */
+  /* ---------- Journal : deux parties (Vidéos / Posts), alimentées par js/journal-data.js ---------- */
   (function () {
-    var liste = document.getElementById("journal-liste");
-    var vide = document.getElementById("journal-vide");
-    if (liste && vide && liste.querySelector(".journal-item")) vide.hidden = true;
+    var D = window.JOURNAL_DATA || {};
+    var gv = document.getElementById("journal-videos"), gp = document.getElementById("journal-posts");
+    if (!gv || !gp) return;
+    function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
+    function idYoutube(v) {
+      var m = String(v || "").match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/) || String(v || "").match(/^([\w-]{11})$/);
+      return m ? m[1] : "";
+    }
+    (D.videos || []).forEach(function (v) {
+      var id = idYoutube(v.youtube); if (!id) return;
+      var c = el("article", "video-carte"), cadre = el("div", "cadre"), f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + id; f.loading = "lazy"; f.title = v.titre || "Vidéo de l'agence";
+      f.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture"; f.allowFullscreen = true;
+      cadre.appendChild(f); c.appendChild(cadre);
+      var corps = el("div", "corps"); if (v.titre) corps.appendChild(el("h3", "", v.titre)); if (v.description) corps.appendChild(el("p", "", v.description));
+      c.appendChild(corps); gv.appendChild(c);
+    });
+    (D.posts || []).forEach(function (p) {
+      var a = el("article", "journal-item");
+      if (p.date) { var t = el("time"); t.setAttribute("datetime", p.date); var d = new Date(p.date + "T12:00:00"); t.textContent = isNaN(d) ? p.date : d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); a.appendChild(t); }
+      if (p.titre) a.appendChild(el("h3", "", p.titre));
+      if (p.photos && p.photos.length) {
+        var ph = el("div", "post-photos");
+        p.photos.forEach(function (src) { var i = document.createElement("img"); i.src = src; i.alt = p.titre || "Photo de l'agence"; i.loading = "lazy"; ph.appendChild(i); });
+        a.appendChild(ph);
+      }
+      if (p.texte) a.appendChild(el("p", "post-texte", p.texte));
+      gp.appendChild(a);
+    });
+    document.getElementById("videos-vide").hidden = gv.children.length > 0;
+    document.getElementById("posts-vide").hidden = gp.children.length > 0;
+    var onglets = document.querySelectorAll(".journal-onglet");
+    onglets.forEach(function (o) {
+      o.addEventListener("click", function () {
+        onglets.forEach(function (x) {
+          var on = x === o;
+          x.classList.toggle("is-actif", on); x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
+          document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+        });
+      });
+    });
   })();
 
   /* Lien direct vers une annonce (#bien-...) : on la met en évidence un instant */
