@@ -55,3 +55,12 @@
 .video-carte, .journal-item { border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid var(--ligne); box-shadow: 0 8px 22px rgba(8, 48, 29, .10); }
 .journal-onglet { border-radius: 999px; }
 .empty-state { border-radius: 18px; }
+
+/* ---------- Effet « focus » (voir js/focus-effect.js) ---------- */
+.fx-trans { transition: filter .38s ease, opacity .38s ease, transform .38s cubic-bezier(.2, .8, .2, 1), box-shadow .38s ease !important; }
+.flou { filter: blur(7px) !important; opacity: .5 !important; pointer-events: none !important; user-select: none; }
+.focus-cible { position: relative; z-index: 3; transform: translateY(-6px) scale(1.025) !important; box-shadow: 0 30px 70px rgba(8, 48, 29, .38) !important; }
+@media (prefers-reduced-motion: reduce) {
+  .fx-trans { transition: none !important; }
+  .focus-cible { transform: none !important; }
+}
