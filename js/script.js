@@ -102,11 +102,9 @@
     if (infoBien && DISPOS[cleDispo]) {
       var pDispo = document.createElement("p");
       pDispo.className = "dispo dispo-" + cleDispo;
-      var lib = document.createElement("span");
-      lib.className = "dispo-lib"; lib.textContent = "Disponibilité : ";
       var val = document.createElement("strong");
       val.textContent = DISPOS[cleDispo];
-      pDispo.appendChild(lib); pDispo.appendChild(val);
+      pDispo.appendChild(val);
       var lieu = infoBien.querySelector(".place");
       if (lieu && lieu.nextSibling) infoBien.insertBefore(pDispo, lieu.nextSibling); else infoBien.appendChild(pDispo);
     }
@@ -126,7 +124,7 @@
      - data-statut : « À vendre » ou « À louer » ; sans statut, le bien n'apparaît ni dans Acheter ni dans Location ;
      - data-ville  : pointe-noire ou brazzaville ; sans ville, le bien n'apparaît pas quand une ville est choisie
        (mais il reste visible tant qu'aucune ville n'est sélectionnée) ;
-     - data-type   : villa, appartement, bureau, terrain ou local.
+     - data-type   : villa, appartement, bureau, terrain, local ou entrepot.
      Rien n'est jamais deviné : une information absente n'est rattachée à aucun choix. */
   var filtres = Array.prototype.slice.call(document.querySelectorAll(".filter[data-filter]"));
   var filtresVille = Array.prototype.slice.call(document.querySelectorAll(".filter[data-ville-filter]"));
@@ -136,8 +134,7 @@
   var videBien = document.getElementById("aucun-bien");
   var videReset = document.getElementById("vide-reset");
   var videTextes = videBien ? videBien.querySelectorAll("p") : [];
-  var filtreActif = { type: "tous", ville: "tous", intention: "", q: "", qLib: "" };
-  function sansAccent(t) { return (t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim(); } /* intention : "", "vente" ou "location" */
+  var filtreActif = { type: "tous", ville: "tous", intention: "" }; /* intention : "", "vente" ou "location" */
 
   function normaliser(t) {
     return (t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim().replace(/[\s_]+/g, "-");
@@ -160,8 +157,7 @@
       var okType = filtreActif.type === "tous" || b.getAttribute("data-type") === filtreActif.type;
       var okOp = !filtreActif.intention || operationDuBien(b) === filtreActif.intention;
       var okVille = filtreActif.ville === "tous" || normaliser(b.getAttribute("data-ville")) === filtreActif.ville;
-      var okQ = !filtreActif.q || sansAccent(b.textContent + " " + (b.getAttribute("data-adresse") || "") + " " + (b.getAttribute("data-type") || "") + " " + (b.getAttribute("data-ville") || "") + " " + (b.getAttribute("data-ref") || "")).indexOf(filtreActif.q) !== -1;
-      b.hidden = !(okType && okOp && okVille && okQ);
+      b.hidden = !(okType && okOp && okVille);
       if (!b.hidden) { b.classList.add("visible"); visibles++; }
     });
     boutonsIntention.forEach(function (x) {
@@ -176,13 +172,12 @@
     if (filtreActif.intention) criteres.push(LIBELLES[filtreActif.intention]);
     if (filtreActif.ville !== "tous") criteres.push(libelleActif(filtresVille));
     if (filtreActif.type !== "tous") criteres.push(libelleActif(filtres));
-    if (filtreActif.q) criteres.push("« " + filtreActif.qLib + " »");
     var actifs = criteres.length > 0;
 
     if (etatIntention) {
       etatIntention.hidden = !actifs;
       if (actifs && texteIntention) {
-        texteIntention.textContent = "Filtres actifs : " + criteres.join(" · ") + ".";
+        texteIntention.textContent = "Filtre : " + criteres.join(" · ") + ".";
       }
     }
     if (videBien) {
@@ -196,9 +191,7 @@
     }
   }
   function toutAfficher() {
-    filtreActif.type = "tous"; filtreActif.ville = "tous"; filtreActif.intention = ""; filtreActif.q = ""; filtreActif.qLib = "";
-    var hq = document.getElementById("hs-q"), ht = document.getElementById("hs-type");
-    if (hq) hq.value = ""; if (ht) ht.value = "tous";
+    filtreActif.type = "tous"; filtreActif.ville = "tous"; filtreActif.intention = "";
     appliquerFiltres();
   }
   filtres.forEach(function (f) {
@@ -215,19 +208,6 @@
       appliquerFiltres();
     });
   });
-  var formRecherche = document.getElementById("recherche-accueil");
-  if (formRecherche) {
-    formRecherche.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var champ = document.getElementById("hs-q"), type = document.getElementById("hs-type");
-      filtreActif.qLib = champ ? champ.value.trim() : "";
-      filtreActif.q = sansAccent(filtreActif.qLib);
-      filtreActif.type = type ? type.value : "tous";
-      appliquerFiltres();
-      var cible = document.getElementById("biens");
-      if (cible) cible.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-    });
-  }
   var resetIntention = document.getElementById("intention-reset");
   if (resetIntention) resetIntention.addEventListener("click", toutAfficher);
   if (videReset) videReset.addEventListener("click", toutAfficher);
@@ -381,7 +361,8 @@
     visite:       ["bien", "date_heure"],
     conseil:      [],
     construction: ["type_projet", "localisation", "budget"],
-    investissement: ["localisation", "budget"],
+    investissement: ["budget", "localisation", "criteres"],
+    recherche:    ["type_bien", "budget", "localisation", "criteres"],
     autre:        []
   };
 
@@ -728,6 +709,27 @@
       lbLegende.textContent = photos[index].legende;
       lbCompteur.textContent = photos.length > 1 ? (index + 1) + " / " + photos.length : "";
       lb.querySelectorAll(".lb-nav").forEach(function (b) { b.hidden = photos.length < 2; });
+      majVignettes();
+    }
+    function majVignettes() {
+      var v = document.getElementById("lb-vignettes");
+      if (!v) return;
+      if (v.getAttribute("data-n") !== String(photos.length) || v.getAttribute("data-s") !== photos[0].src) {
+        v.innerHTML = "";
+        photos.forEach(function (ph, k) {
+          var b = document.createElement("button"); b.type = "button"; b.className = "lb-vignette";
+          b.setAttribute("aria-label", "Voir la photo " + (k + 1) + (k === 0 ? " (photo principale)" : ""));
+          var im = document.createElement("img"); im.src = ph.src; im.alt = ""; b.appendChild(im);
+          b.addEventListener("click", function () { afficher(k); });
+          v.appendChild(b);
+        });
+        v.setAttribute("data-n", String(photos.length)); v.setAttribute("data-s", photos[0].src);
+      }
+      v.hidden = photos.length < 2;
+      Array.prototype.forEach.call(v.children, function (b, k) {
+        b.classList.toggle("is-actif", k === index);
+        if (k === index && b.scrollIntoView) b.scrollIntoView({ block: "nearest", inline: "center" });
+      });
     }
     function ouvrirGalerie(carte, bouton) {
       var nom = carte.querySelector("h3").textContent.trim();
@@ -737,6 +739,7 @@
         p = p.trim();
         if (p && !photos.some(function (x) { return x.src === p; })) photos.push({ src: p, alt: nom + " : photo supplémentaire", legende: nom });
       });
+      photos = photos.slice(0, 10); /* 10 photos au maximum : la photo principale + 9 autres */
       declencheur = bouton;
       afficher(0);
       document.body.classList.add("lb-open");
@@ -745,6 +748,13 @@
     function fermerGalerie() { if (lb.open) lb.close(); }
 
     document.querySelectorAll(".photo-open").forEach(function (b) {
+      var c = b.closest(".property");
+      var n = 1 + (c.getAttribute("data-photos") || "").split(",").filter(function (x) { return x.trim(); }).length;
+      if (n > 1) {
+        var badge = document.createElement("span"); badge.className = "photo-nb"; badge.setAttribute("aria-hidden", "true");
+        badge.textContent = "📷 " + Math.min(n, 10); b.appendChild(badge);
+        b.setAttribute("aria-label", b.getAttribute("aria-label") + " (" + Math.min(n, 10) + " photos)");
+      }
       b.addEventListener("click", function () { ouvrirGalerie(b.closest(".property"), b); });
     });
     lb.addEventListener("close", function () {
@@ -904,6 +914,35 @@
         });
       });
     });
+  })();
+
+  /* ---------- Formulaires de contact et de mise en gestion : l'arrière-plan se floute pendant la saisie (mobile / tablette) ---------- */
+  (function () {
+    var fond = document.getElementById("flou-fond");
+    var forms = ["form-contact", "form-gestion"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    if (!fond || !forms.length) return;
+    var racine = document.documentElement, mq = window.matchMedia("(max-width: 900px)"), minuteur;
+    function desactiver() {
+      racine.classList.remove("form-actif");
+      forms.forEach(function (f) { f.classList.remove("est-actif"); });
+    }
+    forms.forEach(function (form) {
+      form.addEventListener("focusin", function () {
+        clearTimeout(minuteur);
+        if (!mq.matches) return;
+        forms.forEach(function (f) { f.classList.toggle("est-actif", f === form); });
+        racine.classList.add("form-actif");
+      });
+      form.addEventListener("focusout", function () {
+        minuteur = setTimeout(function () { if (!form.contains(document.activeElement)) desactiver(); }, 120);
+      });
+    });
+    fond.addEventListener("click", function () {
+      if (document.activeElement && forms.some(function (f) { return f.contains(document.activeElement); })) document.activeElement.blur();
+      desactiver();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") desactiver(); });
+    mq.addEventListener && mq.addEventListener("change", desactiver);
   })();
 
   /* Lien direct vers une annonce (#bien-...) : on la met en évidence un instant */

@@ -42,3 +42,62 @@
 .post-photos img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; display: block; }
 .journal-item .post-texte { white-space: pre-line; }
 @media (max-width: 720px) { .journal-onglet { padding: 10px 22px; } }
+
+/* ---------- Contact : le formulaire garde son fond blanc d'origine ---------- */
+#form-contact { position: relative; z-index: 2; border-radius: 24px; border-top: 6px solid #8cc63f; border-bottom: 6px solid #8cc63f; }
+
+/* Flou de l'arrière-plan quand on remplit le formulaire (mobile et tablette) */
+.flou-fond { display: none; }
+@media (max-width: 900px) {
+  .flou-fond {
+    display: block; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0;
+    background: rgba(5, 30, 15, .38);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    transition: opacity .28s ease;
+  }
+  html.form-actif .flou-fond { opacity: 1; pointer-events: auto; }
+  html.form-actif #form-contact { z-index: 61; box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.5); }
+}
+@media (prefers-reduced-motion: reduce) { .flou-fond { transition: none; } }
+
+/* ---------- Acheter / Louer : vert au repos, jaune moutarde une fois choisi ---------- */
+.intention { background: var(--vert-700); color: #fff; border-color: var(--vert-700); box-shadow: none; }
+.intention:hover { background: var(--vert-900); border-color: var(--vert-900); }
+.intention.is-active, .intention.is-active:hover { background: #e0aa1c; color: #08301d; border-color: #e0aa1c; box-shadow: none; }
+
+/* ---------- Bandeaux en vagues : voir theme.css ---------- */
+
+.intention { font-size: 14px; }
+
+/* ---------- Téléphone : pays puis numéro ---------- */
+.tel-groupe { display: grid; grid-template-columns: minmax(150px, 46%) 1fr; gap: 10px; }
+.tel-groupe select { text-overflow: ellipsis; }
+@media (max-width: 420px) { .tel-groupe { grid-template-columns: 1fr; } }
+
+/* Plus de ligne vert-jaune en haut de Contact : la vague fait la séparation */
+section.contact { border-top: 0; }
+@media (max-width: 720px) { section.approche.sect-acc { padding-top: 110px; } }
+
+/* ---------- « Notre approche » et « À propos » : même case que « Nos services » (blanche, bordure verte) ---------- */
+.approche .sect-box, .about .sect-box { background: #fff; border-color: var(--vert-700); color: var(--texte); box-shadow: 0 10px 28px rgba(14, 42, 30, .10); }
+.approche .sect-box:hover, .about .sect-box:hover, .approche.is-open .sect-box, .about.is-open .sect-box { border-color: var(--moutarde); box-shadow: 0 16px 36px rgba(14, 42, 30, .18); }
+.approche .sect-toggle, .about .sect-toggle { color: var(--vert-950); }
+.approche .sect-toggle:hover, .about .sect-toggle:hover { background: var(--moutarde-100); }
+.approche .sect-toggle:active, .about .sect-toggle:active { background: #f3e2a8; }
+.approche .is-open .sect-toggle, .about .is-open .sect-toggle, .approche.is-open .sect-toggle, .about.is-open .sect-toggle { background: var(--moutarde-100); }
+/* Contenu intérieur : texte foncé sur fond blanc */
+.approche .sect-box h2, .approche .sect-box h3, .about .sect-box h2, .about .sect-box h3 { color: var(--vert-950); }
+.approche .value-text, .approche .sect-box p, .about .sect-box p { color: var(--texte); }
+.approche .value-text .script, .about .about-title .script { color: var(--vert-700); }
+.approche-grille li { background: #f3f8f4; border-top-color: var(--vert-700); }
+.approche-grille p, .about-text p, .about-keys span { color: var(--texte-doux, #4a5a50); }
+.approche-num { color: var(--vert-700); }
+
+/* ---------- Biens et formulaire de gestion : même design que le formulaire de contact ---------- */
+.property, .gestion .contact-form { border-radius: 24px; border-top: 6px solid #8cc63f; border-bottom: 6px solid #8cc63f; }
+.property .property-info { border-top: 0; }
+.gestion .contact-form { border-top: 6px solid #8cc63f; }
+
+/* ---------- Disponibilité : sans le mot « Disponibilité » ---------- */
+.property-info .dispo .dispo-lib { display: none; }
+.approche .sect-box, .about .sect-box, .approche .sect-box:hover, .about .sect-box:hover, .approche.is-open .sect-box, .about.is-open .sect-box { border-left-color: #e0aa1c; border-right-color: #e0aa1c; }

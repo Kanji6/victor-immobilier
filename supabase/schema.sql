@@ -116,3 +116,29 @@ returns json language sql security definer set search_path = public as $$
 $$;
 revoke all on function public.get_recu(uuid) from public;
 grant execute on function public.get_recu(uuid) to anon, authenticated;
+
+
+-- =====================================================================
+-- JOURNAL : compteur de « J'aime » des posts (visible par tous les visiteurs)
+-- Les visiteurs ne peuvent ni modifier ni supprimer directement : seule la
+-- fonction like_post (+1 / -1) est autorisée.
+-- =====================================================================
+create table if not exists public.journal_likes (
+  post_id text primary key check (char_length(post_id) between 1 and 120),
+  total integer not null default 0 check (total >= 0)
+);
+alter table public.journal_likes enable row level security;
+drop policy if exists "journal_likes lecture publique" on public.journal_likes;
+create policy "journal_likes lecture publique" on public.journal_likes for select to anon, authenticated using (true);
+
+create or replace function public.like_post(p_id text, p_delta integer)
+returns integer language plpgsql security definer set search_path = public as $$
+declare d integer := case when p_delta >= 0 then 1 else -1 end; n integer;
+begin
+  insert into public.journal_likes (post_id, total) values (p_id, greatest(d, 0))
+  on conflict (post_id) do update set total = greatest(public.journal_likes.total + d, 0)
+  returning total into n;
+  return n;
+end $$;
+revoke all on function public.like_post(text, integer) from public;
+grant execute on function public.like_post(text, integer) to anon, authenticated;

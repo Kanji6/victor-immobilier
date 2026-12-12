@@ -334,7 +334,7 @@ body.modal-open { overflow: hidden; }
   font-size: clamp(2.1rem, 5vw, 3.5rem); font-weight: 600; line-height: 1.1; color: var(--vert-950);
   margin: 14px auto 0; max-width: 960px;
 }
-.titre-section::after { content: ""; display: block; width: 72px; height: 4px; background: var(--moutarde); margin: 22px auto 0; border-radius: 2px; }
+.titre-section::after { content: ""; display: block; width: 104px; height: 4px; background: var(--moutarde); margin: 22px auto 0; border-radius: 2px; }
 .titre-clair { color: #fff; }
 .intro-section { text-align: center; max-width: 660px; margin: 22px auto 0; color: var(--texte-doux); font-size: 1.02rem; }
 
@@ -674,7 +674,7 @@ html:not(.js) .sect-icone { display: none; }
 .accordeon .acc-contenu p { text-align: left; }
 /* À propos */
 .about .about-title { margin: 0 auto; max-width: 760px; text-align: center; }
-.about .rule { width: 120px; margin: 30px auto 34px; background: var(--moutarde); height: 3px; border-radius: 2px; }
+.about .rule { width: 168px; margin: 30px auto 34px; background: var(--moutarde); height: 3px; border-radius: 2px; }
 .about-grid { grid-template-columns: 1fr; gap: 34px; justify-items: center; }
 .about-keys { width: 100%; max-width: 780px; text-align: center; }
 .about-keys span { margin-inline: auto; }
@@ -688,7 +688,7 @@ html:not(.js) .sect-icone { display: none; }
 /* ---------- Titre CONTACT : grand, centré, élégant ---------- */
 .contact-entete { margin-bottom: 56px; }
 .contact h2.titre-contact { margin: 0 auto; text-align: center; font-size: clamp(2.8rem, 9vw, 4.8rem); font-weight: 600; letter-spacing: .1em; line-height: 1.05; color: #fff; }
-.contact .titre-contact::after { width: 90px; height: 4px; margin-top: 24px; }
+.contact .titre-contact::after { width: 130px; height: 4px; margin-top: 24px; }
 
 @media (max-width: 720px) {
   section.sect-acc { padding: 26px 0; }

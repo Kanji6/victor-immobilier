@@ -9,11 +9,11 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/ajouts.css">
-<link rel="stylesheet" href="css/revision.css">
+<link rel="stylesheet" href="css/design.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <!-- NUMÉRO WHATSAPP OFFICIEL DE L'AGENCE : indicatif + numéro, sans « + » ni espaces. Voir le README. -->
@@ -33,11 +33,11 @@
         <ul>
           <li><a href="#accueil" class="active">Accueil</a></li>
           <li><a href="#biens">Nos biens</a></li>
-          <li><a href="#approche">Notre approche</a></li>
           <li><a href="#services">Nos services</a></li>
           <li><a href="#contact">Contact</a></li>
           <li><a href="#apropos">À propos</a></li>
           <li><a href="#journal">Journal</a></li>
+          <li><a href="#approche">Notre approche</a></li>
         </ul>
         <a class="btn btn-or nav-cta" href="#gestion">Confier mon bien en gestion</a>
       </nav>
@@ -54,7 +54,11 @@
     <section class="hero" id="accueil">
       <!-- Fond du hero : la photo actuelle. Pour une vidéo de 5 secondes, voir le README (data-src de #hero-video). -->
       <div class="hero-photo">
-        <img src="assets/images/accueil-villa-piscine.jpg" alt="Villa à étage aux murs orangés, avec piscine et jardin" width="1036" height="771" fetchpriority="high">
+        <img class="hero-slide" src="assets/images/accueil-villa-piscine.jpg" alt="Villa à étage aux murs orangés, avec piscine et jardin" width="1036" height="771" fetchpriority="high">
+        <img class="hero-slide" src="assets/images/villa-piscine.jpg" alt="" aria-hidden="true" decoding="async">
+        <img class="hero-slide" src="assets/images/maison-etage-jardin.jpg" alt="" aria-hidden="true" decoding="async">
+        <img class="hero-slide" src="assets/images/propriete-piscine-vue-mer.jpg" alt="" aria-hidden="true" decoding="async">
+        <img class="hero-slide" src="assets/images/villa-jardin-allee.jpg" alt="" aria-hidden="true" decoding="async">
         <video class="hero-video" id="hero-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" hidden
                poster="assets/images/accueil-villa-piscine.jpg" data-src=""></video>
       </div>
@@ -68,14 +72,9 @@
           <p class="lead">Victor Immobilier vous accompagne dans la vente et la location de villas, d'appartements et de maisons en République du Congo.</p>
           <p class="lead lead-2">Accompagnement immobilier, gestion de vos biens, achat, location et conseil : un interlocuteur à votre écoute pour chaque étape de votre projet.</p>
           <div class="hero-actions">
-            <a class="btn btn-or btn-large" href="#services">Nos services</a>
+            <a class="btn btn-or btn-large" href="#gestion" aria-label="Confier mon bien en gestion"><span class="lib-long">Confier mon bien en gestion</span><span class="lib-court" aria-hidden="true">Confier mon bien</span></a>
             <a class="btn btn-solid" href="#biens">Voir nos biens</a>
           </div>
-          <form class="hero-search" id="recherche-accueil" role="search" aria-label="Rechercher un bien immobilier">
-            <div class="hs-champ"><label class="sr-only" for="hs-q">Rechercher un bien</label><input type="search" id="hs-q" placeholder="Quartier ou ville…" autocomplete="off"></div>
-            <div class="hs-champ"><label class="sr-only" for="hs-type">Type de bien</label><select id="hs-type"><option value="tous">Tous les types</option><option value="villa">Villa</option><option value="appartement">Appartement</option><option value="bureau">Bureau</option><option value="terrain">Terrain</option><option value="local">Local commercial</option><option value="entrepot">Entrepôt</option></select></div>
-            <button class="btn btn-solid" type="submit">Rechercher</button>
-          </form>
         </div>
       </div>
     </section>
@@ -126,6 +125,9 @@
              Valeurs : data-ville = pointe-noire | brazzaville ; data-statut = À vendre | À louer ; data-dispo = disponible | loue | vendu.
              Aucune localisation exacte n'est inventée : data-lat, data-lng et data-maps restent vides (bouton masqué).
              ================================================================================== -->
+        <!-- PHOTOS D'UN BIEN (10 maximum) : la photo de la fiche est la PHOTO PRINCIPALE (mise en avant).
+             Les autres s'ajoutent sur l'annonce avec data-photos="assets/images/a.jpg, assets/images/b.jpg, ..." (jusqu'à 9 de plus).
+             Au clic sur la photo principale, toutes les photos s'ouvrent dans la galerie. -->
         <div class="property-grid">
           <article class="property reveal" id="bien-villa-piscine" data-dispo="disponible" data-type="villa" data-ref="" data-ville="pointe-noire" data-demo="oui" data-statut="À louer" data-prix="850 000 FCFA / mois" data-adresse="Zone résidentielle, Pointe-Noire" data-lat="" data-lng="" data-maps="" data-photos="">
             <div class="property-photo">
@@ -280,19 +282,52 @@
       </div>
     </section>
 
-    <!-- ============ NOTRE APPROCHE ============ -->
-    <!-- Textes proposés : aucune certification ni promesse chiffrée. À valider avec l'agence. -->
-    <section class="approche sect-acc" id="approche">
+    <!-- ============ NOS SERVICES (accordéon) ============ -->
+    <!-- Textes proposés : à vérifier et corriger avec l'agence -->
+    <section class="services sect-acc" id="services">
       <div class="container">
         <div class="sect-box">
-        <h2 class="titre-section titre-clair sect-titre reveal"><button type="button" class="sect-toggle" id="sect-btn-approche" aria-expanded="false" aria-controls="sect-panel-approche"><span>Notre approche</span><span class="sect-icone" aria-hidden="true"></span></button></h2>
-        <div class="sect-panel" id="sect-panel-approche" role="region" aria-labelledby="sect-btn-approche"><div class="sect-contenu"><div class="sect-interieur">
-        <p class="value-text reveal">Chaque projet immobilier mérite une <span class="script">écoute attentive</span> et des <span class="script">conseils clairs</span>.</p>
-        <ul class="approche-grille">
-          <li class="reveal"><span class="approche-num">01</span><h3>Comprendre votre projet</h3><p>Nous prenons le temps d'écouter votre besoin, vos critères et vos contraintes.</p></li>
-          <li class="reveal"><span class="approche-num">02</span><h3>Vous conseiller clairement</h3><p>Nous vous présentons les biens et les démarches de façon simple et transparente.</p></li>
-          <li class="reveal"><span class="approche-num">03</span><h3>Rester à vos côtés</h3><p>Un interlocuteur pour vous accompagner, du premier contact jusqu'à la visite.</p></li>
-        </ul>
+        <h2 class="titre-section sect-titre reveal"><button type="button" class="sect-toggle" id="sect-btn-services" aria-expanded="false" aria-controls="sect-panel-services"><span>Nos services</span><span class="sect-icone" aria-hidden="true"></span></button></h2>
+        <div class="sect-panel" id="sect-panel-services" role="region" aria-labelledby="sect-btn-services"><div class="sect-contenu"><div class="sect-interieur">
+        <p class="intro-section reveal">Cliquez sur un service pour en savoir plus.</p>
+        <div class="accordeon" id="accordeon-services">
+          <div class="acc-item reveal">
+            <h3><button type="button" class="acc-btn" id="acc-btn-1" aria-expanded="false" aria-controls="acc-1"><span>Achat et vente de biens immobiliers</span><span class="acc-icone" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="acc-1" role="region" aria-labelledby="acc-btn-1">
+              <div class="acc-contenu"><p>Vous souhaitez acheter ou vendre une villa, un appartement, un bureau, un terrain ou un local commercial ? L’agence vous renseigne et vous accompagne dans votre démarche.</p><div class="acc-liens"><a class="acc-lien" href="#contact" data-motif="acheter">Acheter un bien <span aria-hidden="true">→</span></a><a class="acc-lien" href="#contact" data-motif="vendre">Vendre un bien <span aria-hidden="true">→</span></a></div></div>
+            </div>
+          </div>
+          <div class="acc-item reveal">
+            <h3><button type="button" class="acc-btn" id="acc-btn-2" aria-expanded="false" aria-controls="acc-2"><span>Location de biens immobiliers</span><span class="acc-icone" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="acc-2" role="region" aria-labelledby="acc-btn-2">
+              <div class="acc-contenu"><p>Vous cherchez un bien à louer, ou vous souhaitez mettre le vôtre en location ? Précisez votre besoin à l’agence.</p><div class="acc-liens"><a class="acc-lien" href="#contact" data-motif="louer">Louer un bien <span aria-hidden="true">→</span></a></div></div>
+            </div>
+          </div>
+          <div class="acc-item reveal">
+            <h3><button type="button" class="acc-btn" id="acc-btn-3" aria-expanded="false" aria-controls="acc-3"><span>Gestion immobilière</span><span class="acc-icone" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="acc-3" role="region" aria-labelledby="acc-btn-3">
+              <div class="acc-contenu"><p>Propriétaires : vous pouvez confier votre bien à l’agence pour en assurer la gestion. Remplissez le formulaire dédié pour être recontacté.</p><div class="acc-liens"><a class="acc-lien" href="#gestion">Confier mon bien en gestion <span aria-hidden="true">→</span></a></div></div>
+            </div>
+          </div>
+          <div class="acc-item reveal">
+            <h3><button type="button" class="acc-btn" id="acc-btn-4" aria-expanded="false" aria-controls="acc-4"><span>Expertise, conseil et accompagnement</span><span class="acc-icone" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="acc-4" role="region" aria-labelledby="acc-btn-4">
+              <div class="acc-contenu"><p>Bénéficiez de l’expertise de l’agence : échangez pour préciser votre projet, votre recherche ou vos questions avant de vous décider.</p><div class="acc-liens"><a class="acc-lien" href="#contact" data-motif="conseil">Demander un conseil <span aria-hidden="true">→</span></a></div></div>
+            </div>
+          </div>
+          <div class="acc-item reveal">
+            <h3><button type="button" class="acc-btn" id="acc-btn-5" aria-expanded="false" aria-controls="acc-5"><span>Construction et rénovation</span><span class="acc-icone" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="acc-5" role="region" aria-labelledby="acc-btn-5">
+              <div class="acc-contenu"><p>Vous avez un projet de construction ou de rénovation ? Présentez-le à l’agence, qui étudie votre demande avec vous.</p><div class="acc-liens"><a class="acc-lien" href="#contact" data-motif="construction">Parler de mon projet <span aria-hidden="true">→</span></a></div></div>
+            </div>
+          </div>
+          <div class="acc-item reveal">
+            <h3><button type="button" class="acc-btn" id="acc-btn-6" aria-expanded="false" aria-controls="acc-6"><span>Projet d'investissement</span><span class="acc-icone" aria-hidden="true"></span></button></h3>
+            <div class="acc-panel" id="acc-6" role="region" aria-labelledby="acc-btn-6">
+              <div class="acc-contenu"><p>Vous envisagez d’investir dans l’immobilier ? Présentez votre projet à l’agence pour en discuter.</p><div class="acc-liens"><a class="acc-lien" href="#contact" data-motif="investissement">Parler de mon investissement <span aria-hidden="true">→</span></a></div></div>
+            </div>
+          </div>
+        </div>
       </div></div></div>
       </div><!-- /.sect-box -->
       </div>
@@ -321,12 +356,15 @@
             </div>
             <div class="field">
               <label for="g-tel">Numéro de téléphone *</label>
-              <input type="tel" id="g-tel" name="telephone" autocomplete="tel" required>
+              <div class="tel-groupe">
+                <select id="g-indicatif" name="pays_indicatif" aria-label="Pays et indicatif téléphonique" autocomplete="tel-country-code"><option data-pays="CG" value="+242" selected>🇨🇬 Congo (Brazzaville) (+242)</option><option data-pays="CD" value="+243">🇨🇩 RD Congo (+243)</option><option data-pays="GA" value="+241">🇬🇦 Gabon (+241)</option><option data-pays="CM" value="+237">🇨🇲 Cameroun (+237)</option><option data-pays="AO" value="+244">🇦🇴 Angola (+244)</option><option data-pays="CF" value="+236">🇨🇫 Centrafrique (+236)</option><option data-pays="TD" value="+235">🇹🇩 Tchad (+235)</option><option data-pays="CI" value="+225">🇨🇮 Côte d'Ivoire (+225)</option><option data-pays="SN" value="+221">🇸🇳 Sénégal (+221)</option><option data-pays="MA" value="+212">🇲🇦 Maroc (+212)</option><option data-pays="DZ" value="+213">🇩🇿 Algérie (+213)</option><option data-pays="TN" value="+216">🇹🇳 Tunisie (+216)</option><option data-pays="FR" value="+33">🇫🇷 France (+33)</option><option data-pays="BE" value="+32">🇧🇪 Belgique (+32)</option><option data-pays="CH" value="+41">🇨🇭 Suisse (+41)</option><option data-pays="DE" value="+49">🇩🇪 Allemagne (+49)</option><option data-pays="GB" value="+44">🇬🇧 Royaume-Uni (+44)</option><option data-pays="ES" value="+34">🇪🇸 Espagne (+34)</option><option data-pays="IT" value="+39">🇮🇹 Italie (+39)</option><option data-pays="PT" value="+351">🇵🇹 Portugal (+351)</option><option data-pays="CA" value="+1">🇨🇦 Canada (+1)</option><option data-pays="US" value="+1">🇺🇸 États-Unis (+1)</option><option data-pays="CN" value="+86">🇨🇳 Chine (+86)</option><option data-pays="LB" value="+961">🇱🇧 Liban (+961)</option><option data-pays="AE" value="+971">🇦🇪 Émirats arabes unis (+971)</option></select>
+                <input type="tel" id="g-tel" name="telephone" autocomplete="tel-national" inputmode="tel" placeholder="Numéro" required>
+              </div>
             </div>
             <div class="field-row">
               <div class="field">
                 <label for="g-type">Type de bien *</label>
-                <select id="g-type" name="type_de_bien" required><option value="">Choisir…</option><option>Gestion locative</option><option>Autre</option></select>
+                <select id="g-type" name="type_de_bien" required><option value="" disabled selected hidden>Choisir…</option><option>Villa</option><option>Appartement</option><option>Bureau</option><option>Terrain</option><option>Local commercial</option><option>Entrepôt</option><option>Autre</option></select>
               </div>
               <div class="field">
                 <label for="g-loc">Localisation du bien *</label>
@@ -335,7 +373,7 @@
             </div>
             <div class="field">
               <label for="g-gestion">Type de gestion souhaité *</label>
-              <select id="g-gestion" name="type_de_gestion" required><option value="">Choisir…</option><option>Gestion locative</option><option>Gestion complète du bien</option><option>Autre (à préciser dans le message)</option></select>
+              <select id="g-gestion" name="type_de_gestion" required><option value="" disabled selected hidden>Choisir…</option><option>Gestion locative</option><option>Autre (à préciser dans le message)</option></select>
             </div>
             <div class="field">
               <label for="g-msg">Message complémentaire</label>
@@ -358,57 +396,13 @@
       </div>
     </section>
 
-    <!-- ============ NOS SERVICES (accordéon) ============ -->
-    <!-- Textes proposés : à vérifier et corriger avec l'agence -->
-    <section class="services sect-acc" id="services">
-      <div class="container">
-        <div class="sect-box">
-        <h2 class="titre-section sect-titre reveal"><button type="button" class="sect-toggle" id="sect-btn-services" aria-expanded="false" aria-controls="sect-panel-services"><span>Nos services</span><span class="sect-icone" aria-hidden="true"></span></button></h2>
-        <div class="sect-panel" id="sect-panel-services" role="region" aria-labelledby="sect-btn-services"><div class="sect-contenu"><div class="sect-interieur">
-        <p class="intro-section reveal">Cliquez sur un service pour en savoir plus.</p>
-        <div class="accordeon" id="accordeon-services">
-          <div class="acc-item reveal">
-            <h3><button type="button" class="acc-btn" id="acc-btn-1" aria-expanded="false" aria-controls="acc-1"><span>Achat de biens immobiliers</span><span class="acc-icone" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" id="acc-1" role="region" aria-labelledby="acc-btn-1">
-              <div class="acc-contenu"><p>Vous souhaitez acheter une villa, un appartement, un bureau, un terrain, un local commercial ou un entrepôt ? L’agence vous renseigne et vous accompagne dans votre démarche.</p><div class="acc-liens"><a class="acc-lien" href="#contact" data-motif="acheter">Acheter un bien <span aria-hidden="true">→</span></a></div></div>
-            </div>
-          </div>
-          <div class="acc-item reveal">
-            <h3><button type="button" class="acc-btn" id="acc-btn-2" aria-expanded="false" aria-controls="acc-2"><span>Location des biens immobiliers</span><span class="acc-icone" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" id="acc-2" role="region" aria-labelledby="acc-btn-2">
-              <div class="acc-contenu"><p>Vous cherchez un bien à louer, ou vous souhaitez mettre le vôtre en location ? Précisez votre besoin à l’agence.</p><div class="acc-liens"><a class="acc-lien" href="#contact" data-motif="louer">Louer un bien <span aria-hidden="true">→</span></a></div></div>
-            </div>
-          </div>
-          <div class="acc-item reveal">
-            <h3><button type="button" class="acc-btn" id="acc-btn-3" aria-expanded="false" aria-controls="acc-3"><span>Expertises, conseils et accompagnement</span><span class="acc-icone" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" id="acc-3" role="region" aria-labelledby="acc-btn-3">
-              <div class="acc-contenu"><p>Échangez avec l’agence pour préciser votre projet, votre recherche ou vos questions avant de vous décider.</p><div class="acc-liens"><a class="acc-lien" href="#contact" data-motif="conseil">Demander un conseil <span aria-hidden="true">→</span></a></div></div>
-            </div>
-          </div>
-          <div class="acc-item reveal">
-            <h3><button type="button" class="acc-btn" id="acc-btn-4" aria-expanded="false" aria-controls="acc-4"><span>Projets d'investissement</span><span class="acc-icone" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" id="acc-4" role="region" aria-labelledby="acc-btn-4">
-              <div class="acc-contenu"><p>Vous avez un projet d’investissement immobilier ? Présentez-le à l’agence, qui étudie votre demande avec vous.</p><div class="acc-liens"><a class="acc-lien" href="#contact" data-motif="investissement">Parler de mon projet <span aria-hidden="true">→</span></a></div></div>
-            </div>
-          </div>
-          <div class="acc-item reveal">
-            <h3><button type="button" class="acc-btn" id="acc-btn-5" aria-expanded="false" aria-controls="acc-5"><span>Construction et rénovation</span><span class="acc-icone" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" id="acc-5" role="region" aria-labelledby="acc-btn-5">
-              <div class="acc-contenu"><p>Vous avez un projet de construction ou de rénovation ? Présentez-le à l’agence, qui étudie votre demande avec vous.</p><div class="acc-liens"><a class="acc-lien" href="#contact" data-motif="construction">Parler de mon projet <span aria-hidden="true">→</span></a></div></div>
-            </div>
-          </div>
-        </div>
-      </div></div></div>
-      </div><!-- /.sect-box -->
-      </div>
-    </section>
-
     <!-- ============ CONTACT ============ -->
     <section class="contact" id="contact">
       <div class="container contact-entete">
         <h2 class="titre-section titre-clair titre-contact reveal">Contact</h2>
       </div>
       <div class="container contact-grid">
+        <div class="flou-fond" id="flou-fond" aria-hidden="true"></div>
         <div class="contact-text reveal">
           <h2>Un projet immobilier ? <span class="script">Parlons-en.</span></h2>
           <p>Achat, location, visite ou simple renseignement : écrivez à l'agence, elle vous répondra.</p>
@@ -433,17 +427,6 @@
             </li>
           </ul>
 
-          <div class="contact-services">
-            <h3>Nos services</h3>
-            <p>Choisissez le service qui vous intéresse : le formulaire se remplit pour vous.</p>
-            <ul class="services-puces">
-              <li><a href="#contact" data-motif="acheter">Achat de biens immobiliers</a></li>
-              <li><a href="#contact" data-motif="louer">Location des biens immobiliers</a></li>
-              <li><a href="#contact" data-motif="conseil">Expertises, conseils et accompagnement</a></li>
-              <li><a href="#contact" data-motif="investissement">Projets d'investissement</a></li>
-              <li><a href="#contact" data-motif="construction">Construction et rénovation</a></li>
-            </ul>
-          </div>
         </div>
 
         <!--
@@ -455,28 +438,30 @@
             <label for="nom">Nom complet *</label>
             <input type="text" id="nom" name="nom" autocomplete="name" required>
           </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="telephone">Téléphone</label>
-              <input type="tel" id="telephone" name="telephone" autocomplete="tel">
-            </div>
-            <div class="field">
-              <label for="email">E-mail *</label>
-              <input type="email" id="email" name="email" autocomplete="email" required>
+          <div class="field">
+            <label for="indicatif">Téléphone *</label>
+            <div class="tel-groupe">
+              <select id="indicatif" name="pays_indicatif" aria-label="Pays et indicatif téléphonique" autocomplete="tel-country-code"><option data-pays="CG" value="+242" selected>🇨🇬 Congo (Brazzaville) (+242)</option><option data-pays="CD" value="+243">🇨🇩 RD Congo (+243)</option><option data-pays="GA" value="+241">🇬🇦 Gabon (+241)</option><option data-pays="CM" value="+237">🇨🇲 Cameroun (+237)</option><option data-pays="AO" value="+244">🇦🇴 Angola (+244)</option><option data-pays="CF" value="+236">🇨🇫 Centrafrique (+236)</option><option data-pays="TD" value="+235">🇹🇩 Tchad (+235)</option><option data-pays="CI" value="+225">🇨🇮 Côte d'Ivoire (+225)</option><option data-pays="SN" value="+221">🇸🇳 Sénégal (+221)</option><option data-pays="MA" value="+212">🇲🇦 Maroc (+212)</option><option data-pays="DZ" value="+213">🇩🇿 Algérie (+213)</option><option data-pays="TN" value="+216">🇹🇳 Tunisie (+216)</option><option data-pays="FR" value="+33">🇫🇷 France (+33)</option><option data-pays="BE" value="+32">🇧🇪 Belgique (+32)</option><option data-pays="CH" value="+41">🇨🇭 Suisse (+41)</option><option data-pays="DE" value="+49">🇩🇪 Allemagne (+49)</option><option data-pays="GB" value="+44">🇬🇧 Royaume-Uni (+44)</option><option data-pays="ES" value="+34">🇪🇸 Espagne (+34)</option><option data-pays="IT" value="+39">🇮🇹 Italie (+39)</option><option data-pays="PT" value="+351">🇵🇹 Portugal (+351)</option><option data-pays="CA" value="+1">🇨🇦 Canada (+1)</option><option data-pays="US" value="+1">🇺🇸 États-Unis (+1)</option><option data-pays="CN" value="+86">🇨🇳 Chine (+86)</option><option data-pays="LB" value="+961">🇱🇧 Liban (+961)</option><option data-pays="AE" value="+971">🇦🇪 Émirats arabes unis (+971)</option></select>
+              <input type="tel" id="telephone" name="telephone" autocomplete="tel-national" inputmode="tel" placeholder="Numéro" required>
             </div>
           </div>
           <div class="field">
-            <label for="objet">Motif de votre demande *</label>
+            <label for="email">E-mail *</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="objet">Nos services *</label>
             <select id="objet" name="objet" required>
-              <option value="">Choisir un motif…</option>
-              <option value="Achat de biens immobiliers" data-key="acheter">Achat de biens immobiliers</option>
-              <option value="Location des biens immobiliers" data-key="louer">Location des biens immobiliers</option>
-              <option value="Expertises, conseils et accompagnement" data-key="conseil">Expertises, conseils et accompagnement</option>
-              <option value="Projets d'investissement" data-key="investissement">Projets d'investissement</option>
-              <option value="Construction et rénovation" data-key="construction">Construction et rénovation</option>
+              <option value="">Choisir un service…</option>
+              <option value="Acheter un bien" data-key="acheter">Acheter un bien</option>
+              <option value="Louer un bien" data-key="louer">Louer un bien</option>
               <option value="Vendre un bien" data-key="vendre">Vendre un bien</option>
               <option value="Confier mon bien en gestion" data-key="gestion">Confier mon bien en gestion</option>
               <option value="Organiser une visite" data-key="visite">Organiser une visite</option>
+              <option value="Expertise, conseil et accompagnement" data-key="conseil">Expertise, conseil et accompagnement</option>
+              <option value="Construction et rénovation" data-key="construction">Construction et rénovation</option>
+              <option value="Projet d'investissement" data-key="investissement">Projet d'investissement</option>
+              <option value="Recherche de bien" data-key="recherche">Recherche de bien</option>
               <option value="Autre demande" data-key="autre">Autre demande</option>
             </select>
           </div>
@@ -596,7 +581,7 @@
         <p class="intro-section reveal">Les vidéos et les actualités de Victor Immobilier.</p>
         <div class="journal-onglets reveal" role="tablist" aria-label="Journal de l'agence">
           <button type="button" role="tab" id="onglet-videos" class="journal-onglet is-actif" aria-selected="true" aria-controls="volet-videos">Vidéos</button>
-          <button type="button" role="tab" id="onglet-posts" class="journal-onglet" aria-selected="false" aria-controls="volet-posts" tabindex="-1">Publications</button>
+          <button type="button" role="tab" id="onglet-posts" class="journal-onglet" aria-selected="false" aria-controls="volet-posts" tabindex="-1">Posts</button>
         </div>
         <div class="journal-volet" id="volet-videos" role="tabpanel" aria-labelledby="onglet-videos">
           <div class="journal-grille" id="journal-videos"></div>
@@ -604,13 +589,31 @@
         </div>
         <div class="journal-volet" id="volet-posts" role="tabpanel" aria-labelledby="onglet-posts" hidden>
           <div class="journal-liste" id="journal-posts"></div>
-          <div class="empty-state" id="posts-vide"><p>Aucune publication pour le moment.</p><p>Les publications et actualités de l'agence seront affichées ici.</p></div>
+          <div class="empty-state" id="posts-vide"><p>Aucun post pour le moment.</p><p>Les photos et événements de l'agence seront publiés ici.</p></div>
         </div>
       </div></div></div>
       </div><!-- /.sect-box -->
       </div>
     </section>
-  </main>
+<!-- ============ NOTRE APPROCHE ============ -->
+    <!-- Textes proposés : aucune certification ni promesse chiffrée. À valider avec l'agence. -->
+    <section class="approche sect-acc" id="approche">
+      <div class="container">
+        <div class="sect-box">
+        <h2 class="titre-section titre-clair sect-titre reveal"><button type="button" class="sect-toggle" id="sect-btn-approche" aria-expanded="false" aria-controls="sect-panel-approche"><span>Notre approche</span><span class="sect-icone" aria-hidden="true"></span></button></h2>
+        <div class="sect-panel" id="sect-panel-approche" role="region" aria-labelledby="sect-btn-approche"><div class="sect-contenu"><div class="sect-interieur">
+        <p class="value-text reveal">Chaque projet immobilier mérite une <span class="script">écoute attentive</span> et des <span class="script">conseils clairs</span>.</p>
+        <ul class="approche-grille">
+          <li class="reveal"><span class="approche-num">01</span><h3>Comprendre votre projet</h3><p>Nous prenons le temps d'écouter votre besoin, vos critères et vos contraintes.</p></li>
+          <li class="reveal"><span class="approche-num">02</span><h3>Vous conseiller clairement</h3><p>Nous vous présentons les biens et les démarches de façon simple et transparente.</p></li>
+          <li class="reveal"><span class="approche-num">03</span><h3>Rester à vos côtés</h3><p>Un interlocuteur pour vous accompagner, du premier contact jusqu'à la visite.</p></li>
+        </ul>
+      </div></div></div>
+      </div><!-- /.sect-box -->
+      </div>
+    </section>
+
+      </main>
 
   <!-- ============ PIED DE PAGE ============ -->
   <footer class="site-footer">
@@ -708,6 +711,7 @@
     <div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div>
     <button type="button" class="lb-nav lb-prev" data-lb="precedent" aria-label="Photo précédente">‹</button>
     <button type="button" class="lb-nav lb-next" data-lb="suivant" aria-label="Photo suivante">›</button>
+    <div class="lb-vignettes" id="lb-vignettes" hidden></div>
     <div class="lb-bar">
       <span class="lb-legende" id="lb-legende" aria-live="polite"></span>
       <span class="lb-outils">
@@ -739,6 +743,8 @@
 
   <script src="js/journal-data.js"></script>
   <script src="js/script.js"></script>
-  <script src="js/focus-effect.js" defer></script>
+  <script src="js/telephone.js"></script>
+  <script src="gestion/config.js"></script>
+  <script src="js/journal-social.js"></script>
 </body>
 </html>
