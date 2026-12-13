@@ -323,16 +323,28 @@ a.social-btn[href]:hover { background: var(--citron); color: var(--nuit); }
 .drapeau { width: 28px; height: auto; aspect-ratio: 3 / 2; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.18); flex: none; display: block; }
 .pays-fleche { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid var(--foret); margin-left: 2px; }
 .pays-liste {
-  position: absolute; z-index: 80; top: calc(100% + 6px); left: 0; width: min(320px, 82vw); max-height: 280px; overflow-y: auto;
-  margin: 0; padding: 6px; list-style: none; background: #fff; color: var(--encre); border: 1px solid var(--trait);
-  border-radius: 14px; box-shadow: 0 18px 40px rgba(10, 60, 25, .22);
+  position: absolute; z-index: 80; top: calc(100% + 6px); left: 0; width: min(340px, 84vw);
+  margin: 0; padding: 8px; background: #fff; color: var(--encre); border: 1px solid var(--trait);
+  border-radius: 16px; box-shadow: 0 18px 40px rgba(10, 60, 25, .22);
 }
 .pays-liste[hidden] { display: none; }
-.pays-liste li { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 9px; cursor: pointer; font-size: .95rem; text-align: left; }
-.pays-liste li:hover, .pays-liste li:focus { background: var(--citron-clair); outline: 0; }
-.pays-liste li[aria-selected="true"] { background: #e3f3cd; font-weight: 600; }
-.pays-liste .pays-nom { flex: 1; }
-.pays-liste .pays-ind { color: var(--encre-douce); font-variant-numeric: tabular-nums; }
+.pays-recherche {
+  display: block; width: 100%; min-height: 42px; margin: 0 0 6px; padding: 0 14px; border: 1px solid var(--trait); border-radius: 999px;
+  background: #fff; color: var(--encre); font: 500 .95rem var(--police); -webkit-appearance: none; appearance: none;
+}
+.pays-recherche::-webkit-search-cancel-button { cursor: pointer; }
+.pays-recherche:focus { outline: 0; border-color: var(--foret); box-shadow: 0 0 0 4px rgba(140, 198, 63, .35); }
+.pays-items { max-height: 260px; overflow-y: auto; margin: 0; padding: 0; list-style: none; overscroll-behavior: contain; }
+.pays-items li { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 9px; cursor: pointer; font-size: .95rem; text-align: left; }
+.pays-items li[hidden] { display: none; }
+.pays-items li:hover, .pays-items li:focus { background: var(--citron-clair); outline: 0; }
+.pays-items li[aria-selected="true"] { background: #e3f3cd; font-weight: 600; }
+.pays-items:not(.est-filtree) li.pays-dernier-frequent { margin-bottom: 7px; position: relative; }
+.pays-items:not(.est-filtree) li.pays-dernier-frequent::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: -5px; height: 1px; background: var(--trait); }
+.pays-items .pays-nom { flex: 1; }
+.pays-items .pays-ind { color: var(--encre-douce); font-variant-numeric: tabular-nums; }
+.pays-vide { margin: 0; padding: 14px 10px; text-align: center; color: var(--encre-douce); font-size: .92rem; }
+.pays-vide[hidden] { display: none; }
 
 /* Photos d'un bien : nombre de photos + galerie avec vignettes */
 .photo-nb { position: absolute; left: 12px; bottom: 12px; padding: 6px 12px; border-radius: 999px; background: rgba(20, 108, 60, .88); color: #fff; font: 600 .82rem/1 var(--police-titre); }
@@ -348,3 +360,80 @@ a.social-btn[href]:hover { background: var(--citron); color: var(--nuit); }
 
 /* Plus de trait vert citron entre la carte et la suite */
 .about, section.about { border-top: 0 !important; }
+
+/* =====================================================================
+   RETOUCHES (entretien avec M. Victor)
+   ===================================================================== */
+/* Traits sous les titres : plus longs */
+.titre-section::after { width: 150px; }
+.contact .titre-contact::after { width: 150px; }
+@media (max-width: 720px) {
+  .titre-section::after { width: 110px; }
+  .contact .titre-contact::after { width: 110px; }
+}
+
+/* Bouton « Confier mon bien en gestion » : texte noir */
+.btn.nav-cta, .hero-actions .btn-or { color: #000; }
+.btn.nav-cta:hover, .hero-actions .btn-or:hover { color: #000; }
+
+/* Mobile : boutons bien centrés (autant d'espace à gauche qu'à droite) */
+@media (max-width: 720px) {
+  .contact-form > .btn[type="submit"], .contact-form .form-success .btn { justify-self: center; width: 100%; max-width: 100%; justify-content: center; text-align: center; }
+  .contact-map .map-link { display: flex; width: fit-content; max-width: 100%; margin-inline: auto; justify-content: center; text-align: center; }
+}
+
+/* =====================================================================
+   NOS SERVICES : effet « miroir » (flou du reste de la page + zoom du service ouvert)
+   ===================================================================== */
+.flou-services {
+  position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0;
+  background: rgba(5, 30, 15, .38); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: opacity .3s ease;
+}
+html.service-actif .flou-services { opacity: 1; pointer-events: auto; }
+.acc-item { transition: box-shadow .3s, border-color .3s, transform .35s cubic-bezier(.2, .8, .3, 1); }
+.acc-item.open {
+  position: relative; z-index: 61; transform: scale(1.035); border-radius: 24px;
+  border: 3px solid var(--citron); box-shadow: 0 30px 80px rgba(0, 0, 0, .45), 0 0 0 5px rgba(140, 198, 63, .35);
+}
+html.service-actif .sect-contenu, html.service-actif .sect-interieur { overflow: visible; }
+@media (max-width: 720px) { .acc-item.open { transform: scale(1.02); } }
+@media (prefers-reduced-motion: reduce) { .flou-services, .acc-item { transition: none; } }
+
+/* =====================================================================
+   ACCUEIL : barre de recherche (champ de saisie + listes à flèche + bouton visible)
+   ===================================================================== */
+.recherche {
+  margin-top: 26px; max-width: 540px; padding: 10px; background: #fff; color: #0b1f14;
+  border-radius: 26px; box-shadow: 0 18px 44px rgba(0, 0, 0, .28), 0 0 0 3px rgba(197, 241, 58, .55);
+}
+.rech-ligne { display: flex; gap: 8px; align-items: center; }
+.rech-saisie { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border-radius: 999px; background: #f2f5f0; color: var(--foret, #1c8549); }
+.rech-saisie svg { width: 20px; height: 20px; flex: none; }
+.rech-saisie input { flex: 1; min-width: 0; border: 0; background: transparent; outline: 0; color: #0b1f14; font: 500 .95rem var(--police); -webkit-appearance: none; appearance: none; }
+.rech-saisie input::placeholder { color: #6b7a70; }
+.rech-saisie input::-webkit-search-cancel-button { cursor: pointer; }
+.rech-saisie:focus-within { box-shadow: 0 0 0 3px rgba(140, 198, 63, .5); }
+.rech-go { flex: none; height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: #c5f13a; color: #0b1f14; font: 800 .95rem var(--police-titre); cursor: pointer; box-shadow: 0 6px 14px rgba(120, 160, 10, .35); }
+.rech-go:hover { background: #b3e022; }
+.rech-filtres { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.rech-puce { position: relative; flex: 1 1 130px; min-width: 0; }
+.rech-puce select {
+  width: 100%; height: 38px; padding: 0 34px 0 14px; border: 1.5px solid #d5dcd2; border-radius: 999px; background-color: #fff; color: #0b1f14;
+  font: 600 .85rem var(--police); cursor: pointer; text-overflow: ellipsis; -webkit-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%231c8549' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; background-size: 14px;
+}
+.rech-puce select:hover { border-color: var(--foret, #1c8549); }
+.rech-puce select:focus { outline: 0; border-color: var(--foret, #1c8549); box-shadow: 0 0 0 3px rgba(140, 198, 63, .35); }
+.rech-reset { flex: none; border: 0; background: none; padding: 0 6px; color: var(--foret, #1c8549); font: 700 .82rem var(--police); text-decoration: underline; cursor: pointer; }
+.rech-reset[hidden] { display: none; }
+.hero .lead { margin-top: 22px; }
+.hero-actions { margin-top: 22px; }
+@media (max-width: 720px) {
+  .recherche { max-width: 100%; border-radius: 22px; padding: 8px; }
+  .rech-saisie { height: 44px; padding: 0 12px; }
+  .rech-saisie input { font-size: .9rem; }
+  .rech-go { height: 44px; padding: 0 16px; font-size: .9rem; }
+  .rech-puce { flex: 1 1 calc(50% - 8px); }
+}

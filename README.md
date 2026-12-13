@@ -184,3 +184,7 @@ Voir **GUIDE-GESTION-LOCATIVE.md** (espace agence `gestion/`, base de données `
 ## Journal de l'agence (Vidéos / Posts)
 Le journal a deux parties : **Vidéos** (liens YouTube) et **Posts** (photos, événements, texte).
 Pour publier, éditez `js/journal-data.js` (modèles et explications en tête du fichier).
+
+## Indicatifs téléphoniques (tous les pays)
+- La liste des pays est dans `js/pays.js` (code, nom, indicatif) ; les drapeaux sont dans `assets/flags/`.
+- Le sélecteur (`js/telephone.js`) s'applique à tout `<select name="pays_indicatif">` : formulaires Contact, Gestion et fenêtre d'une annonce. Il contient un champ de recherche (nom du pays ou indicatif).

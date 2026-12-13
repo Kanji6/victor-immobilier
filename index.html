@@ -35,9 +35,9 @@
           <li><a href="#biens">Nos biens</a></li>
           <li><a href="#services">Nos services</a></li>
           <li><a href="#contact">Contact</a></li>
-          <li><a href="#apropos">À propos</a></li>
-          <li><a href="#journal">Journal</a></li>
           <li><a href="#approche">Notre approche</a></li>
+          <li><a href="#journal">Journal</a></li>
+          <li><a href="#apropos">À propos</a></li>
         </ul>
         <a class="btn btn-or nav-cta" href="#gestion">Confier mon bien en gestion</a>
       </nav>
@@ -47,6 +47,8 @@
       </button>
     </div>
   </header>
+
+  <div class="flou-services" id="flou-services" aria-hidden="true"></div>
 
   <main id="contenu">
 
@@ -69,8 +71,45 @@
             <span class="hero-brand-sub">Agence immobilière · République du Congo</span>
           </p>
           <h1>Trouvez le bien <br><span class="script underlined">qui vous ressemble</span></h1>
+          <!-- BARRE DE RECHERCHE : filtre les annonces de « Nos biens » (mêmes filtres que dans cette section) -->
+          <form class="recherche" id="recherche-accueil" role="search" aria-label="Rechercher un bien" novalidate>
+            <div class="rech-ligne">
+              <label class="rech-saisie">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                <input type="search" id="rech-texte" placeholder="Villa, terrain, quartier…" aria-label="Rechercher un bien" autocomplete="off" enterkeyhint="search">
+              </label>
+              <button type="submit" class="rech-go">Rechercher</button>
+            </div>
+            <div class="rech-filtres">
+              <label class="rech-puce">
+                <select id="rech-op" aria-label="Acheter ou louer">
+                  <option value="">Acheter ou louer</option>
+                  <option value="vente">Acheter</option>
+                  <option value="location">Louer</option>
+                </select>
+              </label>
+              <label class="rech-puce">
+                <select id="rech-ville" aria-label="Ville">
+                  <option value="tous">Toutes les villes</option>
+                  <option value="pointe-noire">Pointe-Noire</option>
+                  <option value="brazzaville">Brazzaville</option>
+                </select>
+              </label>
+              <label class="rech-puce">
+                <select id="rech-type" aria-label="Type de bien">
+                  <option value="tous">Tous les biens</option>
+                  <option value="villa">Villas</option>
+                  <option value="appartement">Appartements</option>
+                  <option value="bureau">Bureaux</option>
+                  <option value="terrain">Terrains</option>
+                  <option value="local">Locaux commerciaux</option>
+                  <option value="entrepot">Entrepôts</option>
+                </select>
+              </label>
+              <button type="button" class="rech-reset" id="rech-reset" hidden>Réinitialiser</button>
+            </div>
+          </form>
           <p class="lead">Victor Immobilier vous accompagne dans la vente et la location de villas, d'appartements et de maisons en République du Congo.</p>
-          <p class="lead lead-2">Accompagnement immobilier, gestion de vos biens, achat, location et conseil : un interlocuteur à votre écoute pour chaque étape de votre projet.</p>
           <div class="hero-actions">
             <a class="btn btn-or btn-large" href="#gestion" aria-label="Confier mon bien en gestion"><span class="lib-long">Confier mon bien en gestion</span><span class="lib-court" aria-hidden="true">Confier mon bien</span></a>
             <a class="btn btn-solid" href="#biens">Voir nos biens</a>
@@ -357,7 +396,7 @@
             <div class="field">
               <label for="g-tel">Numéro de téléphone *</label>
               <div class="tel-groupe">
-                <select id="g-indicatif" name="pays_indicatif" aria-label="Pays et indicatif téléphonique" autocomplete="tel-country-code"><option data-pays="CG" value="+242" selected>🇨🇬 Congo (Brazzaville) (+242)</option><option data-pays="CD" value="+243">🇨🇩 RD Congo (+243)</option><option data-pays="GA" value="+241">🇬🇦 Gabon (+241)</option><option data-pays="CM" value="+237">🇨🇲 Cameroun (+237)</option><option data-pays="AO" value="+244">🇦🇴 Angola (+244)</option><option data-pays="CF" value="+236">🇨🇫 Centrafrique (+236)</option><option data-pays="TD" value="+235">🇹🇩 Tchad (+235)</option><option data-pays="CI" value="+225">🇨🇮 Côte d'Ivoire (+225)</option><option data-pays="SN" value="+221">🇸🇳 Sénégal (+221)</option><option data-pays="MA" value="+212">🇲🇦 Maroc (+212)</option><option data-pays="DZ" value="+213">🇩🇿 Algérie (+213)</option><option data-pays="TN" value="+216">🇹🇳 Tunisie (+216)</option><option data-pays="FR" value="+33">🇫🇷 France (+33)</option><option data-pays="BE" value="+32">🇧🇪 Belgique (+32)</option><option data-pays="CH" value="+41">🇨🇭 Suisse (+41)</option><option data-pays="DE" value="+49">🇩🇪 Allemagne (+49)</option><option data-pays="GB" value="+44">🇬🇧 Royaume-Uni (+44)</option><option data-pays="ES" value="+34">🇪🇸 Espagne (+34)</option><option data-pays="IT" value="+39">🇮🇹 Italie (+39)</option><option data-pays="PT" value="+351">🇵🇹 Portugal (+351)</option><option data-pays="CA" value="+1">🇨🇦 Canada (+1)</option><option data-pays="US" value="+1">🇺🇸 États-Unis (+1)</option><option data-pays="CN" value="+86">🇨🇳 Chine (+86)</option><option data-pays="LB" value="+961">🇱🇧 Liban (+961)</option><option data-pays="AE" value="+971">🇦🇪 Émirats arabes unis (+971)</option></select>
+                <select id="g-indicatif" name="pays_indicatif" aria-label="Pays et indicatif téléphonique" autocomplete="tel-country-code"><option data-pays="CG" value="+242" selected>Congo (Brazzaville) (+242)</option></select>
                 <input type="tel" id="g-tel" name="telephone" autocomplete="tel-national" inputmode="tel" placeholder="Numéro" required>
               </div>
             </div>
@@ -441,7 +480,7 @@
           <div class="field">
             <label for="indicatif">Téléphone *</label>
             <div class="tel-groupe">
-              <select id="indicatif" name="pays_indicatif" aria-label="Pays et indicatif téléphonique" autocomplete="tel-country-code"><option data-pays="CG" value="+242" selected>🇨🇬 Congo (Brazzaville) (+242)</option><option data-pays="CD" value="+243">🇨🇩 RD Congo (+243)</option><option data-pays="GA" value="+241">🇬🇦 Gabon (+241)</option><option data-pays="CM" value="+237">🇨🇲 Cameroun (+237)</option><option data-pays="AO" value="+244">🇦🇴 Angola (+244)</option><option data-pays="CF" value="+236">🇨🇫 Centrafrique (+236)</option><option data-pays="TD" value="+235">🇹🇩 Tchad (+235)</option><option data-pays="CI" value="+225">🇨🇮 Côte d'Ivoire (+225)</option><option data-pays="SN" value="+221">🇸🇳 Sénégal (+221)</option><option data-pays="MA" value="+212">🇲🇦 Maroc (+212)</option><option data-pays="DZ" value="+213">🇩🇿 Algérie (+213)</option><option data-pays="TN" value="+216">🇹🇳 Tunisie (+216)</option><option data-pays="FR" value="+33">🇫🇷 France (+33)</option><option data-pays="BE" value="+32">🇧🇪 Belgique (+32)</option><option data-pays="CH" value="+41">🇨🇭 Suisse (+41)</option><option data-pays="DE" value="+49">🇩🇪 Allemagne (+49)</option><option data-pays="GB" value="+44">🇬🇧 Royaume-Uni (+44)</option><option data-pays="ES" value="+34">🇪🇸 Espagne (+34)</option><option data-pays="IT" value="+39">🇮🇹 Italie (+39)</option><option data-pays="PT" value="+351">🇵🇹 Portugal (+351)</option><option data-pays="CA" value="+1">🇨🇦 Canada (+1)</option><option data-pays="US" value="+1">🇺🇸 États-Unis (+1)</option><option data-pays="CN" value="+86">🇨🇳 Chine (+86)</option><option data-pays="LB" value="+961">🇱🇧 Liban (+961)</option><option data-pays="AE" value="+971">🇦🇪 Émirats arabes unis (+971)</option></select>
+              <select id="indicatif" name="pays_indicatif" aria-label="Pays et indicatif téléphonique" autocomplete="tel-country-code"><option data-pays="CG" value="+242" selected>Congo (Brazzaville) (+242)</option></select>
               <input type="tel" id="telephone" name="telephone" autocomplete="tel-national" inputmode="tel" placeholder="Numéro" required>
             </div>
           </div>
@@ -535,7 +574,50 @@
       </div>
     </section>
 
-    <!-- ============ À PROPOS (placée après Contact) ============ -->
+<!-- ============ NOTRE APPROCHE ============ -->
+    <!-- Textes proposés : aucune certification ni promesse chiffrée. À valider avec l'agence. -->
+    <section class="approche sect-acc" id="approche">
+      <div class="container">
+        <div class="sect-box">
+        <h2 class="titre-section titre-clair sect-titre reveal"><button type="button" class="sect-toggle" id="sect-btn-approche" aria-expanded="false" aria-controls="sect-panel-approche"><span>Notre approche</span><span class="sect-icone" aria-hidden="true"></span></button></h2>
+        <div class="sect-panel" id="sect-panel-approche" role="region" aria-labelledby="sect-btn-approche"><div class="sect-contenu"><div class="sect-interieur">
+        <p class="value-text reveal">Chaque projet immobilier mérite une <span class="script">écoute attentive</span> et des <span class="script">conseils clairs</span>.</p>
+        <ul class="approche-grille">
+          <li class="reveal"><span class="approche-num">01</span><h3>Comprendre votre projet</h3><p>Nous prenons le temps d'écouter votre besoin, vos critères et vos contraintes.</p></li>
+          <li class="reveal"><span class="approche-num">02</span><h3>Vous conseiller clairement</h3><p>Nous vous présentons les biens et les démarches de façon simple et transparente.</p></li>
+          <li class="reveal"><span class="approche-num">03</span><h3>Rester à vos côtés</h3><p>Un interlocuteur pour vous accompagner, du premier contact jusqu'à la visite.</p></li>
+        </ul>
+      </div></div></div>
+      </div><!-- /.sect-box -->
+      </div>
+    </section>
+
+    <!-- ============ JOURNAL DE L'AGENCE ============ -->
+    <!-- Contenu à modifier dans js/journal-data.js (vidéos et posts). Rien d'inventé n'est affiché. -->
+    <section class="journal sect-acc" id="journal">
+      <div class="container">
+        <div class="sect-box">
+        <h2 class="titre-section sect-titre reveal"><button type="button" class="sect-toggle" id="sect-btn-journal" aria-expanded="false" aria-controls="sect-panel-journal"><span>Journal de l'agence</span><span class="sect-icone" aria-hidden="true"></span></button></h2>
+        <div class="sect-panel" id="sect-panel-journal" role="region" aria-labelledby="sect-btn-journal"><div class="sect-contenu"><div class="sect-interieur">
+        <p class="intro-section reveal">Les vidéos et les actualités de Victor Immobilier.</p>
+        <div class="journal-onglets reveal" role="tablist" aria-label="Journal de l'agence">
+          <button type="button" role="tab" id="onglet-videos" class="journal-onglet is-actif" aria-selected="true" aria-controls="volet-videos">Vidéos</button>
+          <button type="button" role="tab" id="onglet-posts" class="journal-onglet" aria-selected="false" aria-controls="volet-posts" tabindex="-1">Posts</button>
+        </div>
+        <div class="journal-volet" id="volet-videos" role="tabpanel" aria-labelledby="onglet-videos">
+          <div class="journal-grille" id="journal-videos"></div>
+          <div class="empty-state" id="videos-vide"><p>Aucune vidéo pour le moment.</p><p>Les vidéos de l'agence seront publiées ici.</p></div>
+        </div>
+        <div class="journal-volet" id="volet-posts" role="tabpanel" aria-labelledby="onglet-posts" hidden>
+          <div class="journal-liste" id="journal-posts"></div>
+          <div class="empty-state" id="posts-vide"><p>Aucun post pour le moment.</p><p>Les photos et événements de l'agence seront publiés ici.</p></div>
+        </div>
+      </div></div></div>
+      </div><!-- /.sect-box -->
+      </div>
+    </section>
+
+    <!-- ============ À PROPOS (dernière section de la page) ============ -->
     <section class="about sect-acc" id="apropos">
       <div class="container">
         <div class="sect-box">
@@ -566,48 +648,6 @@
             <a class="btn btn-light" href="#services">En savoir plus</a>
           </div>
         </div>
-      </div></div></div>
-      </div><!-- /.sect-box -->
-      </div>
-    </section>
-
-    <!-- ============ JOURNAL DE L'AGENCE ============ -->
-    <!-- Contenu à modifier dans js/journal-data.js (vidéos et posts). Rien d'inventé n'est affiché. -->
-    <section class="journal sect-acc" id="journal">
-      <div class="container">
-        <div class="sect-box">
-        <h2 class="titre-section sect-titre reveal"><button type="button" class="sect-toggle" id="sect-btn-journal" aria-expanded="false" aria-controls="sect-panel-journal"><span>Journal de l'agence</span><span class="sect-icone" aria-hidden="true"></span></button></h2>
-        <div class="sect-panel" id="sect-panel-journal" role="region" aria-labelledby="sect-btn-journal"><div class="sect-contenu"><div class="sect-interieur">
-        <p class="intro-section reveal">Les vidéos et les actualités de Victor Immobilier.</p>
-        <div class="journal-onglets reveal" role="tablist" aria-label="Journal de l'agence">
-          <button type="button" role="tab" id="onglet-videos" class="journal-onglet is-actif" aria-selected="true" aria-controls="volet-videos">Vidéos</button>
-          <button type="button" role="tab" id="onglet-posts" class="journal-onglet" aria-selected="false" aria-controls="volet-posts" tabindex="-1">Posts</button>
-        </div>
-        <div class="journal-volet" id="volet-videos" role="tabpanel" aria-labelledby="onglet-videos">
-          <div class="journal-grille" id="journal-videos"></div>
-          <div class="empty-state" id="videos-vide"><p>Aucune vidéo pour le moment.</p><p>Les vidéos de l'agence seront publiées ici.</p></div>
-        </div>
-        <div class="journal-volet" id="volet-posts" role="tabpanel" aria-labelledby="onglet-posts" hidden>
-          <div class="journal-liste" id="journal-posts"></div>
-          <div class="empty-state" id="posts-vide"><p>Aucun post pour le moment.</p><p>Les photos et événements de l'agence seront publiés ici.</p></div>
-        </div>
-      </div></div></div>
-      </div><!-- /.sect-box -->
-      </div>
-    </section>
-<!-- ============ NOTRE APPROCHE ============ -->
-    <!-- Textes proposés : aucune certification ni promesse chiffrée. À valider avec l'agence. -->
-    <section class="approche sect-acc" id="approche">
-      <div class="container">
-        <div class="sect-box">
-        <h2 class="titre-section titre-clair sect-titre reveal"><button type="button" class="sect-toggle" id="sect-btn-approche" aria-expanded="false" aria-controls="sect-panel-approche"><span>Notre approche</span><span class="sect-icone" aria-hidden="true"></span></button></h2>
-        <div class="sect-panel" id="sect-panel-approche" role="region" aria-labelledby="sect-btn-approche"><div class="sect-contenu"><div class="sect-interieur">
-        <p class="value-text reveal">Chaque projet immobilier mérite une <span class="script">écoute attentive</span> et des <span class="script">conseils clairs</span>.</p>
-        <ul class="approche-grille">
-          <li class="reveal"><span class="approche-num">01</span><h3>Comprendre votre projet</h3><p>Nous prenons le temps d'écouter votre besoin, vos critères et vos contraintes.</p></li>
-          <li class="reveal"><span class="approche-num">02</span><h3>Vous conseiller clairement</h3><p>Nous vous présentons les biens et les démarches de façon simple et transparente.</p></li>
-          <li class="reveal"><span class="approche-num">03</span><h3>Rester à vos côtés</h3><p>Un interlocuteur pour vous accompagner, du premier contact jusqu'à la visite.</p></li>
-        </ul>
       </div></div></div>
       </div><!-- /.sect-box -->
       </div>
@@ -665,15 +705,16 @@
         <label for="b-visiteur">Nom complet *</label>
         <input type="text" id="b-visiteur" name="nom" autocomplete="name" required>
       </div>
-      <div class="field-row">
-        <div class="field">
-          <label for="b-tel">Téléphone</label>
-          <input type="tel" id="b-tel" name="telephone" autocomplete="tel">
+      <div class="field">
+        <label for="b-tel">Téléphone</label>
+        <div class="tel-groupe">
+          <select id="b-indicatif" name="pays_indicatif" aria-label="Pays et indicatif téléphonique" autocomplete="tel-country-code"><option data-pays="CG" value="+242" selected>Congo (Brazzaville) (+242)</option></select>
+          <input type="tel" id="b-tel" name="telephone" autocomplete="tel-national" inputmode="tel" placeholder="Numéro">
         </div>
-        <div class="field">
-          <label for="b-email">E-mail *</label>
-          <input type="email" id="b-email" name="email" autocomplete="email" required>
-        </div>
+      </div>
+      <div class="field">
+        <label for="b-email">E-mail *</label>
+        <input type="email" id="b-email" name="email" autocomplete="email" required>
       </div>
 
       <div class="field-row visit-fields" id="visit-fields" hidden>
@@ -743,6 +784,7 @@
 
   <script src="js/journal-data.js"></script>
   <script src="js/script.js"></script>
+  <script src="js/pays.js"></script>
   <script src="js/telephone.js"></script>
   <script src="gestion/config.js"></script>
   <script src="js/journal-social.js"></script>

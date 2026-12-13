@@ -134,7 +134,7 @@
   var videBien = document.getElementById("aucun-bien");
   var videReset = document.getElementById("vide-reset");
   var videTextes = videBien ? videBien.querySelectorAll("p") : [];
-  var filtreActif = { type: "tous", ville: "tous", intention: "" }; /* intention : "", "vente" ou "location" */
+  var filtreActif = { type: "tous", ville: "tous", intention: "", texte: "" }; /* intention : "", "vente" ou "location" */
 
   function normaliser(t) {
     return (t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim().replace(/[\s_]+/g, "-");
@@ -151,13 +151,38 @@
     return b ? b.textContent.trim() : "";
   }
 
+  /* Barre de recherche de l'accueil : reflète les filtres actifs (et inversement, voir plus bas) */
+  var rechForm = document.getElementById("recherche-accueil");
+  var rechOp = document.getElementById("rech-op"), rechVille = document.getElementById("rech-ville"), rechType = document.getElementById("rech-type");
+  var rechTexte = document.getElementById("rech-texte"), rechReset = document.getElementById("rech-reset");
+  function majRechercheAccueil() {
+    if (!rechForm) return;
+    rechOp.value = filtreActif.intention; rechVille.value = filtreActif.ville; rechType.value = filtreActif.type;
+    if (document.activeElement !== rechTexte) rechTexte.value = filtreActif.texte;
+    rechReset.hidden = !(filtreActif.intention || filtreActif.ville !== "tous" || filtreActif.type !== "tous" || filtreActif.texte);
+  }
+  /* Texte libre : tous les mots saisis doivent se retrouver dans la fiche du bien (titre, ville, adresse, référence, type…) */
+  function simple(t) { return (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  function texteDuBien(b) {
+    if (b._texte) return b._texte;
+    var attrs = ["data-ville", "data-adresse", "data-ref", "data-type", "data-statut", "data-prix"].map(function (k) { return b.getAttribute(k) || ""; }).join(" ");
+    b._texte = simple(b.textContent + " " + attrs);
+    return b._texte;
+  }
+  function correspondTexte(b) {
+    var mots = simple(filtreActif.texte).split(/\s+/).filter(Boolean);
+    if (!mots.length) return true;
+    var t = texteDuBien(b);
+    return mots.every(function (m) { return t.indexOf(m) !== -1; });
+  }
+
   function appliquerFiltres() {
     var visibles = 0;
     biens.forEach(function (b) {
       var okType = filtreActif.type === "tous" || b.getAttribute("data-type") === filtreActif.type;
       var okOp = !filtreActif.intention || operationDuBien(b) === filtreActif.intention;
       var okVille = filtreActif.ville === "tous" || normaliser(b.getAttribute("data-ville")) === filtreActif.ville;
-      b.hidden = !(okType && okOp && okVille);
+      b.hidden = !(okType && okOp && okVille && correspondTexte(b));
       if (!b.hidden) { b.classList.add("visible"); visibles++; }
     });
     boutonsIntention.forEach(function (x) {
@@ -167,11 +192,13 @@
     });
     filtresVille.forEach(function (x) { x.classList.toggle("is-active", x.getAttribute("data-ville-filter") === filtreActif.ville); });
     filtres.forEach(function (x) { x.classList.toggle("is-active", x.getAttribute("data-filter") === filtreActif.type); });
+    majRechercheAccueil();
 
     var criteres = [];
     if (filtreActif.intention) criteres.push(LIBELLES[filtreActif.intention]);
     if (filtreActif.ville !== "tous") criteres.push(libelleActif(filtresVille));
     if (filtreActif.type !== "tous") criteres.push(libelleActif(filtres));
+    if (filtreActif.texte) criteres.push("« " + filtreActif.texte + " »");
     var actifs = criteres.length > 0;
 
     if (etatIntention) {
@@ -191,7 +218,8 @@
     }
   }
   function toutAfficher() {
-    filtreActif.type = "tous"; filtreActif.ville = "tous"; filtreActif.intention = "";
+    filtreActif.type = "tous"; filtreActif.ville = "tous"; filtreActif.intention = ""; filtreActif.texte = "";
+    if (rechTexte) rechTexte.value = "";
     appliquerFiltres();
   }
   filtres.forEach(function (f) {
@@ -211,6 +239,18 @@
   var resetIntention = document.getElementById("intention-reset");
   if (resetIntention) resetIntention.addEventListener("click", toutAfficher);
   if (videReset) videReset.addEventListener("click", toutAfficher);
+  if (rechForm) {
+    rechForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      filtreActif.intention = rechOp.value; filtreActif.ville = rechVille.value; filtreActif.type = rechType.value;
+      filtreActif.texte = rechTexte.value.trim();
+      appliquerFiltres();
+      var cible = document.getElementById("biens");
+      if (cible) cible.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    });
+    rechReset.addEventListener("click", toutAfficher);
+  }
   appliquerFiltres();
 
   /* ---------- WhatsApp : numéro unique, lu dans <body data-whatsapp="…"> ---------- */
@@ -653,12 +693,21 @@
     var item = btn.closest(".acc-item");
     btn.setAttribute("aria-expanded", ouvrir ? "true" : "false");
     if (item) item.classList.toggle("open", ouvrir);
+    /* Effet « miroir » : le reste de la page se floute et le service ouvert fait un zoom */
+    document.documentElement.classList.toggle("service-actif", !!document.querySelector(".acc-item.open"));
   }
+  function fermerServices() { accBoutons.forEach(function (b) { basculerAcc(b, false); }); }
+  var flouServices = document.getElementById("flou-services");
+  if (flouServices) flouServices.addEventListener("click", fermerServices);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.querySelector(".acc-item.open")) fermerServices(); });
   accBoutons.forEach(function (btn) {
     btn.addEventListener("click", function () {
       var ouvrir = btn.getAttribute("aria-expanded") !== "true";
       accBoutons.forEach(function (b) { if (b !== btn) basculerAcc(b, false); });
       basculerAcc(btn, ouvrir);
+      if (ouvrir && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setTimeout(function () { btn.closest(".acc-item").scrollIntoView({ block: "center", behavior: "smooth" }); }, 380);
+      }
     });
   });
   /* Tout lien d'un service (ex. « Acheter un bien ») referme l'accordéon une fois la page défilée */
