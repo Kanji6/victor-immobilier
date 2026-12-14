@@ -239,6 +239,20 @@
   var resetIntention = document.getElementById("intention-reset");
   if (resetIntention) resetIntention.addEventListener("click", toutAfficher);
   if (videReset) videReset.addEventListener("click", toutAfficher);
+  /* Cartes « Nos catégories de biens » : nombre de biens par catégorie + clic = filtre de Nos biens */
+  var cartesCat = Array.prototype.slice.call(document.querySelectorAll(".cat-carte[data-cat]"));
+  cartesCat.forEach(function (c) {
+    var cat = c.getAttribute("data-cat");
+    var n = biens.filter(function (b) { return b.getAttribute("data-type") === cat; }).length;
+    var etiquette = c.querySelector(".cat-nb");
+    if (etiquette) etiquette.textContent = n === 0 ? "Aucun bien" : n + (n > 1 ? " biens" : " bien");
+    c.addEventListener("click", function () {
+      filtreActif.type = cat; appliquerFiltres();
+      var cible = document.getElementById("biens");
+      if (cible) cible.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    });
+  });
+
   if (rechForm) {
     rechForm.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -319,9 +333,11 @@
       form.querySelectorAll("[required]").forEach(function (champ) {
         var vide = !champ.value.trim();
         var mauvaisEmail = champ.type === "email" && champ.value && !/^\S+@\S+\.\S+$/.test(champ.value.trim());
-        champ.classList.toggle("invalid", vide || mauvaisEmail);
-        champ.setAttribute("aria-invalid", (vide || mauvaisEmail) ? "true" : "false");
-        if (vide || mauvaisEmail) { erreurs++; if (!premier) premier = champ; }
+        var mauvaisTel = champ.type === "tel" && champ.value && champ.value.replace(/\D/g, "").length < 6;
+        var invalide = vide || mauvaisEmail || mauvaisTel;
+        champ.classList.toggle("invalid", invalide);
+        champ.setAttribute("aria-invalid", invalide ? "true" : "false");
+        if (invalide) { erreurs++; if (!premier) premier = champ; }
       });
       if (erreurs) {
         message("Merci de remplir correctement les champs obligatoires (*).", "err");
@@ -551,7 +567,7 @@
     /* Date et heure : seulement pour une visite */
     var blocVisite = document.getElementById("visit-fields");
     blocVisite.hidden = !visite;
-    blocVisite.querySelectorAll("input").forEach(function (i) { i.disabled = !visite; i.value = ""; });
+    blocVisite.querySelectorAll("input").forEach(function (i) { i.disabled = !visite; i.required = visite; i.value = ""; });
     document.getElementById("b-date").min = dateDuJour();
 
     /* Message prêt à l'emploi, modifiable */

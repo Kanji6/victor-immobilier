@@ -437,3 +437,138 @@ html.service-actif .sect-contenu, html.service-actif .sect-interieur { overflow:
   .rech-go { height: 44px; padding: 0 16px; font-size: .9rem; }
   .rech-puce { flex: 1 1 calc(50% - 8px); }
 }
+
+/* =====================================================================
+   NOS CATÉGORIES DE BIENS (cartes encadrées avec icône)
+   ===================================================================== */
+.categories { padding: 72px 0 8px; background: var(--papier, #f4f6f3); }
+.categories .titre-section { margin-bottom: 0; }
+.cat-grille { list-style: none; margin: 40px 0 0; padding: 0 8px 10px 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; }
+.cat-carte {
+  width: 100%; height: 100%; min-height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px;
+  padding: 20px 12px 18px; background: #fff; color: #0b1f14; border: 2px solid #0b1f14; border-radius: 26px; cursor: pointer; text-align: center;
+  box-shadow: 6px 6px 0 var(--foret, #1c8549); font-family: var(--police-titre); transition: transform .2s, box-shadow .2s;
+}
+.cat-carte:hover, .cat-carte:focus-visible { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--foret, #1c8549); outline: 0; }
+.cat-carte:active { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--foret, #1c8549); }
+.cat-icone { width: 62px; height: 62px; border-radius: 50%; background: #e6f4cf; color: var(--foret, #1c8549); display: grid; place-items: center; margin-bottom: 4px; }
+.cat-icone svg { width: 28px; height: 28px; }
+.cat-carte strong { font-size: 1rem; font-weight: 700; line-height: 1.2; }
+.cat-nb { font: 400 .88rem var(--police); color: #5c6a60; }
+@media (max-width: 1100px) { .cat-grille { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 720px) {
+  .categories { padding: 52px 0 0; }
+  .cat-grille { grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 30px; padding-right: 6px; }
+  .cat-carte { min-height: 150px; padding: 16px 8px 14px; border-radius: 22px; box-shadow: 5px 5px 0 var(--foret, #1c8549); }
+  .cat-icone { width: 54px; height: 54px; }
+}
+
+/* =====================================================================
+   RETOUCHES : traits plus longs, survol des catégories, pied de page,
+   barre de recherche (bordure vert citron qui tourne)
+   ===================================================================== */
+
+/* Traits sous « Nos catégories de biens », « Confier mon bien en gestion » et « Contact » : plus longs, toujours centrés */
+.categories .titre-section::after,
+.gestion .titre-section::after,
+.contact .titre-contact::after { width: 230px; margin-left: auto; margin-right: auto; }
+/* « Contact » : le trait est descendu légèrement */
+.contact .titre-contact::after { margin-top: 30px; }
+@media (max-width: 720px) {
+  .categories .titre-section::after,
+  .gestion .titre-section::after,
+  .contact .titre-contact::after { width: 160px; }
+}
+
+/* Catégories : au survol d'une case, le rond de l'icône (au milieu) passe au vert, case par case */
+.cat-icone { transition: background-color .25s, color .25s, transform .25s; }
+.cat-carte:hover .cat-icone,
+.cat-carte:focus-visible .cat-icone { background: var(--foret, #1c8549); color: #fff; transform: scale(1.06); }
+
+/* Pied de page : même vert que les boutons du site (« Demander des informations », WhatsApp…) */
+.site-footer { background: var(--foret, #1c8549); }
+
+/* Barre de recherche : simple ligne vert citron fixe tout autour (pas d'animation) */
+.recherche { box-shadow: 0 0 0 3px #c5f13a, 0 18px 44px rgba(0, 0, 0, .28); }
+
+/* Même effet de survol que les catégories : la case survolée passe au vert */
+.rech-saisie { transition: background-color .25s, color .25s; }
+.rech-saisie:hover { background: #e6f4cf; }
+.rech-saisie:hover svg { color: var(--foret, #1c8549); }
+.rech-puce select { transition: background-color .25s, border-color .25s, color .25s; }
+.rech-puce select:hover { background-color: var(--foret, #1c8549); border-color: var(--foret, #1c8549); color: #fff; }
+.rech-puce select:hover option { color: #0b1f14; }
+
+/* Bouton « Rechercher » : même vert que les autres boutons du site */
+.rech-go { background: var(--foret, #1c8549); color: #fff; box-shadow: none; }
+.rech-go:hover { background: var(--foret-2, #25a05a); }
+
+/* =====================================================================
+   PIED DE PAGE : reproduction du modèle fourni (capture d'écran)
+   ===================================================================== */
+.site-footer {
+  position: relative; overflow: hidden; border-top: 0; padding: 0; color: #fff; font-size: .95rem;
+  background: var(--foret, #1c8549);
+}
+.footer-vague { position: absolute; right: 0; bottom: 0; width: 400px; height: 156px; max-width: 70%; pointer-events: none; }
+.site-footer .footer-inner { position: relative; z-index: 1; display: block; max-width: 1180px; padding-top: 0; padding-bottom: 0; }
+.footer-haut { display: flex; align-items: center; gap: 36px; padding: 24px 0 20px; border-bottom: 1px solid rgba(255, 255, 255, .28); }
+.site-footer .logo-footer img { height: 56px; width: auto; border-radius: 10px; display: block; }
+.footer-sep { width: 1px; height: 52px; background: rgba(255, 255, 255, .28); flex: none; }
+.footer-info { display: flex; align-items: center; gap: 18px; color: #fff; text-decoration: none; }
+.footer-info svg { width: 26px; height: 26px; flex: none; }
+.footer-info strong { display: block; font: 700 1rem/1.3 var(--police-titre); color: #fff; }
+.footer-info span span { display: block; font-size: .93rem; color: rgba(255, 255, 255, .95); }
+.footer-info:hover strong { text-decoration: underline; }
+.site-footer .social-footer { margin-left: auto; gap: 12px; }
+.site-footer .social-btn { width: 42px; height: 42px; border: 0; border-radius: 50%; background: #fff; color: #0a6229; }
+.site-footer .social-btn svg { width: 20px; height: 20px; }
+.site-footer a.social-btn[href]:hover, .site-footer a.social-btn[href]:focus-visible { background: var(--citron); color: var(--nuit); border: 0; box-shadow: none; }
+.footer-bas { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 16px 0 18px; gap: 16px; }
+.footer-bas p { margin: 0; }
+.footer-copy { text-align: center; font-size: .95rem; color: #fff; }
+.footer-liens { display: flex; justify-content: flex-end; gap: 18px; font-size: .88rem; }
+.footer-liens a { color: #fff; opacity: 1; text-decoration: none; }
+.footer-liens a:hover { text-decoration: underline; }
+.footer-liens .lien-agence { font-size: inherit; }
+@media (max-width: 960px) {
+  .footer-haut { flex-wrap: wrap; gap: 18px 24px; }
+  .footer-sep { display: none; }
+  .site-footer .social-footer { margin-left: 0; width: 100%; justify-content: flex-start; }
+}
+@media (max-width: 720px) {
+  .site-footer, .site-footer .footer-inner { padding-bottom: 0; }
+  .footer-haut { flex-direction: column; align-items: flex-start; }
+  .footer-bas { grid-template-columns: 1fr; text-align: center; padding-bottom: 96px; }
+  .footer-bas-vide { display: none; }
+  .footer-liens { justify-content: center; }
+}
+
+/* Recherche : même effet de survol que les catégories (léger décalage + ombre verte) */
+.rech-puce select, .rech-go { transition: transform .2s, box-shadow .2s, background-color .25s, border-color .25s, color .25s; }
+.rech-puce select:hover, .rech-go:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--foret, #1c8549); }
+.rech-puce select:active, .rech-go:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--foret, #1c8549); }
+.rech-go:hover { box-shadow: 3px 3px 0 #0f5a32; }
+
+/* =====================================================================
+   RETOUCHES : pied de page (même vert que le reste du site), listes de recherche en blanc,
+   effet de survol des catégories sur tous les boutons
+   ===================================================================== */
+.site-footer .social-btn { color: var(--foret, #1c8549); }
+.footer-social { margin-left: auto; display: grid; justify-items: center; gap: 10px; }
+.footer-social-titre { margin: 0; font: 700 .95rem/1.2 var(--police-titre); color: #fff; text-align: center; }
+.site-footer .social-footer { margin-left: 0; }
+@media (max-width: 960px) { .footer-social { margin-left: 0; width: 100%; justify-items: start; } }
+
+/* Listes déroulantes de la recherche : fond blanc, texte foncé */
+.rech-puce select { color-scheme: light; }
+.rech-puce select option, .rech-puce select optgroup { background-color: #fff; color: #0b1f14; }
+
+/* Tous les boutons : même effet de survol que les catégories (léger décalage + ombre pleine) */
+.btn, .filter, .intention, .rech-reset { transition: transform .2s, box-shadow .2s, background-color .25s, border-color .25s, color .25s; }
+.btn:hover, .btn:focus-visible, .filter:hover, .intention:hover { transform: translate(-2px, -2px) !important; box-shadow: 4px 4px 0 #0f5a32 !important; }
+.btn:active, .filter:active, .intention:active { transform: translate(2px, 2px) !important; box-shadow: 1px 1px 0 #0f5a32 !important; }
+.hero .btn:hover, .contact .btn:hover, .approche .btn:hover, .site-footer .btn:hover,
+.hero .btn:focus-visible, .contact .btn:focus-visible, .approche .btn:focus-visible { box-shadow: 4px 4px 0 var(--citron, #8cc63f) !important; }
+.hero .btn:active, .contact .btn:active, .approche .btn:active { box-shadow: 1px 1px 0 var(--citron, #8cc63f) !important; }
+@media (prefers-reduced-motion: reduce) { .btn, .filter, .intention { transition: none; } }
